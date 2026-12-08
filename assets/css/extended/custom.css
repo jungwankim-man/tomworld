@@ -768,6 +768,28 @@ body.list:has(.post-grid) {
     max-width: none;
     margin: 0;
 }
+/* 표 폭 통일(tom 12-09): 상자 안 표는 상자 안쪽 폭을 꽉 채운다(위 width:100%).
+   숫자 열(|---:|)은 내용 폭만 쓰고(width:1% + 한 줄), 남는 폭은 글자 열이 가져간다.
+   그래서 열이 둘뿐이거나 숫자가 짧아도 숫자 열만 넓게 벌어지지 않는다. */
+.post-content.md-content .table-box-body table:not(.highlighttable, .highlight table) :is(th, td):is([style*="text-align:right"], [style*="text-align: right"], [align="right"]) {
+    width: 1%;
+}
+/* 폰: 상자 안 표는 칸 여백을 조금 줄이고, 숫자 열 머리말(예: "1Gb당(달러)")은 줄바꿈을 허용해
+   글자 열이 한두 자씩 끊기지 않게 폭을 넘겨준다. 숫자 칸 자체는 계속 한 줄. */
+@media (max-width: 640px) {
+    .post-content.md-content .table-box-body table:not(.highlighttable, .highlight table) th,
+    .post-content.md-content .table-box-body table:not(.highlighttable, .highlight table) td {
+        padding: 8px 6px;
+    }
+    .post-content.md-content .table-box-body table:not(.highlighttable, .highlight table) th:is([style*="text-align:right"], [style*="text-align: right"], [align="right"]) {
+        white-space: normal;
+        word-break: keep-all;
+        overflow-wrap: normal;
+    }
+    .post-content.md-content .table-box-body table:not(.highlighttable, .highlight table) td {
+        word-break: keep-all;
+    }
+}
 .post-content .table-box-source {
     margin: 8px 0 0;
     font-size: 0.85em;
