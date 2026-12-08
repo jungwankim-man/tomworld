@@ -1,0 +1,20 @@
+{{- /* 글 아래 접이식 "수정 이력". 머리말 revisions 전체를 최신순으로.
+       r1뿐이거나 revisions가 없으면 아무것도 그리지 않는다. */ -}}
+{{- if and .IsPage (eq .Section "posts") .Params.revisions -}}
+  {{- $revs := sort .Params.revisions "rev" "desc" -}}
+  {{- $last := index $revs 0 -}}
+  {{- if ge (int $last.rev) 2 -}}
+<details class="rev-history" id="revision-history">
+  <summary><span class="rev-history-title">수정 이력</span> <span class="rev-history-count">{{ len $revs }}건 · 최근 {{ (time.AsTime $last.date).Format "2006-01-02" }}</span></summary>
+  <ol class="rev-history-list">
+    {{- range $revs }}
+    {{- $d := time.AsTime .date }}
+    <li class="rev-history-item">
+      <div class="rev-history-meta"><time datetime="{{ $d.Format "2006-01-02" }}">{{ printf "%d년 %d월 %d일" $d.Year (int $d.Month) $d.Day }}</time> <span class="rev-history-type">{{ .type }}</span> <span class="rev-history-n">r{{ .rev }}</span></div>
+      <p class="rev-history-summary">{{ .summary }}</p>
+    </li>
+    {{- end }}
+  </ol>
+</details>
+  {{- end -}}
+{{- end -}}

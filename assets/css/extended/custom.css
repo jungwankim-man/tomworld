@@ -902,3 +902,127 @@ body.list:has(.post-grid) {
     .key-point-n { width: 32px; height: 32px; font-size: 16px; }
     .post-content .key-point-title { padding-top: 2px; }
 }
+
+
+/* ---- 글 리비전 표시 (revision_notice.html · revision_history.html) ----
+   머리말 revisions에서 그린다. 글 위 = 최신 리비전 한 줄(r2 이상), 글 아래 = 접이식 수정 이력.
+   색은 강조 표 상자와 같은 모래·갈색 톤(--tbl-box-* 변수)을 --rev-* 로 받아 쓴다. 장식선·취소선 없음. */
+:root {
+    --rev-bg: var(--tbl-box-bg);
+    --rev-border: var(--tbl-box-border);
+    --rev-accent: var(--tbl-box-head-line);
+    --rev-tag: var(--tbl-title);
+    --rev-muted: var(--tbl-source);
+    --rev-chip-bg: var(--tbl-box-head-bg);
+    --rev-line: var(--tbl-box-row-line);
+}
+.rev-notice,
+.rev-history {
+    max-width: 760px;
+    margin-inline: auto;
+    box-sizing: border-box;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+.rev-notice {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+    margin-block: 1.2em 0.4em;
+    padding: 10px 14px;
+    background: var(--rev-bg);
+    border: 1px solid var(--rev-border);
+    border-left: 4px solid var(--rev-accent);
+    border-radius: var(--ds-radius-sm);
+    font-size: 0.92em;
+    line-height: 1.6;
+    color: var(--content);
+}
+.rev-notice-tag {
+    flex: none;
+    font-weight: 700;
+    color: var(--rev-tag);
+}
+.rev-notice-n {
+    font-weight: 600;
+    color: var(--rev-muted);
+}
+.rev-notice-text {
+    flex: 1 1 16em;
+    min-width: 0;
+}
+.rev-notice-link {
+    margin-left: 4px;
+    white-space: nowrap;
+    font-size: 0.92em;
+}
+.rev-history {
+    margin-block: 2em 0.5em;
+    background: var(--rev-bg);
+    border: 1px solid var(--rev-border);
+    border-radius: var(--ds-radius-md);
+    font-size: 0.92em;
+    line-height: 1.6;
+}
+.rev-history > summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 10px;
+    padding: 12px 16px;
+    cursor: pointer;
+    list-style: none;
+}
+.rev-history > summary::-webkit-details-marker { display: none; }
+.rev-history > summary::before {
+    content: "▸";
+    color: var(--rev-accent);
+    transition: transform 0.15s ease;
+}
+.rev-history[open] > summary::before { transform: rotate(90deg); }
+.rev-history-title {
+    font-weight: 700;
+    color: var(--rev-tag);
+}
+.rev-history-count {
+    font-size: 0.9em;
+    color: var(--rev-muted);
+}
+.rev-history-list {
+    margin: 0;
+    padding: 0 16px 6px;
+    list-style: none;
+}
+.rev-history-item {
+    padding: 10px 0 12px;
+    border-top: 1px solid var(--rev-line);
+}
+.rev-history-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 8px;
+    font-size: 0.92em;
+    color: var(--rev-muted);
+}
+.rev-history-meta time { font-variant-numeric: tabular-nums; }
+.rev-history-type,
+.rev-history-n {
+    padding: 0 8px;
+    border-radius: var(--ds-radius-full);
+    background: var(--rev-chip-bg);
+    color: var(--rev-tag);
+    font-weight: 600;
+    font-size: 0.92em;
+}
+.post-content .rev-history-summary,
+.rev-history-summary {
+    margin: 4px 0 0;
+    color: var(--content);
+}
+@media (max-width: 640px) {
+    .rev-notice { padding: 9px 12px; }
+    .rev-history > summary { padding: 11px 12px; }
+    .rev-history-list { padding: 0 12px 4px; }
+}
