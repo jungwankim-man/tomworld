@@ -3,13 +3,16 @@
          {{< highlight-table title="누가 만들었나" source="출처: 보고서 그림 3" >}} | 표 | … {{< /highlight-table >}}
          {{< highlight-table variant="plain" title="…" source="출처: …" >}} | 표 | … {{< /highlight-table >}}
        variant: "highlight"(기본, 눈에 띄는 상자) 또는 "plain"(상자 없이 같은 제목/출처 형식).
+       숫자 칸에 비중 막대를 넣으려면 칸 안에 bar shortcode(pct="55")를 쓴다(layouts/shortcodes/bar.html).
        title·source는 생략 가능. source에는 마크다운 인라인(링크 등)을 쓸 수 있다.
        표 모양(머리줄·테두리·숫자 열 정렬)은 custom.css의 "표: 사이트 공통"을 따른다. */ -}}
 {{- $variant := .Get "variant" | default "highlight" -}}
 <div class="table-box table-box--{{ $variant }}">
 {{- with .Get "title" }}<p class="table-box-title">{{ . }}</p>{{ end }}
 <div class="table-box-body">
-{{ .Page.RenderString (dict "display" "block") (trim .Inner "\n") }}
+{{- $html := .Page.RenderString (dict "display" "block") (trim .Inner "\n") -}}
+{{- /* 칸 안의 bar shortcode가 남긴 자리표시(@@bar:55:55%@@)를 막대 HTML로 바꾼다 */ -}}
+{{ replaceRE `@@bar:([0-9]+(?:\.[0-9]+)?):([^@<]*)@@` `<span class="tbl-bar"><span class="tbl-bar-track" aria-hidden="true"><span class="tbl-bar-fill" style="--w:$1%"></span></span><span class="tbl-bar-num">$2</span></span>` $html | safeHTML }}
 </div>
 {{- with .Get "source" }}<p class="table-box-source">{{ . | markdownify }}</p>{{ end }}
 </div>
