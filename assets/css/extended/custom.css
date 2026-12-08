@@ -152,31 +152,85 @@ body {
     color: var(--content);
 }
 
-/* ---- 표: DS card 톤 ---- */
-.post-content table {
-    border-collapse: separate;
-    border-spacing: 0;
-    border: 1px solid var(--ds-border);
-    border-radius: var(--ds-radius-md);
-    overflow: hidden;
-    box-shadow: var(--ds-shadow-sm);
+/* ---- 표: 사이트 공통 (2026-12-08 통합) ----
+   글 본문의 모든 마크다운 표에 같은 모양을 적용한다. 표 규칙은 여기 한 곳에만 둔다.
+   - 폭: 본문 텍스트와 같은 760px(짧은 표도 같은 폭), 가운데.
+   - 머리줄: 연한 배경 + 굵기 600 + 아래 2px 진한 선.
+   - 본문 줄: 가로선 1px만(세로선·바깥 상자·줄무늬 배경 없음).
+   - 첫 열: 이름 열(굵기 500). 숫자 열: 마크다운 |---:| 오른쪽 정렬 + 고정폭 숫자.
+   선택자가 긴 이유: PaperMod의 `.md-content table:not(…) td`(명시도 0,3,2)를 이기기 위해서다.
+   코드 줄번호 표(.highlighttable, .highlight table)는 제외한다. */
+:root {
+    --tbl-head-bg: color-mix(in srgb, var(--ds-text) 6%, transparent);
+    --tbl-head-line: color-mix(in srgb, var(--ds-text) 55%, var(--ds-border));
+    --tbl-row-line: color-mix(in srgb, var(--ds-border) 75%, transparent);
 }
-.post-content table th {
-    background: var(--ds-surface-2);
-    font-weight: 700;
+:root[data-theme="dark"] {
+    --tbl-head-bg: color-mix(in srgb, var(--ds-text) 10%, transparent);
+    --tbl-head-line: color-mix(in srgb, var(--ds-text) 50%, var(--ds-border));
+    --tbl-row-line: var(--ds-border);
+}
+.post-content.md-content table:not(.highlighttable, .highlight table) {
+    display: table;
+    width: 100%;
+    max-width: 760px;
+    margin: 1.6em auto;
+    border: 0;
+    border-collapse: collapse;
+    border-spacing: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+    font-size: 0.9em;
+}
+.post-content.md-content table:not(.highlighttable, .highlight table) th,
+.post-content.md-content table:not(.highlighttable, .highlight table) td {
+    min-width: 0;
+    padding: 10px 14px;
+    border: 0;
+    border-bottom: 1px solid var(--tbl-row-line);
+    line-height: 1.6;
+    text-align: start;
+    vertical-align: top;
+    word-break: keep-all;
+    /* break-word: 칸이 좁아져도 낱말 중간에서 끊지 않는다(폰은 아래 미디어쿼리 참고) */
+    overflow-wrap: break-word;
+    background: transparent;
+}
+.post-content.md-content table:not(.highlighttable, .highlight table) th {
+    background: var(--tbl-head-bg);
+    border-bottom: 2px solid var(--tbl-head-line);
+    font-weight: 600;
+    color: var(--ds-text);
+    vertical-align: bottom;
+}
+.post-content.md-content table:not(.highlighttable, .highlight table) td:first-child {
+    font-weight: 500;
     color: var(--ds-text);
 }
-.post-content table th,
-.post-content table td {
-    border: none;
-    border-bottom: 1px solid var(--ds-border);
-    padding: 10px 14px;
+/* 숫자 열: |---:| 가 만드는 style="text-align:right"(또는 align="right")를 그대로 쓴다 */
+.post-content.md-content table:not(.highlighttable, .highlight table) :is(th, td):is([style*="text-align:right"], [style*="text-align: right"], [align="right"]) {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
 }
-.post-content table tr:last-child td {
-    border-bottom: none;
+.post-content.md-content table:not(.highlighttable, .highlight table) :is(th, td):is([style*="text-align:center"], [style*="text-align: center"], [align="center"]) {
+    text-align: center;
 }
-.post-content table tbody tr:nth-child(even) {
-    background: color-mix(in srgb, var(--ds-surface-2) 55%, transparent);
+/* 폰: 옆으로 넘치지 않게. 칸 안에서 어디서든 줄바꿈을 허용하되,
+   이름 열(첫 열)은 낱말 단위로만 끊고, 숫자 열은 한 줄로 둔다. */
+@media (max-width: 640px) {
+    .post-content.md-content table:not(.highlighttable, .highlight table) {
+        font-size: 0.88em;
+    }
+    .post-content.md-content table:not(.highlighttable, .highlight table) th,
+    .post-content.md-content table:not(.highlighttable, .highlight table) td {
+        padding: 8px 8px;
+        overflow-wrap: anywhere;
+    }
+    .post-content.md-content table:not(.highlighttable, .highlight table) :is(th, td):first-child {
+        overflow-wrap: break-word;
+    }
 }
 
 /* ---- 인라인 코드 / 코드블록 ---- */
@@ -346,20 +400,10 @@ body:has(.post-single) {
     background-position: 0 100%;
 }
 
-/* (보정 A) 표/코드블록은 텍스트 폭(760)보다 넉넉히, 컨테이너 전폭까지 (투자 분석 글 대응)
-   텍스트 폭이 제한된 만큼 표는 자연폭(콘텐츠 기준)으로 가운데 정렬,
-   넘치면 가로 스크롤. 짧은 표가 과하게 좁아 보이면 min-width로 하한. */
-.post-single .post-content > table,
+/* (보정 A) 코드블록은 가운데 정렬. 표의 폭·정렬은 위 "표: 사이트 공통"에서 정한다. */
 .post-single .post-content > .highlight,
 .post-single .post-content > pre {
     margin-inline: auto;
-}
-.post-single .post-content > table {
-    display: block;
-    width: fit-content;
-    max-width: 100%;
-    min-width: min(760px, 100%);
-    overflow-x: auto;
 }
 
 /* (보정 B) 인라인 코드 — 브랜드 톤 (Comeau)
@@ -400,8 +444,6 @@ body:has(.post-single) {
 .post-content h3 { margin-top: 2em; }
 /* 목록 항목 사이 숨 쉴 틈 */
 .post-content li + li { margin-top: 0.45em; }
-/* 표는 본문보다 한 단계 작게 */
-.post-content table { font-size: 0.9em; }
 
 /* ============================================================
    매거진 목록 레이아웃 (2026-09-30)
@@ -617,12 +659,12 @@ body.list:has(.post-grid) {
 
 /* ============================================================
    글 강조 블록 shortcode (2026-12-08)
-   highlight-table(강조 표 상자) · case(사례 카드) ·
+   highlight-table(표 공통 틀: 강조 상자 또는 plain) · case(사례 카드) ·
    key-point(핵심 번호 카드) · core-note("이 글의 핵심" 한 줄).
    색은 DS 토큰만 사용해 라이트/다크 모두 대응. 그림자 없음.
    폭은 본문 텍스트와 같은 760px, 폰에서는 화면 폭에 맞춘다.
    ============================================================ */
-.post-single .post-content > .hl-table,
+.post-single .post-content > .table-box,
 .post-single .post-content > .case-card,
 .post-single .post-content > .key-point,
 .post-single .post-content > .core-note {
@@ -631,38 +673,39 @@ body.list:has(.post-grid) {
     box-sizing: border-box;
 }
 
-/* ---- highlight-table: 강조 표 상자 ---- */
-.hl-table {
-    margin-block: 1.6em;
+/* ---- highlight-table: 표 공통 틀(제목 + 표 + 출처 한 줄) ----
+   variant="highlight"(기본): 눈에 띄는 상자. variant="plain": 상자 없이 같은 제목/출처 형식.
+   제목(.table-box-title)·출처(.table-box-source)는 두 형식이 같은 클래스를 쓴다.
+   표 자체 모양은 위 "표: 사이트 공통" 규칙을 그대로 따른다. */
+.table-box {
+    margin-block: 1.8em;
+}
+.table-box--highlight {
     padding: 16px 18px 14px;
     background: color-mix(in srgb, var(--ds-primary) 5%, var(--entry));
     border: 1px solid color-mix(in srgb, var(--ds-primary) 35%, var(--ds-border));
     border-radius: var(--ds-radius-md);
 }
-.post-content .hl-table-title {
-    margin: 0 0 12px;
-    font-size: 0.8em;
+.post-content .table-box-title {
+    margin: 0 0 8px;
+    font-size: 0.95em;
     font-weight: 700;
-    letter-spacing: 0.04em;
-    color: var(--ds-primary);
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    color: var(--primary);
 }
-.hl-table-body {
-    overflow-x: auto; /* 폰에서 표가 넓으면 상자 안에서만 가로 스크롤 */
+.table-box-body {
+    overflow-x: auto; /* 안전망: 보통은 칸 안 줄바꿈으로 해결돼 스크롤이 생기지 않는다 */
 }
-.post-content .hl-table-body table {
-    display: table;
-    width: 100%;
+.post-content.md-content .table-box-body table:not(.highlighttable, .highlight table) {
+    max-width: none;
     margin: 0;
-    background: var(--entry);
-    box-shadow: none;
 }
-.post-content .hl-table-body p {
-    margin: 10px 0 0;
-    font-size: 0.82em;
+.post-content .table-box-source {
+    margin: 8px 0 0;
+    font-size: 0.85em;
+    line-height: 1.5;
     color: var(--secondary);
-}
-.post-content .hl-table-body p em {
-    font-style: normal;
 }
 
 /* ---- case: 사례 카드 ---- */
@@ -780,7 +823,7 @@ body.list:has(.post-grid) {
 }
 
 @media (max-width: 640px) {
-    .hl-table { padding: 12px 12px 10px; }
+    .table-box--highlight { padding: 12px 12px 10px; }
     .case-card { padding: 14px 16px 16px; }
     .key-point {
         grid-template-columns: 32px minmax(0, 1fr);
