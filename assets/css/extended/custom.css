@@ -1007,8 +1007,7 @@ body.list:has(.post-grid) {
     color: var(--rev-muted);
 }
 .rev-history-meta time { font-variant-numeric: tabular-nums; }
-.rev-history-type,
-.rev-history-n {
+.rev-history-type {
     padding: 0 8px;
     border-radius: var(--ds-radius-full);
     background: var(--rev-chip-bg);
@@ -1020,6 +1019,24 @@ body.list:has(.post-grid) {
 .rev-history-summary {
     margin: 4px 0 0;
     color: var(--content);
+}
+/* 리비전 번호: 정보 줄 칩(카테고리 칩보다 옅게, 테두리형)과 수정 이력의 번호 */
+.post-meta .rev-chip {
+    display: inline-block;
+    padding: 0 8px;
+    border: 1px solid var(--rev-border);
+    border-radius: 10px;
+    background: var(--rev-bg);
+    color: var(--rev-tag);
+    font-size: 0.85em;
+    font-weight: 600;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+.rev-history-n {
+    font-weight: 700;
+    color: var(--rev-tag);
+    font-variant-numeric: tabular-nums;
 }
 @media (max-width: 640px) {
     .rev-notice { padding: 9px 12px; }

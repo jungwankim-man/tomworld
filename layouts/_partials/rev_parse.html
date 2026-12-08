@@ -1,0 +1,7 @@
+{{- /* 리비전 번호 읽기: 머리말 revisions(최신이 위)의 rev "3.1" → (dict "major" 3 "minor" 1 "label" "3.1").
+       rev가 글자라서 sort로 정렬하지 않고 머리말 순서를 그대로 쓴다. 숫자 3처럼 적힌 옛 값도 3.0으로 읽는다. */ -}}
+{{- $parts := split (printf "%v" .) "." -}}
+{{- $major := int (index $parts 0) -}}
+{{- $minor := 0 -}}
+{{- if gt (len $parts) 1 }}{{ $minor = int (index $parts 1) }}{{ end -}}
+{{- return (dict "major" $major "minor" $minor "label" (printf "%d.%d" $major $minor)) -}}

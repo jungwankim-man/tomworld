@@ -1,0 +1,6 @@
+{{- /* 글 머리 정보 줄의 리비전 번호 칩. single.html에서만 부른다(목록·홈 카드에는 없음).
+       revisions가 없는 글은 아무것도 그리지 않는다. */ -}}
+{{- if and .IsPage (eq .Section "posts") .Params.revisions -}}
+  {{- $top := partial "rev_parse.html" (index .Params.revisions 0).rev -}}
+&nbsp;·&nbsp;<span class="rev-chip" title="수정 이력 기준 리비전 번호">Rev {{ $top.label }}</span>
+{{- end -}}

@@ -1,14 +1,19 @@
 {{- /* 글 위 리비전 알림 한 줄.
-       머리말 revisions(최신이 위; rev·date·type·summary)에서 가장 큰 rev 하나만 그린다.
-       r1뿐이거나 revisions가 없으면 아무것도 그리지 않는다. 지난 리비전은 글 아래 수정 이력에. */ -}}
+       머리말 revisions(최신이 위)에서 맨 위부터 내려가며 처음 만나는 앞자리 리비전(소수점 0)을 고른다.
+       그 앞자리가 2 이상일 때만 그린다. 소수점 리비전(수정·다듬기)은 알림에 쓰지 않는다. */ -}}
 {{- if and .IsPage (eq .Section "posts") .Params.revisions -}}
-  {{- $revs := sort .Params.revisions "rev" "desc" -}}
-  {{- $last := index $revs 0 -}}
-  {{- if ge (int $last.rev) 2 -}}
-    {{- $d := time.AsTime $last.date -}}
+  {{- $pick := false -}}
+  {{- range .Params.revisions -}}
+    {{- if not $pick -}}
+      {{- $r := partial "rev_parse.html" .rev -}}
+      {{- if eq $r.minor 0 }}{{ $pick = dict "r" $r "e" . }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if and $pick (ge $pick.r.major 2) -}}
+    {{- $d := time.AsTime $pick.e.date -}}
 <aside class="rev-notice" role="note" aria-label="최근 수정 안내">
-  <span class="rev-notice-tag">{{ printf "%d월 %d일 %s" (int $d.Month) $d.Day $last.type }} <span class="rev-notice-n">(r{{ $last.rev }})</span></span>
-  <span class="rev-notice-text">{{ $last.summary }} <a class="rev-notice-link" href="#revision-history" onclick="var d=document.getElementById('revision-history');if(d)d.open=true;">수정 이력</a></span>
+  <span class="rev-notice-tag">{{ printf "%d월 %d일 %s" (int $d.Month) $d.Day $pick.e.type }} <span class="rev-notice-n">· Rev {{ $pick.r.label }}</span></span>
+  <span class="rev-notice-text">{{ $pick.e.summary }} <a class="rev-notice-link" href="#revision-history" onclick="var d=document.getElementById('revision-history');if(d)d.open=true;">수정 이력</a></span>
 </aside>
   {{- end -}}
 {{- end -}}
