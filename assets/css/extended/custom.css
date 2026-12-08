@@ -774,6 +774,12 @@ body.list:has(.post-grid) {
 .post-content.md-content .table-box-body table:not(.highlighttable, .highlight table) :is(th, td):is([style*="text-align:right"], [style*="text-align: right"], [align="right"]) {
     width: 1%;
 }
+/* 머리줄(열 이름)은 모든 열 가운데 정렬(tom 12-09). 본문 칸(td)은 그대로: 글자 열 왼쪽, 숫자 열 오른쪽.
+   숫자 열 머리 칸에는 마크다운 |---:| 가 인라인 style="text-align:right"를 넣으므로 !important로 이긴다.
+   폰 폭의 숫자 열 머리말 줄바꿈 허용(아래 미디어쿼리)과는 따로 움직인다. */
+.post-content.md-content .table-box-body table:not(.highlighttable, .highlight table) th {
+    text-align: center !important;
+}
 /* 폰: 상자 안 표는 칸 여백을 조금 줄이고, 숫자 열 머리말(예: "1Gb당(달러)")은 줄바꿈을 허용해
    글자 열이 한두 자씩 끊기지 않게 폭을 넘겨준다. 숫자 칸 자체는 계속 한 줄. */
 @media (max-width: 640px) {
