@@ -1,0 +1,9 @@
+{{- /* 강조 표 상자. 표(와 표 아래 한 줄 설명)를 감싸 눈에 띄게 한다.
+       사용: {{< highlight-table title="누가 만들었나" >}} | 표 | … {{< /highlight-table >}}
+       title은 생략 가능. 안쪽 마크다운은 블록으로 렌더한다. */ -}}
+<div class="hl-table">
+{{- with .Get "title" }}<p class="hl-table-title">{{ . }}</p>{{ end }}
+<div class="hl-table-body">
+{{ .Page.RenderString (dict "display" "block") (trim .Inner "\n") }}
+</div>
+</div>

@@ -1,0 +1,4 @@
+{{- /* "이 글의 핵심" 표시 한 줄. 장 첫머리에 둔다.
+       사용: {{< core-note >}}한 줄 설명{{< /core-note >}}
+       label(기본 "이 글의 핵심")로 표시 문구를 바꿀 수 있다. */ -}}
+<p class="core-note"><span class="core-note-label">{{ .Get "label" | default "이 글의 핵심" }}</span><span class="core-note-text">{{ .Inner | markdownify }}</span></p>

@@ -1,0 +1,9 @@
+{{- /* 사례 카드. 본문 속 구체 사례 하나를 카드로 보여 준다.
+       사용: {{< case title="회계사: …" >}}본문 마크다운{{< /case >}}
+       label(기본 "사례")로 머리표를 바꿀 수 있다. */ -}}
+<aside class="case-card">
+<p class="case-card-head"><span class="case-card-label">{{ .Get "label" | default "사례" }}</span>{{ with .Get "title" }}<strong class="case-card-title">{{ . }}</strong>{{ end }}</p>
+<div class="case-card-body">
+{{ .Page.RenderString (dict "display" "block") (trim .Inner "\n") }}
+</div>
+</aside>

@@ -1,0 +1,13 @@
+{{- /* 핵심 번호 카드. 글의 핵심 항목을 번호와 함께 돋보이게 한다.
+       사용: {{< key-point n="1" title="…" >}}본문 마크다운{{< /key-point >}}
+       n은 숫자나 "+" 같은 짧은 표시. 제목은 h3로 나가며 앵커 id가 붙는다. */ -}}
+{{- $title := .Get "title" -}}
+<section class="key-point">
+<div class="key-point-n" aria-hidden="true">{{ .Get "n" | default "•" }}</div>
+<div class="key-point-main">
+{{- with $title }}<h3 class="key-point-title" id="{{ . | anchorize }}">{{ . }}</h3>{{ end }}
+<div class="key-point-body">
+{{ .Page.RenderString (dict "display" "block") (trim .Inner "\n") }}
+</div>
+</div>
+</section>

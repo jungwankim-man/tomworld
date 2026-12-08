@@ -74,6 +74,16 @@ body {
     text-underline-offset: 3px;
     transition: color 0.15s ease;
 }
+/* 본문 링크: 얇고 연한 실제 밑줄(글자 아래로 띄워 글자를 가리지 않게), hover 때만 진하게.
+   2026-12-08: 배경 그라데이션 밑줄이 큰 글자를 가로질러 취소선처럼 보이던 문제로 교체. */
+.post-content a {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    text-decoration-skip-ink: auto;
+    text-decoration-color: color-mix(in srgb, var(--ds-primary) 35%, transparent);
+    transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
 .post-content a:hover {
     color: var(--ds-primary-hover);
     text-decoration-color: currentColor;
@@ -246,7 +256,12 @@ button:focus-visible,
 }
 
 /* (2) 글 읽기 폭 — 텍스트만 좁히고 미디어는 전폭 (Lovin/Comeau)
-   .post-content 전체를 묶으면 표/이미지도 같이 좁아지므로 텍스트 요소만 660px. */
+   .post-content 전체를 묶으면 표/이미지도 같이 좁아지므로 텍스트 요소만 좁힌다.
+   2026-12-08: 660px → 760px(18px 글자로 한 줄 42자 안팎). 글 페이지에서만
+   --main-width 를 800px 로 넓힌다. 목록/홈은 그대로, 폰은 화면 폭을 따른다. */
+body:has(.post-single) {
+    --main-width: 800px;
+}
 .post-single .post-content > p,
 .post-single .post-content > ul,
 .post-single .post-content > ol,
@@ -255,7 +270,7 @@ button:focus-visible,
 .post-single .post-content > h2,
 .post-single .post-content > h3,
 .post-single .post-content > h4 {
-    max-width: 660px;
+    max-width: 760px;
     margin-inline: auto;
 }
 
@@ -271,8 +286,8 @@ button:focus-visible,
     -webkit-text-fill-color: transparent;
 }
 
-/* (4) 링크 — hover 시 언더라인이 채워지는 슬라이드 (Lovin) */
-.post-content a,
+/* (4) 링크 — hover 시 언더라인이 채워지는 슬라이드 (Lovin)
+   2026-12-08: 본문(.post-content a)은 제외 — 위 "Links"의 실제 밑줄을 쓴다. */
 .first-entry .entry-content a {
     text-decoration: none;
     background-image: linear-gradient(var(--ds-primary), var(--ds-primary));
@@ -281,7 +296,6 @@ button:focus-visible,
     background-position: 0 calc(100% - 1px);
     transition: color 0.15s ease, background-size 0.2s ease;
 }
-.post-content a:hover,
 .first-entry .entry-content a:hover {
     background-size: 100% 2px;
     background-position: 0 100%;
@@ -332,8 +346,8 @@ button:focus-visible,
     background-position: 0 100%;
 }
 
-/* (보정 A) 표/코드블록은 텍스트 660보다 넉넉히, 컨테이너 전폭까지 (투자 분석 글 대응)
-   텍스트가 660으로 좁아진 만큼 표는 자연폭(콘텐츠 기준)으로 가운데 정렬,
+/* (보정 A) 표/코드블록은 텍스트 폭(760)보다 넉넉히, 컨테이너 전폭까지 (투자 분석 글 대응)
+   텍스트 폭이 제한된 만큼 표는 자연폭(콘텐츠 기준)으로 가운데 정렬,
    넘치면 가로 스크롤. 짧은 표가 과하게 좁아 보이면 min-width로 하한. */
 .post-single .post-content > table,
 .post-single .post-content > .highlight,
@@ -344,7 +358,7 @@ button:focus-visible,
     display: block;
     width: fit-content;
     max-width: 100%;
-    min-width: min(660px, 100%);
+    min-width: min(760px, 100%);
     overflow-x: auto;
 }
 
@@ -600,3 +614,179 @@ body.list:has(.post-grid) {
 .photogrid img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px;margin:0}
 .photogrid figcaption{font-size:.7rem;color:var(--secondary);line-height:1.3;margin-top:2px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 @media (max-width:600px){.photogrid{grid-template-columns:repeat(2,1fr);gap:5px}}
+
+/* ============================================================
+   글 강조 블록 shortcode (2026-12-08)
+   highlight-table(강조 표 상자) · case(사례 카드) ·
+   key-point(핵심 번호 카드) · core-note("이 글의 핵심" 한 줄).
+   색은 DS 토큰만 사용해 라이트/다크 모두 대응. 그림자 없음.
+   폭은 본문 텍스트와 같은 760px, 폰에서는 화면 폭에 맞춘다.
+   ============================================================ */
+.post-single .post-content > .hl-table,
+.post-single .post-content > .case-card,
+.post-single .post-content > .key-point,
+.post-single .post-content > .core-note {
+    max-width: 760px;
+    margin-inline: auto;
+    box-sizing: border-box;
+}
+
+/* ---- highlight-table: 강조 표 상자 ---- */
+.hl-table {
+    margin-block: 1.6em;
+    padding: 16px 18px 14px;
+    background: color-mix(in srgb, var(--ds-primary) 5%, var(--entry));
+    border: 1px solid color-mix(in srgb, var(--ds-primary) 35%, var(--ds-border));
+    border-radius: var(--ds-radius-md);
+}
+.post-content .hl-table-title {
+    margin: 0 0 12px;
+    font-size: 0.8em;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--ds-primary);
+}
+.hl-table-body {
+    overflow-x: auto; /* 폰에서 표가 넓으면 상자 안에서만 가로 스크롤 */
+}
+.post-content .hl-table-body table {
+    display: table;
+    width: 100%;
+    margin: 0;
+    background: var(--entry);
+    box-shadow: none;
+}
+.post-content .hl-table-body p {
+    margin: 10px 0 0;
+    font-size: 0.82em;
+    color: var(--secondary);
+}
+.post-content .hl-table-body p em {
+    font-style: normal;
+}
+
+/* ---- case: 사례 카드 ---- */
+.case-card {
+    margin-block: 1.4em;
+    padding: 16px 20px 18px;
+    background: var(--code-bg);
+    border: 1px solid var(--ds-border);
+    border-inline-start: 3px solid var(--ds-primary);
+    border-radius: var(--ds-radius-md);
+}
+.post-content .case-card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 10px;
+    margin: 0 0 8px;
+    line-height: 1.5;
+}
+.case-card-label {
+    flex: none;
+    padding: 1px 9px;
+    font-size: 0.72em;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--ds-primary);
+    border: 1px solid color-mix(in srgb, var(--ds-primary) 45%, transparent);
+    border-radius: var(--ds-radius-full);
+}
+.case-card-title {
+    min-width: 0;
+    font-size: 1em;
+    color: var(--primary);
+}
+.post-content .case-card-body > p {
+    margin: 0.7em 0 0;
+    font-size: 0.95em;
+}
+.post-content .case-card-body > p:first-child {
+    margin-top: 0;
+}
+
+/* ---- key-point: 핵심 번호 카드 ---- */
+.key-point {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    column-gap: 16px;
+    margin-block: 1.2em;
+    padding: 20px 22px;
+    background: var(--entry);
+    border: 1px solid color-mix(in srgb, var(--ds-primary) 35%, var(--ds-border));
+    border-radius: var(--ds-radius-md);
+}
+.key-point-n {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: var(--ds-primary);
+    background: color-mix(in srgb, var(--ds-primary) 12%, var(--entry));
+    border-radius: var(--ds-radius-full);
+}
+.post-content .key-point-title {
+    margin: 0 0 10px;
+    padding-top: 5px; /* 번호 동그라미와 첫 줄 높이 맞춤 */
+    font-size: 1.12em;
+    line-height: 1.45;
+    letter-spacing: -0.01em;
+}
+.post-content .key-point-body > :first-child {
+    margin-top: 0;
+}
+.post-content .key-point-body > :last-child {
+    margin-bottom: 0;
+}
+.post-content .key-point-body > p {
+    margin-block: 0.8em;
+}
+.post-content .key-point-body > p:first-child {
+    margin-top: 0;
+}
+.post-content .key-point-body > p:last-child {
+    margin-bottom: 0;
+}
+
+/* ---- core-note: "이 글의 핵심" 한 줄 ---- */
+.post-content .core-note {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 12px;
+    margin-block: 1.2em 1em;
+    font-size: 0.95em;
+    font-weight: 600;
+    color: var(--primary);
+}
+.core-note-label {
+    flex: none;
+    padding: 2px 11px;
+    font-size: 0.8em;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #fff;
+    background: var(--ds-primary);
+    border-radius: var(--ds-radius-full);
+}
+.core-note-text {
+    flex: 1 1 14em;
+    min-width: 0;
+}
+
+@media (max-width: 640px) {
+    .hl-table { padding: 12px 12px 10px; }
+    .case-card { padding: 14px 16px 16px; }
+    .key-point {
+        grid-template-columns: 32px minmax(0, 1fr);
+        column-gap: 12px;
+        padding: 16px 14px;
+    }
+    .key-point-n { width: 32px; height: 32px; font-size: 16px; }
+    .post-content .key-point-title { padding-top: 2px; }
+}
