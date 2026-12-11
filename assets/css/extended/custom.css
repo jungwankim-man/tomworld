@@ -1071,3 +1071,13 @@ body.list:has(.post-grid) {
     .rev-history > summary { padding: 11px 12px; }
     .rev-history-list { padding: 0 12px 4px; }
 }
+
+/* 본문 세로 사진(파일 이름에 -portrait): 펼친 폰·데스크톱에서 너무 길지 않게 높이 제한, 가운데 정렬 (2026-12-11) */
+.post-content img[src*="-portrait."] {
+    max-height: min(70vh, 560px);
+    width: auto;
+    max-width: 100%;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
