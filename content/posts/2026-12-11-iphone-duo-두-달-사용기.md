@@ -1,7 +1,7 @@
 ---
 title: "iPhone Duo 두 달 가까이, 접을 때와 펼칠 때 쓰는 앱이 달랐다"
-date: 2026-12-11T09:00:00+09:00
-draft: true
+date: 2026-12-11T13:45:10+09:00
+draft: false
 slug: iphone-duo-folded-unfolded-two-months
 cover:
   image: "/images/posts/2026-12-iphone-duo-folded-unfolded-two-months/cover.webp"
@@ -13,15 +13,20 @@ categoryLock: true
 tags: ["아이폰", "iPhone Duo", "폴더블"]
 description: "출시 첫 주에 산 첫 폴더블 아이폰 iPhone Duo를 두 달 가까이 쓰며 언제 접고 언제 펼쳤는지 정리했습니다. 펼친 화면은 만화책·동영상 플레이어·업무 도구가 됐고, 펼친 화면을 못 따라가는 앱의 아쉬움과 보호필름·배터리·무게 체감을 함께 담았습니다."
 postFormat: 1
+revisions:
+  - rev: "1.0"
+    date: 2026-12-11
+    type: 발행
+    summary: "첫 발행"
 ---
 <!-- 사진(2026-12-11 tom 직접 촬영, 사진 앱 가져오기 09:46 7장 중 5장 사용, 원본 HEIC는 사진 앱에 그대로). 12-11 tom 피드백("볼품없다, 구도·평행, 블러는 아주 약하게")으로 원본 HEIC에서 다시 만듦. 모두 EXIF·GPS 없이 webp.
 - 공통: 자르기 전에 기울기 실측 후 보정. 화면 사진은 켜진 화면의 네 모서리 직선으로 원근까지 펴서 직사각형으로(보정 후 직선 검출 0.0°), 케이스 사진은 폰 왼쪽 모서리·힌지 두 수직선을 정확히 수직으로 투시 보정.
 - 화면 가림(12-11 tom: "블러 덕지덕지 말고 전체 1에서 10 중 2, 그림체 인지는 괜찮아"): 부분 모자이크 없이 화면 사진 전체에 균일한 가우시안 블러 한 번. 반경 = 화면 폭 × 0.00175(원본 해상도 기준 약 4.8에서 5px). 3.5px에서는 POS 작은 글자가 OCR로 다수 읽혀 5px로 맞춤.
 - cover.webp ← 후보 b(E916F0FE 힌지·카메라 고리, tom 선택). 힌지 윗변 4.5° 기울기를 세로 전단(shear)으로 수평화(수직선 유지), 보정 후 직선 검출 0.0°.
 - reading-library-and-manga.webp(3장) ← 리디 서재(679D0E4E) + 만화 화면(0C43EE49). 화면 내용 방향대로 90° 돌려 둘 다 가로로, 좌우로 나란히(1600×564).
-- pos-app-unfolded-blurred.webp ← POS 보드(30FDDA72). 12-11 tom 피드백(근거 부실)으로 4장을 실사용 아쉬움으로 다시 쓰며 본문에서 뺌(파일만 남김).
+- pos-app-unfolded-blurred.webp ← POS 보드(30FDDA72). 12-11 tom 피드백(근거 부실)으로 4장을 실사용 아쉬움으로 다시 쓰며 본문에서 뺌, 발행 때 파일도 저장소에서 뺌(사본은 작업 폴더).
 - half-folded-case-back-portrait.webp(5장) ← 케이스 다른 컷(E916F0FE) 폰 전체, 위쪽 책상 끝·케이블은 잘라냄. -portrait로 CSS 높이 제한.
-- tiktok-lite-unfolded-blurred.webp(4장)·orca-unfolded-blurred.webp(3장) ← tom 화면 캡처 2장(_reports/personal/iphone-duo-covers/src). 같은 기준 전체 블러(폭×0.00175). 틱톡은 위쪽 Tomtom 알림 배너가 상태 표시와 같은 높이라 자르면 상태 표시도 잘려 그대로 둠, X 버튼은 이 캡처에 안 보여 캡션은 상태 표시만. Orca는 맥 원격 주소가 보이는 메시지(위쪽 y≤707)와 기기명 머리줄을 잘라내고 아래 687px만 사용.
+- tiktok-lite-unfolded-blurred.webp(4장)·orca-unfolded-blurred.webp(3장) ← tom 화면 캡처 2장(_reports/personal/iphone-duo-covers/src). 같은 기준 전체 블러(폭×0.00175). 틱톡은 12-11 tom 지시로 왼쪽 위 Tomtom 알림 배너만 지움(원본 x40-842·y50-221, 검은 여백은 검정, 영상 부분은 cv2.inpaint), 상태 표시는 남김, X 버튼은 이 캡처에 안 보여 캡션은 상태 표시만. Orca는 맥 원격 주소가 보이는 메시지(위쪽 y≤707)와 기기명 머리줄을 잘라내고 아래 687px만 사용.
 - 쓰지 않은 것: 대화 앱 화면 2장(A6639790·AE9F2F3C) — 개인·업무 대화와 뒤쪽 기기 스티커 전화번호.
 - 확인(2026-12-11 2차): 이미지 판독으로 표지 수평·두 화면 가로 나란히·블러 균일 확인. 이 강도에서 전화번호·사람 이름은 안 읽힘. POS의 큰 글자(오늘의 보드, To do 첫 줄 '블로그 글: … iPhone Duo 두 달 사용기', 'PCB … 커넥터 제조사 확인' 정도)와 서재 일부 유명 표지 제목은 알아볼 수 있음 — tom 지시대로 모자이크는 더하지 않음. -->
 
