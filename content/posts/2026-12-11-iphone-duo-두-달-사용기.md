@@ -5,7 +5,7 @@ draft: true
 slug: iphone-duo-folded-unfolded-two-months
 cover:
   image: "/images/posts/2026-12-iphone-duo-folded-unfolded-two-months/cover.webp"
-  alt: "반쯤 접어 세운 iPhone Duo의 뒷면, 노란색과 검은색 무늬 케이스를 끼운 모습"
+  alt: "반쯤 접어 세운 iPhone Duo의 힌지 쪽을 가까이서 본 모습, 옆 버튼과 노란색·검은색 무늬 케이스"
 images:
   - "/images/posts/2026-12-iphone-duo-folded-unfolded-two-months/cover.webp"
 categories: ["리뷰"]
@@ -14,13 +14,15 @@ tags: ["아이폰", "iPhone Duo", "폴더블"]
 description: "출시 첫 주에 산 첫 폴더블 아이폰 iPhone Duo를 두 달 가까이 쓰며 언제 접고 언제 펼쳤는지 정리했습니다. 펼친 화면은 만화책이 됐고, 직접 만든 앱을 두 폭에 맞춘 기록과 보호필름·배터리·무게 체감을 함께 담았습니다."
 postFormat: 1
 ---
-<!-- 사진(2026-12-11 tom 직접 촬영, 사진 앱 가져오기 09:46 7장 중 5장 사용, 원본은 사진 앱에 그대로). 모두 EXIF·GPS 없이 webp로 다시 저장.
-- cover.webp ← 반쯤 접어 세운 케이스 뒷면(27A35325, tom 결정 12-11). 화면은 꺼져 있음, 케이스 무늬 그대로. 폰이 잘리지 않게 사진 전체 높이를 1200×630에 넣고 양옆은 사진 바탕(매트) 가장자리 색 단색+아주 약한 세로 그라데이션으로 채우고 경계 110px 페이드(흐림 채움은 가려진 실수처럼 보여 교체).
-- pos-app-unfolded-blurred.webp(4장) ← 펼친 모습, POS 앱 보드 화면(30FDDA72). 화면 전체 흐림(업무 할 일·품번·태그가 보였음).
-- reading-library-and-manga.webp ← 왼쪽 리디 서재 격자(679D0E4E), 오른쪽 만화 화면(0C43EE49). 두 화면 모두 강한 흐림 — 작품 표지·제목·말풍선·그림을 알아볼 수 없게(tom 지시, 리디 작품 저작물). 상태 막대도 흐림.
-- half-folded-case-back-portrait.webp(5장) ← 케이스 뒷면 다른 컷(E916F0FE). 위쪽 160px(책상 끝·케이블) 잘라냄, 로고를 따로 키우지 않음. 이름의 -portrait로 CSS 높이 제한.
-- 쓰지 않은 것: 펼친 채 대화 앱(A6639790)·반쯤 접은 대화 앱(AE9F2F3C) — 개인·업무 대화와 뒤쪽 기기 스티커에 전화번호가 보여 제외.
-- 가림 처리 확인: 각 결과 사진을 이미지 판독으로 읽을 수 있는 글자·숫자·그림이 없는지 확인(2026-12-11). -->
+<!-- 사진(2026-12-11 tom 직접 촬영, 사진 앱 가져오기 09:46 7장 중 5장 사용, 원본 HEIC는 사진 앱에 그대로). 12-11 tom 피드백("볼품없다, 구도·평행, 블러는 아주 약하게")으로 원본 HEIC에서 다시 만듦. 모두 EXIF·GPS 없이 webp.
+- 공통: 자르기 전에 기울기 실측 후 보정. 화면 사진은 켜진 화면의 네 모서리 직선으로 원근까지 펴서 직사각형으로(보정 후 직선 검출 0.0°), 케이스 사진은 폰 왼쪽 모서리·힌지 두 수직선을 정확히 수직으로 투시 보정.
+- 화면 가림: 화면 전체에 아주 약한 흐림(반경 1.1px)만 주고, 읽히는 글자만 작은 모자이크로 가림 — 맥 OCR로 글자 위치를 찾아 가리고, 가린 뒤 OCR을 다시 돌려 남은 글자가 없을 때까지 반복 + 이미지 판독으로 남은 말풍선·표지 제목·숫자 추가 가림. '오늘의 보드' 제목만 남김.
+- cover.webp ← 후보 a(27A35325 가운데 클로즈업: 힌지 옆 버튼 + 노랑·검정 무늬, 왼쪽 1/3 여백). 후보 b(E916F0FE 힌지·카메라 고리), c(30FDDA72 펼친 화면)는 미리보기에서 tom 선택 대기 — 고르면 같은 경로로 교체.
+- reading-library-and-manga.webp(3장) ← 리디 서재(679D0E4E) + 만화 화면(0C43EE49). 격자·칸 배치·그림은 보이게, 제목·말풍선·효과음 글자만 가림.
+- pos-app-unfolded-blurred.webp(4장) ← POS 보드(30FDDA72). 메뉴·카드 배치는 보이게, 메뉴 이름·할 일·품번·숫자 글자만 가림.
+- half-folded-case-back-portrait.webp(5장) ← 케이스 다른 컷(E916F0FE) 폰 전체, 위쪽 책상 끝·케이블은 잘라냄. -portrait로 CSS 높이 제한.
+- 쓰지 않은 것: 대화 앱 화면 2장(A6639790·AE9F2F3C) — 개인·업무 대화와 뒤쪽 기기 스티커 전화번호.
+- 확인(2026-12-11): 이미지 판독으로 수평·읽히는 글자 없음·무슨 화면인지 알 수 있음 확인. -->
 
 iPhone Duo는 Apple이 2026년 9월 9일 공개하고 10월 23일 매장에 내놓은 첫 폴더블 iPhone입니다([Apple 뉴스룸](https://www.apple.com/kr/newsroom/2026/09/apple-unveils-iphone-duo/)). 저는 출시 첫 주에 사서 지금까지 두 달 가까이 쓰고 있습니다. 사양 정리는 많이 나와 있으니, 여기서는 실제로 무엇을 할 때 접어 두고 무엇을 할 때 펼쳤는지를 적어 봅니다.
 
@@ -60,9 +62,9 @@ iPhone Duo는 Apple이 2026년 9월 9일 공개하고 10월 23일 매장에 내�
 
 펼쳐서 가장 많이 하는 일은 **리디에서 만화 보기**입니다. 펼친 화면은 19.3cm로, Apple 설명으로는 iPhone 18 Pro Max보다 50% 넓습니다.
 
-![왼쪽은 리디 서재 화면, 오른쪽은 펼친 화면으로 만화를 보는 모습. 작품 표지와 말풍선은 흐림 처리했다](/images/posts/2026-12-iphone-duo-folded-unfolded-two-months/reading-library-and-manga.webp)
+![왼쪽은 리디 서재 화면, 오른쪽은 펼친 화면으로 만화를 보는 모습. 작품 제목과 말풍선 글자만 모자이크로 가렸다](/images/posts/2026-12-iphone-duo-folded-unfolded-two-months/reading-library-and-manga.webp)
 
-*왼쪽은 리디 서재, 오른쪽은 펼친 화면에서 만화를 보는 모습입니다. 작품 저작권 때문에 화면은 흐림 처리했습니다.*
+*왼쪽은 리디 서재, 오른쪽은 펼친 화면에서 만화를 보는 모습입니다. 작품 제목과 말풍선 글자는 가렸습니다.*
 
 두 화면은 가로세로 비율이 같게 설계돼, 접었다 펴도 내용이 비율 그대로 커진다는 것이 Apple의 설명입니다.
 
@@ -74,9 +76,9 @@ iPhone Duo는 Apple이 2026년 9월 9일 공개하고 10월 23일 매장에 내�
 
 저는 일·돈·생활 기록을 한곳에서 보는 웹 화면을 직접 만들고, 그 화면을 아이폰 앱으로 감싸 씁니다(이름은 POS). 접은 화면 기준 폭은 390px, 펼친 화면은 700pt 이상을 목표로 두고 양쪽을 맞췄습니다. 아래는 그때 작업 기록입니다.
 
-![펼친 iPhone Duo에서 직접 만든 POS 앱을 연 모습, 왼쪽 메뉴와 본문 카드가 나뉘어 보인다(내용은 흐림 처리)](/images/posts/2026-12-iphone-duo-folded-unfolded-two-months/pos-app-unfolded-blurred.webp)
+![펼친 iPhone Duo에서 직접 만든 POS 앱을 연 모습, 왼쪽 메뉴와 본문 카드가 나뉘어 보인다(글자는 모자이크로 가림)](/images/posts/2026-12-iphone-duo-folded-unfolded-two-months/pos-app-unfolded-blurred.webp)
 
-*펼친 화면에서 쓰는 직접 만든 앱입니다. 왼쪽 메뉴와 본문이 나란히 놓입니다. 업무 내용은 흐림 처리했습니다.*
+*펼친 화면에서 쓰는 직접 만든 앱입니다. 왼쪽 메뉴와 본문이 나란히 놓입니다. 업무 내용이 담긴 글자는 가렸습니다.*
 
 {{< key-point n="1" title="펼친 화면 기준을 실제 폭 600pt로 정했다" >}}
 화면 폭이 600pt 이상이면 왼쪽 메뉴와 본문을 나란히 놓고, 그보다 좁으면 아래쪽 탭으로 바꾸게 했습니다(11월 16일). 접은 화면은 휴대폰 앱 그대로, 펼친 화면은 태블릿처럼 쓰는 구성입니다.
@@ -143,4 +145,4 @@ iPhone Duo 시뮬레이터는 화면 캡처가 검은 화면으로 나와, 펼�
 - [iPhone Duo, 전 세계 Apple Store 매장에서 공식 출시 — Apple 뉴스룸 (2026-10-23)](https://www.apple.com/kr/newsroom/2026/10/iphone-duo-arrives-at-apple-store-locations-worldwide/)
 - [iPhone Duo 제품 사양 — Apple (KR)](https://www.apple.com/kr/iphone-duo/specs/)
 
-*표지 사진: 직접 촬영(2026년 12월 11일), 본문 사진도 같음. 화면 속 개인 정보와 작품 내용은 흐림 처리했습니다.*
+*표지 사진: 직접 촬영(2026년 12월 11일), 본문 사진도 같음. 화면 속 글자 중 개인 정보와 작품 제목·대사는 가렸습니다.*
