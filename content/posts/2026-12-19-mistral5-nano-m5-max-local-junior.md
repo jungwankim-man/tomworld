@@ -1,7 +1,7 @@
 ---
 title: "미스트랄5 나노, M5 Max 128GB에선 정확했지만 후임은 Qwen4"
-date: 2026-12-19T09:00:00+09:00
-draft: true
+date: 2026-12-19T07:03:00+09:00
+draft: false
 slug: mistral5-nano-m5-max-local-junior
 cover:
   image: "/images/posts/2026-12-mistral5-nano-m5-max-local-junior/cover.webp"
@@ -98,7 +98,7 @@ revisions:
 {{< highlight-table title="Qwen4 35B-A3B 후임 후보 4개, 24문항과 같은 시간대 속도" source="출처: 12/19 측정 원자료(bench.jsonl·speed.jsonl), analyze.py 중간값" >}}
 | 후보 | 통과 | 날짜 지어냄 | 짧은 일 속도 | 상주 |
 |---|---:|---:|---:|---:|
-| 지금 후임(짝 7회) | 8–10개 | 5–6번 | 기준 | 23–34GB |
+| 지금 후임(짝 7회) | 8–10개 | 5–6번 | 기준 | 27–34GB |
 | 언어 섞임 보정 LoRA | 11개 | 4번 | -34% | 27GB |
 | 6비트판(oQ6h-mtp) | 9개 | 6번 | -3% | 35GB |
 | ZETIC 한국어 4비트 | 23개 | 1번 | -23% | 25GB |
