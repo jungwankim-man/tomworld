@@ -1,5 +1,5 @@
 ---
-title: "iPhone Duo 두 달 가까이, 접을 때와 펼칠 때 쓰는 앱이 달랐다"
+title: "아이폰 폴더블 iPhone Duo 두 달 후기: 펼칠 때 앱이 달랐다"
 date: 2026-12-11T13:45:10+09:00
 draft: false
 slug: iphone-duo-folded-unfolded-two-months
