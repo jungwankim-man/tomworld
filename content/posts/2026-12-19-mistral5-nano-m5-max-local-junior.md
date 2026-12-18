@@ -1,5 +1,5 @@
 ---
-title: "미스트랄5 나노는 정확했지만 후임은 Qwen4 한국어판으로"
+title: "미스트랄5 나노, M5 Max 128GB에선 정확했지만 후임은 Qwen4"
 date: 2026-12-19T09:00:00+09:00
 draft: true
 slug: mistral5-nano-m5-max-local-junior
