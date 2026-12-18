@@ -1,7 +1,7 @@
 ---
 title: "KAIST 수능 우수자 전형 폐지, 과장을 걷어내도 남는 희망"
-date: 2026-12-19T08:51:33+09:00
-draft: true
+date: 2026-12-19T08:58:00+09:00
+draft: false
 slug: kaist-csat-track-abolished
 cover:
   image: "/images/posts/2026-12-kaist-csat-track-abolished/cover.webp"
@@ -13,6 +13,11 @@ categoryLock: true
 tags: ["KAIST", "수능", "수능우수자전형", "입시", "AI교육", "창업교육", "교육"]
 description: "KAIST가 2028학년도부터 수능 우수자 전형을 없애고 신입생 때부터 창업 교육을 하겠다는 소식을 다룬 SNS 글을 요약하고, 총장 인터뷰와 학내 신문으로 어디까지가 사실인지 확인했습니다. AI를 일에 써 본 사람이자 부모로서 느낀 희망도 함께 적습니다."
 postFormat: 1
+revisions:
+  - rev: "1.0"
+    date: 2026-12-19
+    type: 발행
+    summary: "첫 발행"
 ---
 <!-- 사실·출처표: $HOME/repo/_reports/blog-care/kaist-post-facts.md -->
 
