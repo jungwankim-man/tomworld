@@ -1,7 +1,7 @@
 ---
 title: "AI 비서 일주일 18억 토큰, 어디서 새고 어떻게 줄였나"
-date: 2026-12-20T18:00:00+09:00
-draft: true
+date: 2026-12-20T16:03:31+09:00
+draft: false
 slug: ai-agent-token-diet
 cover:
   image: "/images/posts/2026-12-ai-agent-token-diet/cover.webp"
@@ -13,6 +13,11 @@ categoryLock: true
 tags: ["AI에이전트", "토큰절감", "로컬LLM", "프롬프트캐시", "Qwen4", "업무자동화"]
 description: "AI 비서와 봇 여럿이 일주일에 클라우드 모델 입력 토큰 18억을 쓴 기록을 상태 DB와 호출 로그로 다시 쟀습니다. 토큰이 새는 곳 네 군데와, 로컬 후임 모델에 일을 넘겨 지금까지 줄인 만큼을 정리했습니다."
 postFormat: 1
+revisions:
+  - rev: "1.0"
+    date: 2026-12-20
+    type: 발행
+    summary: "첫 발행"
 ---
 <!-- 숫자 출처: 글에 쓴 숫자마다 원자료 위치를 적은 메모를 블로그 저장소 밖(blog-care 폴더의 token-post-numbers.md)에 따로 둠. 원자료 = 에이전트 상태 DB(세션 표·모델별 사용 표)와 에이전트 호출 로그. 표지 = 로컬 ComfyUI 생성(사람 없음) -->
 
