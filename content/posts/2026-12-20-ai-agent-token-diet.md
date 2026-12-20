@@ -5,7 +5,7 @@ draft: true
 slug: ai-agent-token-diet
 cover:
   image: "/images/posts/2026-12-ai-agent-token-diet/cover.webp"
-  alt: "어두운 서버 랙 앞에 빛나는 토큰 조각이 깔때기로 흘러드는 그림"
+  alt: "어두운 서버실 가운데 유리 깔때기로 금빛 토큰 조각이 흘러드는 그림"
 images:
   - "/images/posts/2026-12-ai-agent-token-diet/cover.webp"
 categories: ["업무자동화"]
