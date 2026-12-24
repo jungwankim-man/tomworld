@@ -2,7 +2,7 @@
 title: "6·3 지방선거 서울시장 초접전: 정원오 vs 오세훈 총정리와 최종 결과"
 date: 2026-05-27T19:49:47+09:00
 lastmod: 2026-11-20T16:30:00+09:00
-draft: false
+draft: true
 slug: "2026-05-27-63-local-elections-a-razor-thin-seoul-mayoral-race-jung-won-oh-vs-oh-se-hoon-ful"
 cover:
   image: "/images/posts/2026-05-27-63-local-elections-a-razor-thin-seoul-mayoral-race-jung-won-oh-vs-oh-se-hoon-ful/cover.png"

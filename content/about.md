@@ -37,8 +37,6 @@ searchHidden: true
 
 {{< category-posts cat="종목분석" count="5" >}}
 
-> 같은 흐름을 묶어 보고 싶다면 → [AI PCB 시리즈](/series/ai-pcb-시리즈/)
-
 ### 자동매매·모니터링 시스템 — 직접 만들어 보고 쓰는 글
 
 매수·매도 알림 봇과 백테스트 엔진을 직접 만들어 운영하면서 얻은 데이터·실패담을 글로
@@ -55,8 +53,6 @@ searchHidden: true
 정리하고, 1차 출처를 가능한 한 따라가며, 의견은 마지막에 따로 모아 둡니다.
 
 {{< category-posts cat="시사이슈" count="5" >}}
-
-> 묶음 보기 → [한국 건설 안전](/series/한국-건설-안전/) · [스타벅스 5·18 논란](/series/스타벅스-518-논란/)
 
 ### 생활·후기 — 실제 한 달 살아 본 기록
 
@@ -98,9 +94,7 @@ tomworld의 종목·자동매매 글은 **개인이 공부한 기록**이며, �
   [종목분석](/categories/종목분석/index.xml) · [자동매매시스템](/categories/자동매매시스템/index.xml) ·
   [시사이슈](/categories/시사이슈/index.xml) · [생활후기](/categories/생활후기/index.xml) ·
   [여행기술](/categories/여행기술/index.xml)
-- **시리즈별 RSS**: [AI PCB 시리즈](/series/ai-pcb-시리즈/index.xml) ·
-  [자동매매 백테스트](/series/자동매매-백테스트/index.xml) ·
-  [한국 건설 안전](/series/한국-건설-안전/index.xml)
+- **시리즈별 RSS**: [자동매매 백테스트](/series/자동매매-백테스트/index.xml)
 
 ---
 
