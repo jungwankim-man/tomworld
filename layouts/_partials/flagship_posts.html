@@ -1,0 +1,23 @@
+{{- /* 홈 첫 화면: 처음 온 사람이 먼저 읽을 글. 목록은 data/flagship.yaml.
+       글이 내려가면(draft) 그 줄만 빠지고 빌드는 깨지지 않는다. */ -}}
+{{- $list := slice -}}
+{{- range $row := site.Data.flagship -}}
+  {{- $slug := path.Base $row.path -}}
+  {{- range first 1 (where site.RegularPages "Slug" $slug) -}}
+    {{- $list = $list | append (dict "page" . "why" $row.why) -}}
+  {{- end -}}
+{{- end -}}
+{{- with $list }}
+<aside class="popular-posts flagship-posts" aria-label="처음 오셨다면">
+    <h2 class="popular-posts-title">처음 오셨다면</h2>
+    <ol class="popular-posts-list">
+        {{- range $i, $r := . }}
+        <li>
+            <span class="popular-rank" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>
+            <a href="{{ $r.page.RelPermalink }}">{{ $r.page.Title }}</a>
+            <span class="popular-posts-pv">{{ $r.why }}</span>
+        </li>
+        {{- end }}
+    </ol>
+</aside>
+{{- end -}}

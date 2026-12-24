@@ -1,7 +1,7 @@
 {{- /* Site override of PaperMod list.html (2026-09-30 매거진 레이아웃).
        - 모든 글 목록(홈·섹션·카테고리·태그)은 .post-grid 카드 그리드
        - 각 페이지 첫 글은 .featured(가로형 큰 카드)
-       - 홈 1쪽은 [대표 글 | 자주 찾는 글] 벤토 한 줄
+       - 홈 1쪽은 [최신 글 | 처음 오셨다면] 벤토 한 줄
        폭 전환은 전부 CSS(custom.css)의 미디어쿼리로만 한다. */ -}}
 {{- define "main" }}
 
@@ -53,7 +53,7 @@
   {{- if $isHomeFirst }}
 <section class="home-top">
   {{- partial "post_card.html" (dict "ctx" $page "class" "featured") }}
-  {{- partial "popular_posts.html" $ }}
+  {{- partial "flagship_posts.html" $ }}
 </section>
   {{- else }}
   {{- partial "post_card.html" (dict "ctx" $page "class" "featured featured-wide") }}

@@ -22,16 +22,17 @@ minify:
 params:
   env: production
   title: tomworld
-  description: "데이터로 받친 종목 분석과 직접 만든 자동매매 시스템 — 매일 부딪힌 것을 정리합니다"
+  description: "자동차 전장 부품을 20년 산 구매 담당자의 실무 노트. MLCC·메모리 부족 대응, AI로 일하는 법, 내 컴퓨터에서 돌리는 AI를 직접 해 보고 적습니다."
   author: Jungwan Kim
   hideAuthor: true
   keywords:
-    - 종목분석
-    - 자동매매
-    - 시사
-    - 투자일기
-    - 캠핑
-    - 생활기록
+    - 구매실무
+    - 전장부품
+    - MLCC
+    - 메모리
+    - LPDDR4
+    - 업무자동화
+    - 로컬LLM
   defaultTheme: auto
   disableLangToggle: true
   ShowReadingTime: true
@@ -74,12 +75,12 @@ params:
   tocopen: false
 
   homeInfoParams:
-    Title: "오늘 마주친 것을 정리합니다"
-    Content: >
-      종목 분석부터 시사 이슈, 자동매매 시스템 만든 이야기, 캠핑·생활 후기까지 —
-      분야는 제각각이지만, 들은 이야기를 옮기는 대신 한번 직접 해보거나 짚어 본 다음에 적어요.
+    Title: "자동차 부품 구매 20년, 직접 해 본 실무 노트"
+    Content: |
+      MLCC와 메모리가 모자랄 때 무엇을 물어야 하는지, AI에게 구매 일을 어디까지 맡겨도 되는지
+      직접 해 보고 적습니다. 자재·구매 담당자와 내 컴퓨터에서 AI를 돌려 보려는 분께 맞습니다.
 
-      → [전체 글](/posts/) · [소개](/about/)
+      바로 써 보는 계산기: [안전 재고](/posts/mlcc-buyers-edition-견적-방어-매뉴얼/#calc-stock) · [부품값 인상 영향](/posts/dram-price-2027-outlook/#calc-price) · [내 맥에 맞는 로컬 AI](/posts/local-ai-without-cuda-mac-m5/#calc-mac)
 
   assets:
     disableHLJS: false

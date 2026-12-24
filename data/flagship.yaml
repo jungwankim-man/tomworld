@@ -1,0 +1,18 @@
+# 홈 첫 화면 "처음 오셨다면" 목록. 글 주소는 slug, why는 읽고 나면 할 수 있는 일 한 줄.
+# 순서: 검색이나 AI 답변으로 실제 사람이 들어온 글을 앞에, 새로 고친 구매 글을 뒤에(2026-12-24 조회 기준)
+- path: /posts/2026-06-04-ai-서버-후발주자-베팅-ccl-m7m10-pcb-소재-핵심-공급망-정리/
+  why: 등급표와 견적서에 적을 네 가지
+- path: /posts/2026-06-23-ai로-만든-scm-자동화-대시보드-1편-데이터-흐름-한눈에/
+  why: AI에게 먼저 줄 다섯 질문
+- path: /posts/local-ai-without-cuda-mac-m5/
+  why: 내 맥 메모리로 도는 모델 찾기
+- path: /posts/ai-internal-tools-working-with-ai/
+  why: 살아남는 사내 도구의 공통점
+- path: /posts/mlcc-buyers-edition-견적-방어-매뉴얼/
+  why: 재고 없음 회신에 바로 보낼 메일 예문
+- path: /posts/dram-price-2027-outlook/
+  why: 사업계획 단가와 인상 영향 계산기
+- path: /posts/procurement-ai-6-cases/
+  why: AI가 만든 집계를 검산하는 법
+- path: /posts/nrpl-eol-parts-concept/
+  why: 마지막 주문 수량을 계산하는 예시

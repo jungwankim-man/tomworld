@@ -23,10 +23,11 @@ searchHidden: true
 
 | 카테고리 | RSS |
 |----------|-----|
-| 종목 분석 | [/categories/종목분석/index.xml](/categories/종목분석/index.xml) |
-| 자동매매 시스템 | [/categories/자동매매시스템/index.xml](/categories/자동매매시스템/index.xml) |
+| 구매실무 | [/categories/구매실무/index.xml](/categories/구매실무/index.xml) |
+| 업무자동화 | [/categories/업무자동화/index.xml](/categories/업무자동화/index.xml) |
 | 시사 이슈 | [/categories/시사이슈/index.xml](/categories/시사이슈/index.xml) |
-| 생활 후기 | [/categories/생활후기/index.xml](/categories/생활후기/index.xml) |
+| 여행·기술 | [/categories/여행기술/index.xml](/categories/여행기술/index.xml) |
+| 종목 분석 | [/categories/종목분석/index.xml](/categories/종목분석/index.xml) |
 
 각 [태그 페이지](/tags/)에서도 같은 방식으로 `<태그>/index.xml` 형태의 RSS를 제공합니다.
 
