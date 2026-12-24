@@ -1,0 +1,15 @@
+{
+  "note": "weight=가중치 파일(safetensors) 합계 GB(10진), 허깅페이스 mlx-community 저장소에서 2026-12-24 확인. kvb=문맥 1토큰당 바이트(config.json의 층 수×KV 헤드×헤드 크기×2(K,V)×2바이트, 문맥 전체를 보는 층만). fixed=창 크기가 고정된 층이 쓰는 MB. measured=true는 글쓴이 맥에서 잰 상주 메모리.",
+  "models": [
+    {"name": "Llama 3.2 3B", "quant": "4비트", "weight": 1.81, "kvb": 114688, "fixed": 0, "max": 131072},
+    {"name": "Qwen3 8B", "quant": "4비트", "weight": 4.61, "kvb": 147456, "fixed": 0, "max": 40960},
+    {"name": "Gemma 3 12B", "quant": "4비트", "weight": 8.03, "kvb": 65536, "fixed": 336, "max": 131072},
+    {"name": "Qwen3 14B", "quant": "4비트", "weight": 8.31, "kvb": 163840, "fixed": 0, "max": 40960},
+    {"name": "gpt-oss 20B", "quant": "4비트", "weight": 12.08, "kvb": 24576, "fixed": 3, "max": 131072},
+    {"name": "Gemma 3 27B", "quant": "4비트", "weight": 16.83, "kvb": 81920, "fixed": 436, "max": 131072},
+    {"name": "Qwen3 30B-A3B", "quant": "4비트", "weight": 17.17, "kvb": 98304, "fixed": 0, "max": 40960},
+    {"name": "Qwen4 35B-A3B", "quant": "4비트, 실측", "weight": 27, "kvb": 34304, "fixed": 0, "max": 262144, "measured": true},
+    {"name": "Llama 3.3 70B", "quant": "4비트", "weight": 39.69, "kvb": 327680, "fixed": 0, "max": 131072},
+    {"name": "gpt-oss 120B", "quant": "4비트", "weight": 63.39, "kvb": 36864, "fixed": 5, "max": 131072}
+  ]
+}

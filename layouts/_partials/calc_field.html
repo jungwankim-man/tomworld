@@ -1,0 +1,12 @@
+{{- /* 계산기 입력칸 하나: 이름 + 숫자칸 + (선택) 미끄럼 막대. dict: k label unit value min max step range(true면 막대) hint */ -}}
+{{- $id := printf "%s-%s" .box .k -}}
+<div class="calc-field">
+<label for="{{ $id }}">{{ .label }}</label>
+{{- if .range -}}
+<output data-for="{{ .k }}" data-unit="{{ .unit }}" for="{{ $id }}">{{ .value }}{{ .unit }}</output>
+<input id="{{ $id }}" type="range" data-k="{{ .k }}" min="{{ .min }}" max="{{ .max }}" step="{{ .step }}" value="{{ .value }}">
+{{- else -}}
+<span class="calc-num"><input id="{{ $id }}" type="number" inputmode="decimal" data-k="{{ .k }}" min="{{ .min }}" max="{{ .max }}" step="any" value="{{ .value }}"><span>{{ .unit }}</span></span>
+{{- end -}}
+{{- with .hint }}<small>{{ . }}</small>{{ end -}}
+</div>

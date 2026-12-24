@@ -1,0 +1,35 @@
+{{- /* 안전 재고·발주점 계산기(주 단위). 사용: {{< calc-safety-stock >}} */ -}}
+<section class="calc" id="calc-stock" data-calc="stock" aria-label="안전 재고와 발주점 계산기">
+<p class="calc-title">결품까지 몇 주, 안전 재고는 몇 주 치</p>
+<div class="calc-live" hidden>
+<div class="calc-grid calc-grid--top">
+{{ partial "calc_field.html" (dict "box" "stock" "k" "onhand" "label" "지금 재고와 확정 입고" "unit" "개" "value" 12000 "min" 0 "max" 1000000000) }}
+{{ partial "calc_field.html" (dict "box" "stock" "k" "demand" "label" "일주일에 쓰는 양" "unit" "개" "value" 1000 "min" 0 "max" 1000000000) }}
+{{ partial "calc_field.html" (dict "box" "stock" "k" "arrive" "label" "새 주문이 들어오기까지" "unit" "주" "value" 40 "min" 0 "max" 200) }}
+</div>
+<div class="calc-result" role="status" aria-live="polite"><strong data-out="gap"></strong><span data-out="gapSub"></span></div>
+<p class="calc-step">다음부터 비지 않으려면</p>
+{{ partial "calc_field.html" (dict "box" "stock" "k" "lead" "label" "평균 납기" "unit" "주" "value" 40 "min" 1 "max" 70 "step" 1 "range" true) }}
+{{ partial "calc_field.html" (dict "box" "stock" "k" "sdLead" "label" "납기가 흔들리는 폭(표준편차)" "unit" "주" "value" 4 "min" 0 "max" 20 "step" 0.5 "range" true) }}
+<fieldset class="calc-chips"><legend>결품 없이 버틸 확률</legend>
+{{- range slice 90 95 98 99 -}}<label><input type="radio" name="stock-service" data-k="service" value="{{ . }}"{{ if eq . 95 }} checked{{ end }}><span>{{ . }}%</span></label>{{- end -}}
+</fieldset>
+<div class="calc-result" role="status" aria-live="polite"><strong data-out="main"></strong><span data-out="sub"></span></div>
+<dl class="calc-facts"><div><dt>안전 재고에 묶이는 돈</dt><dd data-out="money"></dd></div><div><dt>납기 동안 쓸 양</dt><dd data-out="pipe"></dd></div></dl>
+<div class="calc-grid">
+{{ partial "calc_field.html" (dict "box" "stock" "k" "sdDemand" "label" "쓰는 양이 흔들리는 폭" "unit" "개" "value" 200 "min" 0 "max" 1000000000) }}
+{{ partial "calc_field.html" (dict "box" "stock" "k" "price" "label" "단가" "unit" "원" "value" 100 "min" 0 "max" 1000000000) }}
+</div></div>
+<div class="table-box table-box--plain"><p class="table-box-title">예시: 주 1,000개(흔들림 200개)를 쓸 때, 확률 95%</p><div class="table-box-body"><table>
+<thead><tr><th>납기(흔들림)</th><th style="text-align:right">안전 재고</th><th style="text-align:right">발주점</th></tr></thead><tbody>
+{{- range slice (slice 12 1) (slice 12 4) (slice 40 4) (slice 40 8) -}}
+{{- $l := index . 0 }}{{ $s := index . 1 -}}
+{{- $ss := mul 1.6449 (math.Sqrt (add (mul $l 40000.0) (mul 1000000.0 $s $s))) -}}
+<tr><td>{{ $l }}주(±{{ $s }}주)</td><td style="text-align:right">{{ printf "%.1f" (div $ss 1000) }}주 치</td><td style="text-align:right">{{ printf "%.1f" (div (add $ss (mul $l 1000)) 1000) }}주 치</td></tr>
+{{- end -}}
+</tbody></table></div><p class="table-box-source">출처: 아래 계산식. 설명용으로 만든 숫자이며 실제 회사 자료가 아닙니다</p></div>
+<details class="calc-more"><summary>계산식</summary>
+<p>비는 기간 = 새 주문이 들어오기까지의 주 − (지금 재고 ÷ 일주일 사용량). 모자란 수량 = 비는 기간 × 일주일 사용량. </p><p>안전 재고 = z × √(납기 × 사용량 흔들림² + 사용량² × 납기 흔들림²). 발주점 = 사용량 × 납기 + 안전 재고. z는 확률 90%에 1.28, 95%에 1.64, 98%에 2.05, 99%에 2.33입니다. 식은 <a href="https://en.wikipedia.org/wiki/Safety_stock">위키백과 Safety stock</a>의 재고 이론 표준식이고, 사용량과 납기가 정규분포로 서로 무관하게 흔들린다고 봅니다. 배분제처럼 물량이 아예 끊기는 상황은 이 식으로 막지 못합니다. 입력한 숫자는 이 화면 밖으로 나가지 않습니다.</p>
+</details>
+</section>
+{{ partial "calc_js.html" .Page }}

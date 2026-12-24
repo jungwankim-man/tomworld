@@ -1,0 +1,11 @@
+{{- /* 눌러야 불러오는 공식 유튜브 영상. 누르기 전에는 유튜브에 아무것도 요청하지 않는다(미리보기 그림도 없음).
+       스크립트가 꺼지면 유튜브 링크로 동작한다. 글당 최대 1개.
+       사용: {{< youtube-click id="…" title="영상 제목" channel="채널" length="13분 37초" date="2026년 6월" >}}영상에서 볼 곳 한두 문장{{< /youtube-click >}} */ -}}
+<figure class="yt-box">
+<a class="yt-lite" href="https://www.youtube.com/watch?v={{ .Get "id" }}" data-id="{{ .Get "id" }}" data-title="{{ .Get "title" }}" target="_blank" rel="noopener">
+<span class="yt-play" aria-hidden="true"></span>
+<span class="yt-text"><strong>{{ .Get "title" }}</strong><span>{{ .Get "channel" }} 공식 채널 · {{ .Get "length" }} · {{ .Get "date" }}</span><span>누르면 유튜브에서 불러와 재생합니다</span></span>
+</a>
+{{- with .Inner }}<figcaption>{{ . | $.Page.RenderString }}</figcaption>{{ end -}}
+</figure>
+{{ partial "calc_js.html" .Page }}

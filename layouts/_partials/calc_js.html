@@ -1,0 +1,6 @@
+{{- /* 계산기·동영상 스크립트. 쇼트코드가 부르고, 한 쪽에 한 번만 나간다. */ -}}
+{{- if not (.Store.Get "calcJS") -}}
+{{- .Store.Set "calcJS" true -}}
+{{- $js := resources.Get "js/calc.js" | minify | fingerprint -}}
+<script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+{{- end -}}

@@ -1,0 +1,44 @@
+{{- /* 맥 메모리로 도는 로컬 모델 계산기. 모델 값은 data/calc_models.json, 식은 assets/js/calc.js. 스크립트가 꺼지면 아래 표만 보인다.
+       사용: {{< calc-mac-llm >}} */ -}}
+{{- $models := site.Data.calc_models.models -}}
+<section class="calc" id="calc-mac" data-calc="mac" aria-label="맥 메모리로 도는 로컬 모델 계산기">
+<p class="calc-title">내 맥에서 어떤 모델이 돌까</p>
+<div class="calc-live" hidden>
+<fieldset class="calc-chips"><legend>맥 통합 메모리</legend>
+{{- range slice 16 24 32 36 48 64 96 128 256 512 -}}
+<label><input type="radio" name="mac-mem" data-k="mem" value="{{ . }}"{{ if eq . 32 }} checked{{ end }}><span>{{ . }}GB</span></label>
+{{- end -}}
+</fieldset>
+{{ partial "calc_field.html" (dict "box" "mac" "k" "ctx" "label" "한 번에 읽힐 글 길이" "unit" "토큰" "value" 8000 "min" 2000 "max" 128000 "step" 2000 "range" true) }}
+{{ partial "calc_field.html" (dict "box" "mac" "k" "apps" "label" "같이 켜 둘 앱과 맥OS 몫" "unit" "GB" "value" 8 "min" 4 "max" 64 "step" 1 "range" true) }}
+<div class="calc-result" role="status" aria-live="polite"><strong data-out="main"></strong><span data-out="sub"></span></div>
+<ul class="calc-rows" data-out="rows"></ul>
+<details class="calc-more"><summary>목록에 없는 모델 직접 넣기</summary>
+<div class="calc-grid">
+{{ partial "calc_field.html" (dict "box" "mac" "k" "params" "label" "매개변수" "unit" "B(십억)" "value" 0 "min" 0 "max" 2000) }}
+<fieldset class="calc-chips"><legend>양자화</legend>
+{{- range slice 4 8 16 -}}<label><input type="radio" name="mac-bits" data-k="bits" value="{{ . }}"{{ if eq . 4 }} checked{{ end }}><span>{{ . }}비트</span></label>{{- end -}}
+</fieldset>
+</div></details>
+<script type="application/json">{{ $models | jsonify | safeJS }}</script>
+</div>
+<div class="table-box table-box--plain"><p class="table-box-title">글 8,000토큰을 읽힐 때 필요한 메모리</p><div class="table-box-body"><table>
+<thead><tr><th>모델</th><th style="text-align:right">필요</th><th style="text-align:right">최소 맥</th></tr></thead><tbody>
+{{- range $models -}}
+{{- $need := add .weight (div .fixed 1000.0) (div (mul .kvb 8000.0) 1000000000.0) -}}
+{{- $min := "없음" -}}
+{{- range slice 16 24 32 36 48 64 96 128 256 512 -}}
+{{- $gb := mul . 1.073741824 -}}
+{{- $lim := cond (le . 32) (div (mul $gb 2.0) 3.0) (mul $gb 0.75) -}}
+{{- $room := math.Min $lim (sub $gb 8) -}}
+{{- if and (eq $min "없음") (le $need $room) }}{{ $min = printf "%dGB" . }}{{ end -}}
+{{- end -}}
+<tr><td>{{ .name }} <small>({{ .quant }})</small></td><td style="text-align:right">{{ printf "%.1f" $need }}GB</td><td style="text-align:right">{{ $min }}</td></tr>
+{{- end -}}
+</tbody></table></div><p class="table-box-source">출처: 가중치와 구조는 허깅페이스 mlx-community 저장소(12월 24일 확인), Qwen4는 글쓴이 맥 실측. 앱과 맥OS 몫 8GB 기준</p></div>
+<details class="calc-more"><summary>계산식</summary>
+<p>필요 메모리 = 가중치 파일 크기 + 문맥 1토큰당 바이트 × 글 길이. 모델이 쓸 수 있는 메모리는 GPU 기본 한도(32GB 맥까지 3분의 2, 36GB 맥부터 4분의 3)와 "전체에서 앱 몫을 뺀 값" 가운데 작은 쪽입니다. 그 85%를 넘으면 빠듯함으로 표시합니다. 직접 입력은 매개변수 × (비트 + 0.5) ÷ 8로 가중치만 어림합니다. 들어간다는 것과 빠르다는 것은 다릅니다. 속도는 계산하지 않습니다.</p>
+<p>출처: 가중치와 구조는 허깅페이스 mlx-community 저장소(12월 24일 확인), Qwen4는 글쓴이 맥 실측.</p>
+</details>
+</section>
+{{ partial "calc_js.html" .Page }}

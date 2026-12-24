@@ -1,0 +1,25 @@
+{{- /* PCB 인상 요청 검산기. 사용: {{< calc-pcb-check >}} */ -}}
+<section class="calc" id="calc-pcb" data-calc="pcb" aria-label="PCB 인상 요청 검산기">
+<p class="calc-title">인상 요청, 얼마까지 자료로 설명되나</p>
+<div class="calc-live" hidden>
+<div class="calc-grid">
+{{ partial "calc_field.html" (dict "box" "pcb" "k" "share" "label" "기준일의 CCL 몫" "unit" "%" "value" 35 "min" 0 "max" 100) }}
+{{ partial "calc_field.html" (dict "box" "pcb" "k" "rise" "label" "그 뒤 CCL 인상률" "unit" "%" "value" 20 "min" -90 "max" 1000) }}
+{{ partial "calc_field.html" (dict "box" "pcb" "k" "oshare" "label" "다른 오른 항목의 몫" "unit" "%" "value" 10 "min" 0 "max" 100) }}
+{{ partial "calc_field.html" (dict "box" "pcb" "k" "orise" "label" "그 항목 인상률" "unit" "%" "value" 15 "min" -90 "max" 1000) }}
+{{ partial "calc_field.html" (dict "box" "pcb" "k" "already" "label" "기준일 뒤 이미 올려 준 폭" "unit" "%" "value" 0 "min" 0 "max" 1000) }}
+{{ partial "calc_field.html" (dict "box" "pcb" "k" "ask" "label" "이번에 요청받은 폭" "unit" "%" "value" 30 "min" 0 "max" 1000) }}
+</div>
+<div class="calc-result" role="status" aria-live="polite"><strong data-out="main"></strong><span data-out="sub"></span></div>
+</div>
+<div class="table-box table-box--plain"><p class="table-box-title">예시: CCL 몫 30%, 다른 원가는 그대로</p><div class="table-box-body"><table>
+<thead><tr><th>기준일 뒤 CCL</th><th style="text-align:right">올려 준 적 없음</th><th style="text-align:right">12% 올려 줌</th></tr></thead><tbody>
+{{- range slice 20 50 100 -}}{{- $f := mul 0.3 . }}{{ $g := mul 100 (sub (div (add 1.0 (div $f 100.0)) 1.12) 1) -}}
+<tr><td>{{ . }}% 인상</td><td style="text-align:right">{{ printf "%.1f" $f }}%</td><td style="text-align:right">{{ if le $g 0.0 }}더 올릴 폭 없음{{ else }}{{ printf "%.1f" $g }}%{{ end }}</td></tr>
+{{- end -}}
+</tbody></table></div><p class="table-box-source">출처: 아래 계산식. 설명용으로 만든 숫자이며 실제 회사 자료가 아닙니다</p></div>
+<details class="calc-more"><summary>계산식</summary>
+<p>설명되는 폭 = (1 + CCL 몫 × CCL 인상률 + 다른 항목의 몫 × 인상률) ÷ (1 + 이미 올려 준 폭) − 1. 몫과 인상률은 같은 기준일에서 잰 값이어야 합니다. 적지 않은 원가와 환율은 그대로라고 봅니다. 입력한 숫자는 이 화면 밖으로 나가지 않습니다.</p>
+</details>
+</section>
+{{ partial "calc_js.html" .Page }}
