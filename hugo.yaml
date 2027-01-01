@@ -96,46 +96,31 @@ params:
     client: "ca-pub-3724310991533599"
 
 menu:
+  # 휴대폰 390폭 한 줄에 다 들어오는 수만 둔다. 태그·아카이브·문의·변경 이력·개인정보처리방침은 맨 아래 링크에 있다.
   main:
     - identifier: posts
       name: 글
       url: /posts/
       weight: 10
+    - identifier: tools
+      name: 써 보기
+      url: /tools/
+      weight: 20
     - identifier: categories
       name: 카테고리
       url: /categories/
-      weight: 15
-    - identifier: search
-      name: 검색
-      url: /search/
-      weight: 17
-    - identifier: tags
-      name: 태그
-      url: /tags/
-      weight: 20
-    - identifier: archives
-      name: 아카이브
-      url: /archives/
       weight: 30
+    - identifier: series
+      name: 시리즈
+      url: /series/
+      weight: 40
     - identifier: subscribe
       name: 구독
       url: /subscribe/
-      weight: 35
+      weight: 50
     - identifier: about
       name: 소개
       url: /about/
-      weight: 40
-    - identifier: contact
-      name: 문의
-      url: /contact/
-      weight: 50
-    - identifier: changelog
-      name: 변경 이력
-      url: /changelog/
-      weight: 55
-    - identifier: privacy
-      name: 개인정보처리방침
-      url: /privacy/
       weight: 60
 
 # static/images를 assets로도 읽는다: 화면에 맞는 작은 그림을 빌드할 때 만든다(layouts/_partials/fn/img.html)

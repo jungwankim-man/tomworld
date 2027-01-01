@@ -3,21 +3,18 @@
 {{- if not (.Param "hideFooter") }}
 <footer class="footer">
     <div class="footer-inner">
-        <div class="footer-row">
-            <span>&copy; {{ now.Year }} <a href="{{ "" | absLangURL }}">tomworld</a></span>
-            <span>·</span>
+        <nav class="footer-row footer-links" aria-label="아래 메뉴">
             <a href="/about/">소개</a>
-            <span>·</span>
-            <a href="/contact/">문의</a>
-            <span>·</span>
+            <a href="/posts/">전체 글</a>
+            <a href="/tags/">태그</a>
+            <a href="/archives/">아카이브</a>
             <a href="/subscribe/">구독</a>
-            <span>·</span>
+            <a href="/contact/">문의</a>
             <a href="/changelog/">변경 이력</a>
-            <span>·</span>
-            <a href="/privacy/">개인정보</a>
-        </div>
+            <a href="/privacy/">개인정보처리방침</a>
+        </nav>
         <div class="footer-row footer-meta">
-            <span>운영자: <a href="mailto:pzi0821@gmail.com">Jungwan Kim</a></span>
+            <span>&copy; {{ now.Year }} tomworld · 운영자: <a href="mailto:pzi0821@gmail.com">Jungwan Kim</a></span>
             <span>·</span>
             <span>본문 라이선스: 출처 표기 시 인용 가능 (상업적 이용은 사전 협의)</span>
         </div>
@@ -36,14 +33,6 @@
         </div>
     </div>
 </footer>
-<style>
-.footer .footer-inner { display: flex; flex-direction: column; gap: 0.4em; max-width: var(--main-width); margin: 0 auto; padding: calc(var(--gap) / 1.5) var(--gap); }
-.footer .footer-row { display: flex; flex-wrap: wrap; gap: 0.4em 0.5em; align-items: center; font-size: 0.85em; color: var(--secondary); }
-.footer .footer-row a { color: var(--secondary); border-bottom: none; }
-.footer .footer-row a:hover { color: var(--primary); }
-.footer .footer-meta { font-size: 0.8em; opacity: 0.85; }
-.footer .footer-credits { font-size: 0.75em; opacity: 0.7; }
-</style>
 {{- end }}
 
 {{- if (not site.Params.disableScrollToTop) }}

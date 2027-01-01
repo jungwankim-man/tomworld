@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="ko" dir="ltr" data-theme="auto">
+<head>
+    {{- partial "head.html" . }}
+</head>
+{{- /* class=list는 테마 목록 모양. 글과 도구 페이지에는 붙이지 않는다 */}}
+<body{{ if or (ne .Kind "page") (in (slice "archives" "search") .Layout) }} class="list"{{ end }} id="top">
+    {{ partial "header.html" . }}
+    <main class="main" id="main" tabindex="-1">
+        {{- block "main" . }}{{ end }}
+    </main>
+    {{ partial "footer.html" . }}
+</body>
+</html>
