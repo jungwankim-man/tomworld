@@ -1,7 +1,8 @@
 {{- /* 모든 글의 "다음에 읽을 글"을 한 번에 정한다. 글 주소 → 글 1편에서 3편.
        1) 태그나 카테고리가 겹치는 글만, 가까운 순서로 3편까지. 모자라도 상관없는 글로 채우지 않는다.
-          카테고리에 글이 한두 편뿐이면 data/near_posts.yaml에 적은 글까지만 본다
-       2) 아무 글에서도 추천되지 않는 글은, 그 글과 겹치는 글의 빈칸이나 마지막 칸에 넣는다.
+          카테고리에 글이 한두 편뿐이면 data/near_posts.yaml의 category에 적은 글까지만 본다
+       2) 같은 파일의 own(추천을 통째로)과 add(마지막 자리에 한 편)를 넣는다
+       3) 아무 글에서도 추천되지 않는 글은, 그 글과 겹치는 글의 빈칸이나 마지막 칸에 넣는다.
           밀려나는 글은 다른 곳에서도 추천되는 글만 고른다. */ -}}
 {{- $posts := where site.RegularPages "Section" "posts" -}}
 {{- $s := newScratch -}}{{- $s.SetInMap "in" "" 0 -}}{{- $s.SetInMap "used" "" false -}}
@@ -11,11 +12,32 @@
   {{- $near := complement $skip ($posts.Related .) -}}
   {{- range .GetTerms "categories" }}{{ $near = union $near (complement $skip .Pages) }}{{ end -}}
   {{- if lt (len $near) 3 -}}
-    {{- range .GetTerms "categories" }}{{ range index hugo.Data.near_posts .Title }}{{ $near = union $near (complement $skip (where $posts "Slug" .)) }}{{ end }}{{ end -}}
+    {{- range .GetTerms "categories" }}{{ range index hugo.Data.near_posts.category .Title }}{{ $near = union $near (complement $skip (where $posts "Slug" .)) }}{{ end }}{{ end -}}
   {{- end -}}
   {{- $s.SetInMap "near" .RelPermalink $near -}}
   {{- $s.SetInMap "pick" .RelPermalink (first 3 $near) -}}
   {{- range first 3 $near }}{{ $s.SetInMap "in" .RelPermalink (add 1 (index ($s.Get "in") .RelPermalink | default 0)) }}{{ end -}}
+{{- end -}}
+{{- range $slug, $list := hugo.Data.near_posts.own -}}
+  {{- with partial "fn/post_by_slug.html" $slug -}}
+    {{- $new := slice -}}
+    {{- range $list }}{{ with partial "fn/post_by_slug.html" . }}{{ $new = $new | append . }}{{ $s.SetInMap "in" .RelPermalink (add 1 (index ($s.Get "in") .RelPermalink | default 0)) }}{{ end }}{{ end -}}
+    {{- range index ($s.Get "pick") .RelPermalink }}{{ $s.SetInMap "in" .RelPermalink (sub (index ($s.Get "in") .RelPermalink) 1) }}{{ end -}}
+    {{- $s.SetInMap "pick" .RelPermalink $new -}}
+    {{- $s.SetInMap "used" .RelPermalink true -}}
+  {{- end -}}
+{{- end -}}
+{{- range $host, $guest := hugo.Data.near_posts.add -}}
+  {{- $h := partial "fn/post_by_slug.html" $host -}}{{- $g := partial "fn/post_by_slug.html" $guest -}}
+  {{- if and $h $g -}}
+    {{- $new := slice -}}
+    {{- range $i, $p := index ($s.Get "pick") $h.RelPermalink -}}
+      {{- if lt $i 2 }}{{ $new = $new | append $p }}{{ else }}{{ $s.SetInMap "in" $p.RelPermalink (sub (index ($s.Get "in") $p.RelPermalink) 1) }}{{ end -}}
+    {{- end -}}
+    {{- $s.SetInMap "pick" $h.RelPermalink ($new | append $g) -}}
+    {{- $s.SetInMap "in" $g.RelPermalink (add 1 (index ($s.Get "in") $g.RelPermalink | default 0)) -}}
+    {{- $s.SetInMap "used" $h.RelPermalink true -}}
+  {{- end -}}
 {{- end -}}
 {{- range $orphan := $posts -}}
   {{- if not (index ($s.Get "in") .RelPermalink) -}}
@@ -41,5 +63,8 @@
       {{- end -}}
     {{- end -}}
   {{- end -}}
+{{- end -}}
+{{- range $posts -}}
+  {{- if not (index ($s.Get "in") .RelPermalink) }}{{ warnf "어느 글에서도 추천되지 않는 글: %s (data/near_posts.yaml의 add에 적는다)" .Slug }}{{ end -}}
 {{- end -}}
 {{- return ($s.Get "pick") -}}

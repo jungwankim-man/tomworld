@@ -1,0 +1,5 @@
+{{- /* slug로 글을 찾는다. 목록에서 뺀 글(build list: never)은 파일 이름으로 찾는다. 없으면 빌드에서 경고하고 false. */ -}}
+{{- $slug := . -}}{{- $r := false -}}
+{{- with where (where site.RegularPages "Section" "posts") "Slug" $slug }}{{ $r = index . 0 }}{{ else }}{{ with site.GetPage (printf "/posts/%s" $slug) }}{{ $r = . }}{{ end }}{{ end -}}
+{{- if not $r }}{{ warnf "data/near_posts.yaml의 글을 찾지 못함: %s" $slug }}{{ end -}}
+{{- return $r -}}
