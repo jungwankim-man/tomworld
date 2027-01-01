@@ -1,0 +1,11 @@
+{{- /* 공유. 휴대폰은 공유 창(카카오톡·문자 등)을 열고, 컴퓨터는 주소를 복사한다. 스크립트가 꺼지면 X·페이스북 링크만 보인다. */ -}}
+<section class="share-row" aria-label="이 글 나누기">
+  <strong>아는 분께도 쓸모 있을 글이라면</strong>
+  <div class="act-row">
+    <button type="button" class="btn btn-main" data-share="{{ .Permalink }}" data-title="{{ .Title | plainify }}" hidden>공유하기</button>
+    <button type="button" class="btn" data-copy="{{ .Permalink }}" hidden>주소 복사</button>
+    <a class="btn" target="_blank" rel="noopener noreferrer" href="https://x.com/intent/tweet/?text={{ .Title | plainify | urls.PathEscape }}&amp;url={{ .Permalink | urls.PathEscape }}">X</a>
+    <a class="btn" target="_blank" rel="noopener noreferrer" href="https://facebook.com/sharer/sharer.php?u={{ .Permalink | urls.PathEscape }}">페이스북</a>
+  </div>
+</section>
+{{ partial "site_js.html" . }}

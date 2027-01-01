@@ -33,6 +33,8 @@
   {{- partial "cover.html" (dict "cxt" . "IsSingle" true "isHidden" $isHidden) }}
   {{- /* site override: 최신 리비전 알림 한 줄(머리말 revisions, r2 이상일 때만) */}}
   {{- partial "revision_notice.html" . }}
+  {{- partial "stale_notice.html" . }}
+  {{- partial "series_nav.html" (dict "page" . "full" false) }}
   {{- if (.Param "ShowToc") }}
   {{- partial "toc.html" . }}
   {{- end }}
@@ -49,20 +51,17 @@
 
   <footer class="post-footer">
     {{- $tags := .Language.Params.Taxonomies.tag | default "tags" }}
-    <ul class="post-tags">
-      {{- range ($.GetTerms $tags) }}
-      <li><a href="{{ .Permalink }}">{{ .LinkTitle }}</a></li>
+    {{- with .GetTerms $tags }}
+    <ul class="post-tags" aria-label="태그">
+      {{- range . }}
+      <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}{{ if gt (len .Pages) 1 }} <small>{{ len .Pages }}</small>{{ end }}</a></li>
       {{- end }}
     </ul>
-    {{- if (.Param "ShowPostNavLinks") }}
-    {{- partial "post_nav_links.html" . }}
     {{- end }}
-    {{- if (and site.Params.ShowShareButtons (ne .Params.disableShare true)) }}
-    {{- partial "share_icons.html" . -}}
-    {{- end }}
+    {{- if eq .Section "posts" }}{{ partial "post_nav_links.html" . }}{{ end }}
   </footer>
 
-  {{- if (.Param "comments") }}
+  {{- if and (.Param "comments") (eq .Section "posts") }}
   {{- partial "comments.html" . }}
   {{- end }}
 </article>

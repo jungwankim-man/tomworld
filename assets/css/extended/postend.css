@@ -1,0 +1,25 @@
+/* ============================================================
+   글 위 시리즈 줄, 글 끝(나누기·시리즈·다음 글·구독·댓글) (2027-01-01)
+   ============================================================ */
+.series-line { max-width: 760px; margin: 14px auto 0; font-size: 15px; font-weight: 600; }
+.series-line a { display: inline-block; padding: 8px 0; color: var(--ds-code-fg); }
+.stale-notice { max-width: 760px; margin: 16px auto 0; padding: 12px 16px; border-radius: var(--ds-radius-sm); background: color-mix(in srgb, #ffb340 16%, transparent); font-size: 15px; line-height: 1.6; word-break: keep-all; }
+.share-row, .series-box, .subscribe-cta, .around { max-width: 760px; margin: 28px auto 0; word-break: keep-all; }
+.share-row > strong { font-size: 17px; } .share-row .act-row { margin-top: 12px; }
+.share-row [hidden] { display: none; }
+.series-box { padding: 20px 20px 10px; border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--entry); scroll-margin-top: 16px; }
+.series-box h2 { font-size: 18px; line-height: 1.45; } .series-box h2 small { margin-left: 4px; font-size: 14px; font-weight: 400; color: var(--secondary); }
+.series-box ol { margin: 8px 0 0; padding-left: 22px; }
+.series-box li { font-size: 16px; line-height: 1.5; } .series-box li a, .series-box li span { display: block; padding: 8px 0; }
+.series-box li a { color: var(--ds-code-fg); } .series-box li a:hover { text-decoration: underline; }
+.series-box .is-now { font-weight: 700; }
+.subscribe-cta { padding: 20px; border-radius: var(--ds-radius-lg); background: var(--tertiary); }
+.subscribe-cta p { font-size: 15.5px; line-height: 1.65; color: var(--content); } .subscribe-cta strong { display: block; font-size: 17px; color: var(--primary); }
+.post-footer .post-tags { margin-top: 26px; } .post-tags small { color: inherit; opacity: 0.75; }
+.around { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.around a { padding: 12px 0; font-size: 15.5px; line-height: 1.5; color: var(--content); } .around a:hover { color: var(--ds-primary); }
+.around small { display: block; margin-bottom: 2px; font-size: 13px; color: var(--secondary); } .around a[rel="prev"]:last-child:not(:first-child) { text-align: right; }
+.comments { max-width: 760px; margin: 0 auto; }
+.comments-note { margin: 0 0 16px; font-size: 15px; line-height: 1.65; color: var(--secondary); word-break: keep-all; } .comments-note a { color: var(--ds-code-fg); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 560px) { .around { grid-template-columns: 1fr; gap: 0; } .around a[rel="prev"]:last-child:not(:first-child) { text-align: left; } }
+.post-meta a.post-meta-cat { text-decoration: none; }

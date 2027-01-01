@@ -142,3 +142,12 @@ outputs:
     - HTML
     - RSS
     - JSON
+
+# 다음에 읽을 글: 태그가 많이 겹칠수록 앞. 시리즈는 따로 보여 준다(_partials/series_nav.html)
+related:
+  includeNewer: true
+  threshold: 5
+  toLower: true
+  indices:
+    - {name: tags, weight: 100}
+    - {name: categories, weight: 30}

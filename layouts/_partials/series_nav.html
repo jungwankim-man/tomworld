@@ -1,0 +1,20 @@
+{{- /* 시리즈 이동. dict: page, full(true면 글 끝의 전체 목록, 아니면 글 위의 한 줄). 먼저 쓴 글이 1편이다. */ -}}
+{{- $p := .page -}}{{- $full := .full -}}
+{{- range first 1 ($p.GetTerms "series") -}}
+  {{- $list := .Pages.ByDate -}}{{- $n := 0 -}}
+  {{- range $i, $x := $list }}{{ if eq $x $p }}{{ $n = add $i 1 }}{{ end }}{{ end -}}
+  {{- if gt (len $list) 1 -}}
+  {{- if $full }}
+<nav class="series-box" id="series" aria-label="시리즈 글">
+  <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a> <small>{{ len $list }}편 가운데 {{ $n }}편</small></h2>
+  <ol>
+    {{- range $list }}
+    <li{{ if eq . $p }} class="is-now"{{ end }}>{{ if eq . $p }}<span aria-current="page">{{ .Title }}</span>{{ else }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</li>
+    {{- end }}
+  </ol>
+</nav>
+  {{- else }}
+<p class="series-line"><a href="#series">{{ .Title }} 시리즈 {{ $n }}/{{ len $list }}</a></p>
+  {{- end -}}
+  {{- end -}}
+{{- end -}}
