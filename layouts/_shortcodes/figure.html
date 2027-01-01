@@ -1,0 +1,8 @@
+{{- /* 테마의 figure를 덮어쓴다: 화면에 맞는 그림과 가로세로 값을 쓰도록(_partials/fn/img.html). 링크·제목·출처는 지금 글에서 쓰지 않아 설명(caption)만 둔다. */ -}}
+{{- $i := partial "fn/img.html" (dict "src" (.Get "src")) -}}
+<figure{{ if eq (.Get "align") "center" }} class="align-center"{{ end }}>
+<img loading="lazy" decoding="async" src="{{ $i.src }}{{ if eq (.Get "align") "center" }}#center{{ end }}"
+  {{- with $i.srcset }} srcset="{{ . }}" sizes="(min-width: 800px) 760px, 94vw"{{ end }}
+  {{- with $i.w }} width="{{ . }}" height="{{ $i.h }}"{{ end }} alt="{{ .Get "alt" | default (.Get "caption" | plainify) }}">
+{{- with .Get "caption" }}<figcaption><p>{{ . | markdownify }}</p></figcaption>{{ end -}}
+</figure>

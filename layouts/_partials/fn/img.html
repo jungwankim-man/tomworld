@@ -32,4 +32,9 @@
     {{- end -}}
   {{- end -}}
 {{- end -}}
+{{- /* 움직이는 GIF: 같은 이름의 webp를 옆에 두면 그것을 쓴다(gif2webp -lossy -q 60). 원본 주소는 그대로 살아 있다 */ -}}
+{{- if strings.HasSuffix $u.Path ".gif" -}}
+  {{- $webp := strings.Replace $u.Path ".gif" ".webp" -}}
+  {{- with resources.Get (strings.TrimPrefix "/" $webp) }}{{ $out = merge $out (dict "src" $webp) }}{{ end -}}
+{{- end -}}
 {{- return $out -}}
