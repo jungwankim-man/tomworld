@@ -20,6 +20,10 @@ build:
   list: never
 postFormat: 1
 revisions:
+  - rev: "1.2"
+    date: 2027-01-01
+    type: 수정
+    summary: "참고 자료의 글 제목을 지금 제목에 맞췄습니다. 숫자와 결론은 그대로입니다."
   - rev: "1.1"
     date: 2026-12-09
     type: 다듬기
@@ -124,6 +128,6 @@ revisions:
 
 **이 블로그의 지난 글**
 
-- [맥 M5 Max로 로컬 AI 돌려본 석 달 기록](/posts/local-ai-without-cuda-mac-m5/)
+- [내 맥에서 어떤 로컬 LLM이 돌까: 메모리 계산기와 실측](/posts/local-ai-without-cuda-mac-m5/)
 
 *표지 이미지: AI 생성 이미지로, 실제 장면이 아닙니다.*

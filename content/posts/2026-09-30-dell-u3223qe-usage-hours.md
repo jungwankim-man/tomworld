@@ -1,5 +1,5 @@
 ---
-title: "Dell U3223QE 사용시간 확인하기: 맥에서 DDPM 보고서로 4,193시간 확인"
+title: "Dell U3223QE 사용시간 확인, 서비스 메뉴 대신 DDPM 보고서"
 date: 2026-09-30 16:36:00 +0900
 draft: false
 slug: dell-u3223qe-usage-hours-ddpm-mac
@@ -8,12 +8,16 @@ cover:
   alt: "Dell 모니터 뒷면과 스탠드 결합부"
 images:
   - "/images/posts/2026-09-dell-u3223qe/cover.webp"
-categories: ["여행기술"]
+categories: ["생활후기"]
 categoryLock: true
 tags: ["Dell", "U3223QE", "모니터", "DDPM", "맥", "사용시간"]
-description: "조이스틱형 Dell U3223QE의 누적 사용시간을 macOS용 Dell Display and Peripheral Manager 자산 보고서에서 확인한 과정과 주의할 점."
+description: "버튼이 조이스틱뿐인 Dell U3223QE는 서비스 메뉴가 열리지 않았습니다. 맥용 DDPM의 모니터 자산 보고서에서 누적 사용시간 4,193시간을 확인한 순서와, 중고 거래에 쓸 때 주의할 점을 적었습니다."
 postFormat: 1
 revisions:
+  - rev: "1.2"
+    date: 2027-01-01
+    type: 수정
+    summary: "끝 질문을 더했습니다. 글자로 보이던 굵은 글씨 표시를 바로잡았습니다. 참고 자료의 글 제목을 지금 제목에 맞췄습니다. 숫자와 결론은 그대로입니다. 제목 변경: Dell U3223QE 사용시간 확인하기: 맥에서 DDPM 보고서로 4,193시간 확인 → Dell U3223QE 사용시간 확인, 서비스 메뉴 대신 DDPM 보고서"
   - rev: "1.1"
     date: 2026-12-09
     type: 다듬기
@@ -37,7 +41,7 @@ revisions:
 
 1. [Dell의 macOS용 DDPM 안내](https://www.dell.com/support/kbdoc/en-us/000201067/dell-display-and-peripheral-manager-for-macos)에서 U3223QE가 지원 모델인지 확인하고, [Dell 공식 지원 페이지](https://www.dell.com/support/product-details/ko-kr/product/dell-display-peripheral-manager/drivers)에서 DDPM을 설치했다.
 2. 모니터를 DP로 연결하고 DDPM에서 **DELL U3223QE**가 인식되는지 확인했다. 인식되지 않으면 모니터 OSD의 **Others → DDC/CI → On**을 확인한다. Dell 안내에는 Apple Silicon 맥에서 USB 업스트림 케이블 연결도 권장되어 있다.
-3. DDPM 앱의 왼쪽 메뉴가 아니라 **macOS 화면 맨 위 메뉴 막대의 DDPM 아이콘을 오른쪽 클릭**했다. 여기서 **Save monitor asset report(모니터 자산 보고서 저장)**를 선택했다.
+3. DDPM 앱의 왼쪽 메뉴가 아니라 **macOS 화면 맨 위 메뉴 막대의 DDPM 아이콘을 오른쪽 클릭**했다. 여기서 **Save monitor asset report(모니터 자산 보고서 저장)를** 선택했다.
 4. 생성된 `.mif` 파일을 Finder에서 **다음으로 열기 → 텍스트 편집기**로 열고, `⌘F`로 `UsageTime`을 찾았다.
 
 내 보고서의 해당 부분은 아래와 같았다. 개인 식별 정보인 일련번호는 옮기지 않았다.
@@ -91,6 +95,8 @@ A. 그렇게 단정하기는 어렵다. 이번에 본 DDPM 보고서에는 백�
 
 중고로 팔거나 살 때는 이 값을 먼저 확인하거나 판매자에게 요청해 보자.
 
+지금 쓰는 모니터는 몇 시간을 켜 두었을 것 같나요?
+
 ## 참고 자료
 
 - [Dell의 macOS용 DDPM 안내 — dell.com](https://www.dell.com/support/kbdoc/en-us/000201067/dell-display-and-peripheral-manager-for-macos)
@@ -99,6 +105,6 @@ A. 그렇게 단정하기는 어렵다. 이번에 본 DDPM 보고서에는 백�
 
 **이 블로그의 지난 글**
 
-- [CUDA 없는 맥에서 로컬 AI 돌리기](/posts/local-ai-without-cuda-mac-m5/)
+- [내 맥에서 어떤 로컬 LLM이 돌까: 메모리 계산기와 실측](/posts/local-ai-without-cuda-mac-m5/)
 
 *표지 사진: [Dāvis Mosāns from Salaspils, Latvia](https://commons.wikimedia.org/wiki/File:Monitor_-_Flickr_-_davispuh_(4).jpg) / Wikimedia Commons, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)*

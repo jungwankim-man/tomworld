@@ -14,17 +14,15 @@ tags: ["로컬LLM", "미스트랄5", "Qwen4", "M5Max", "oMLX", "MLX", "한국어
 description: "M5 Max 128GB 맥북에서 로컬 LLM 후임 후보를 이틀 동안 같은 문항으로 재 본 기록입니다. 미스트랄5 나노는 24문항을 다 맞혔지만 첫 글자가 늦고 56GB를 차지했고, Qwen4 한국어 튜닝판은 23/24를 맞혀 후임으로 골랐습니다."
 postFormat: 1
 revisions:
+  - rev: "1.1"
+    date: 2027-01-01
+    type: 수정
+    summary: "끝 질문을 더했습니다. 참고 자료의 글 제목을 지금 제목에 맞췄습니다. 숫자와 결론은 그대로입니다."
   - rev: "1.0"
     date: 2026-12-19
     type: 발행
     summary: "첫 발행"
 ---
-<!-- 숫자 출처(모두 읽기만 함). 경로 기준 $HOME/repo/_reports/personal/
-  R1 = mistral5nano-vs-junior-261218.html (12/18 1차)
-  R2 = mistral5nano-retest-261219.html (12/19 재비교), 원자료 = mistral5nano-retest-261219/{bench,speed,arca}.jsonl
-  analyze.py·score.py로 다시 계산해 R2와 대조. 전체 목록 = $HOME/repo/_reports/blog-care/mistral5-post-numbers.md
-  표지: Commons "MacBook Pro 16 (M1 Pro, 2021) - Wikipedia.jpg" 1920px 썸네일을 840x630으로 줄이고 좌우를 가장자리 색으로 채움(흐림 없음) -->
-
 [지난 글](/posts/local-junior-model-reboot/)에서 맥북 한 대에 로컬 모델을 "후임"으로 두고, 반복 요약·분류·초안을 맡겨 클라우드 모델 토큰을 아끼는 나누기를 적었습니다. 그 뒤로 남은 질문은 하나였습니다. **후임이 빠르기는 한데 날짜와 요일을 자꾸 지어낸다면, 더 큰 모델이나 새 엔진으로 바꾸면 나아질까.**
 
 그래서 12월 18일과 19일 새벽, M5 Max 128GB 맥북 프로에서 미스트랄5 나노 프리뷰, 엔진 새 판(oMLX 0.8.7), 추측 디코딩 DFlash, 그리고 Qwen4 35B-A3B 계열 후보 4개를 같은 문항으로 쟀습니다. 측정 방식 일부는 [AI 언어모델 로컬 채널의 실측 글](https://arca.live/b/alpaca/192621276)에서 가져왔습니다. **이 글은 정확도 1등 모델을 두고 한국어 튜닝판으로 후임을 바꾼 이유를 정리합니다.**
@@ -151,10 +149,14 @@ ZETIC판에는 MTP 머리가 없습니다. 그래서 짧은 일은 23%, 코드�
 
 나노 가중치는 지우지 않고 남겨 두었습니다. ZETIC판을 1주 동안 후임으로 쓴 뒤 나노를 다시 재 볼 계획입니다. 맥에서 로컬 모델을 고르는 분이라면 엔진 설정보다 먼저, 자기 업무 문항 몇 개로 한국어판 가중치를 같은 시간대에 짝지어 재 보시길 권합니다.
 
+DFlash가 왜 한국어에서 손해인지는 [추측 디코딩 속도 실측](/posts/dflash2-korean-speculative-decoding/)에서 따로 쟀습니다.
+
+로컬 모델을 고를 때 정확도와 속도 중 무엇을 먼저 보시나요?
+
 ## 참고 자료
 
 - [최적화가 너무 쉬워졌어요 — AI 언어모델 로컬 채널, 3만 2천 토큰 한국어 문서 측정 방식 (2026-12-18)](https://arca.live/b/alpaca/192621276)
-- [이 블로그 지난 글: 맥북 로컬 LLM 비교, 128GB에서 26GB 판이 더 빨랐다](/posts/local-junior-model-reboot/)
-- [이 블로그 지난 글: 추측 디코딩 속도 실측, DFlash2는 왜 한국어에서 느려졌나](/posts/dflash2-korean-speculative-decoding/)
+- [이 블로그 지난 글: 맥북 로컬 LLM 비교: 128GB에서 26GB 판이 더 빨랐다](/posts/local-junior-model-reboot/)
+- [이 블로그 지난 글: 추측 디코딩 속도 실측: DFlash2는 왜 한국어에서 느려졌나](/posts/dflash2-korean-speculative-decoding/)
 
 *표지 사진: [Premeditated](https://commons.wikimedia.org/wiki/File:MacBook_Pro_16_(M1_Pro,_2021)_-_Wikipedia.jpg) / Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.en), 좌우 여백을 채워 가로로 넓힘*
