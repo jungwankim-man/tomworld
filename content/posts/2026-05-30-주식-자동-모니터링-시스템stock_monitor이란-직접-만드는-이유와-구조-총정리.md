@@ -16,6 +16,10 @@ description: "HTS 알림은 \"현재가 N원 이상\" 하나뿐이라 헛알림�
 series: ["자동매매 백테스트"]
 postFormat: 1
 revisions:
+  - rev: "1.2"
+    date: 2027-01-01
+    type: 수정
+    summary: "제목·첫 문단을 다듬었습니다. 숫자와 결론은 그대로입니다."
   - rev: "1.1"
     date: 2026-12-09
     type: 다듬기

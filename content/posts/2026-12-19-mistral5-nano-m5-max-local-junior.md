@@ -14,6 +14,10 @@ tags: ["로컬LLM", "미스트랄5", "Qwen4", "M5Max", "oMLX", "MLX", "한국어
 description: "M5 Max 128GB 맥북에서 로컬 LLM 후임 후보를 이틀 동안 같은 문항으로 재 본 기록입니다. 미스트랄5 나노는 24문항을 다 맞혔지만 첫 글자가 늦고 56GB를 차지했고, Qwen4 한국어 튜닝판은 23/24를 맞혀 후임으로 골랐습니다."
 postFormat: 1
 revisions:
+  - rev: "1.1"
+    date: 2027-01-01
+    type: 수정
+    summary: "끝 질문을 더했습니다. 숫자와 결론은 그대로입니다."
   - rev: "1.0"
     date: 2026-12-19
     type: 발행

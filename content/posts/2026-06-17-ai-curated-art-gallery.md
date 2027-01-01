@@ -20,6 +20,10 @@ build:
   list: never
 postFormat: 1
 revisions:
+  - rev: "1.2"
+    date: 2027-01-01
+    type: 수정
+    summary: "굵은 글씨 표시를 바로잡았습니다. 숫자와 결론은 그대로입니다."
   - rev: "1.1"
     date: 2026-12-09
     type: 다듬기
