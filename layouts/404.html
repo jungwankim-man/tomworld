@@ -1,22 +1,26 @@
+{{- /* 없는 주소. 주소에 든 낱말로 비슷한 글을 찾아 먼저 보여 준다(2026년 5~6월 글을 여럿 내려서 옛 링크로 오는 사람이 있다). */ -}}
 {{- define "main" }}
-<article class="post-single">
-  <header class="post-header">
-    <h1 class="post-title" style="font-size:3rem;margin-bottom:0.4em">404</h1>
-    <div class="post-description">찾으시는 페이지가 없어요.</div>
+<article class="tool-page">
+  <header class="page-header">
+    <h1>이 주소에는 글이 없습니다</h1>
+    <div class="post-description">주소가 바뀌었거나 내린 글입니다. 2026년 5월과 6월에 쓴 종목 분석과 시사 글 가운데 낡은 글은 12월에 내렸습니다.</div>
   </header>
-
-  <div class="post-content md-content">
-    <p>주소가 바뀌었거나, 글을 내렸을 수 있습니다. 2026년 5월과 6월에 쓴 종목 분석·시사 글 가운데 지금 읽기에 낡은 글은 2026년 12월에 내렸습니다. 아래에서 다른 글을 찾아보세요.</p>
-
-    <ul style="line-height:2">
-      <li><a href="/">🏠 홈으로 가기</a></li>
-      <li><a href="/search/">🔍 검색</a></li>
-      <li><a href="/posts/">📄 전체 글 목록</a></li>
-      <li><a href="/categories/">🗂 카테고리별 보기</a></li>
-      <li><a href="/subscribe/">📡 RSS로 구독</a></li>
-    </ul>
-
-    {{- partial "popular_posts.html" . -}}
-  </div>
+  <section id="near" hidden><h2 class="block-title">혹시 이 글을 찾으셨나요</h2><ul class="search-results"></ul></section>
+  <form class="search-form" action="/search/" role="search"><input name="q" type="search" placeholder="낱말로 글 찾기" aria-label="찾을 낱말" maxlength="64" enterkeyhint="search"></form>
+  {{ partial "pick_post.html" . }}
+  {{- partial "popular_posts.html" . }}
+  <p class="around"><a href="/">첫 화면</a><a href="/posts/">전체 글</a></p>
 </article>
+<script>
+addEventListener('DOMContentLoaded', function () {
+  var path; try { path = decodeURIComponent(location.pathname); } catch (e) { return; }
+  var skip = /^(posts|tags|categories|종목|분석|주가|정리|총정리|흐름|최근|최신|완벽|해설|이유|진짜|우리|페이지|index|html|[0-9]+|.)$/;
+  var w = path.toLowerCase().split(/[\/\-_.]+/).map(function (x) { return x.replace(/[0-9]{4,}$/, ''); }).filter(function (x) { return !skip.test(x); });
+  var all = JSON.parse(document.querySelector('.pick script').textContent);
+  var hit = all.map(function (p) { var t = (p.t + ' ' + p.d + ' ' + decodeURIComponent(p.u)).toLowerCase(); return { p: p, n: w.reduce(function (s, x) { return s + (t.indexOf(x) >= 0 ? x.length : 0); }, 0) }; }).filter(function (h) { return h.n > 2; }).sort(function (a, b) { return b.n - a.n; }).slice(0, 3);
+  if (!hit.length) return;
+  var box = document.getElementById('near'), ul = box.querySelector('ul'); box.hidden = false;
+  hit.forEach(function (h) { var li = document.createElement('li'), a = document.createElement('a'), s = document.createElement('strong'), d = document.createElement('span'); a.href = h.p.u; s.textContent = h.p.t; d.textContent = h.p.d; a.appendChild(s); a.appendChild(d); li.appendChild(a); ul.appendChild(li); });
+});
+</script>
 {{- end }}
