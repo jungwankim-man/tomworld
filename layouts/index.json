@@ -1,7 +1,7 @@
 {{- /* 글 찾기 자료. 본문은 낱말 찾기에만 쓴다(assets/js/search.js). */ -}}
 {{- $l := slice -}}
 {{- range where site.RegularPages "Section" "posts" -}}
-  {{- $l = $l | append (dict "t" .Title "u" .RelPermalink "d" (.Description | plainify | htmlUnescape) "c" (index (.Params.categories | default (slice "")) 0) "g" (.Params.tags | default slice) "y" (.Date.Format "2006. 1. 2.") "b" (.Plain | replaceRE `\s+` " ")) -}}
+  {{- $l = $l | append (dict "t" .Title "u" .RelPermalink "d" (.Description | plainify | htmlUnescape) "c" (index (.Params.categories | default (slice "")) 0) "g" (.Params.tags | default slice) "y" (.Date.Format "2006. 1. 2.") "b" (.Plain | htmlUnescape | replaceRE `\s+` " ")) -}}
 {{- end -}}
 {{- range where site.RegularPages "Section" "tools" -}}
   {{- $l = $l | append (dict "t" .Title "u" .RelPermalink "d" .Description "c" "써 보기" "g" (.Params.keywords | default slice) "y" "" "b" "") -}}
