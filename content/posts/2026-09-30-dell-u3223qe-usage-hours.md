@@ -1,5 +1,5 @@
 ---
-title: "Dell U3223QE 사용시간 확인하기: 맥에서 DDPM 보고서로 4,193시간 확인"
+title: "Dell U3223QE 사용시간 확인, 서비스 메뉴 대신 DDPM 보고서"
 date: 2026-09-30 16:36:00 +0900
 draft: false
 slug: dell-u3223qe-usage-hours-ddpm-mac
@@ -11,7 +11,7 @@ images:
 categories: ["생활후기"]
 categoryLock: true
 tags: ["Dell", "U3223QE", "모니터", "DDPM", "맥", "사용시간"]
-description: "조이스틱형 Dell U3223QE의 누적 사용시간을 macOS용 Dell Display and Peripheral Manager 자산 보고서에서 확인한 과정과 주의할 점."
+description: "버튼이 조이스틱뿐인 Dell U3223QE는 서비스 메뉴가 열리지 않았습니다. 맥용 DDPM의 모니터 자산 보고서에서 누적 사용시간 4,193시간을 확인한 순서와, 중고 거래에 쓸 때 주의할 점을 적었습니다."
 postFormat: 1
 revisions:
   - rev: "1.1"
@@ -90,6 +90,8 @@ A. 그렇게 단정하기는 어렵다. 이번에 본 DDPM 보고서에는 백�
 - **쓸 곳:** 중고 거래 증빙(필요한 줄만 캡처), 패널 수명은 단정하지 않기
 
 중고로 팔거나 살 때는 이 값을 먼저 확인하거나 판매자에게 요청해 보자.
+
+지금 쓰는 모니터는 몇 시간을 켜 두었을 것 같나요?
 
 ## 참고 자료
 
