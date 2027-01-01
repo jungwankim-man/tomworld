@@ -1,0 +1,13 @@
+{{- /* 글 목록과 쪽 넘기기. dict: pages paginator */ -}}
+<div class="post-grid">
+{{- range $i, $p := .pages }}
+{{- partial "post_card.html" (dict "ctx" $p "class" (cond (eq $i 0) "featured" "") "eager" (eq $i 0)) }}
+{{- end }}
+</div>
+{{- with .paginator }}{{ if gt .TotalPages 1 }}
+<nav class="pagination" aria-label="쪽 넘기기">
+  {{- if .HasPrev }}<a class="btn" rel="prev" href="{{ .Prev.URL | relURL }}">← 이전</a>{{ end }}
+  <span>{{ .PageNumber }} / {{ .TotalPages }}쪽</span>
+  {{- if .HasNext }}<a class="btn" rel="next" href="{{ .Next.URL | relURL }}">다음 →</a>{{ end }}
+</nav>
+{{- end }}{{ end }}

@@ -1,0 +1,20 @@
+{{- /* 첫 화면. 순서: 소개 한 문장 → 오늘의 한 문제와 써 보기 → 최신 글 → 상황별 길 안내 → 아무 글이나 뽑기.
+       2쪽부터는 글 목록만 보인다. 폭 전환은 assets/css/extended/home.css. */ -}}
+{{- define "main" }}
+{{- $paginator := partial "fn/list_pages.html" . }}
+{{- if eq $paginator.PageNumber 1 }}
+<header class="home-intro">
+  <h1>{{ site.Params.homeInfoParams.Title }}</h1>
+  <p>{{ site.Params.homeInfoParams.Content | markdownify }}</p>
+</header>
+{{- partial "home_play.html" . }}
+<h2 class="block-title">최신 글</h2>
+{{- else }}
+<header class="page-header"><h1>최신 글 <small>{{ $paginator.PageNumber }}쪽</small></h1></header>
+{{- end }}
+{{- partial "post_list.html" (dict "pages" $paginator.Pages "paginator" $paginator) }}
+{{- if eq $paginator.PageNumber 1 }}
+{{- partial "flagship_posts.html" . }}
+{{- partial "pick_post.html" . }}
+{{- end }}
+{{- end }}

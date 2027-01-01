@@ -10,10 +10,10 @@
   {{- $alt = .Title | plainify -}}
 {{- end -}}
 {{- if and $src (not $.isHidden) -}}
-{{- $i := partial "fn/img.html" (dict "src" $src "widths" (cond $.IsSingle (slice 800 1400) (slice 480 800))) -}}
+{{- $i := partial "fn/img.html" (dict "src" $src "widths" (cond $.IsSingle (slice 800 1400) (slice 240 480 800))) -}}
 <figure class="entry-cover">
   <img {{ if or $.IsSingle $.eager }}loading="eager" fetchpriority="high"{{ else }}loading="lazy" decoding="async"{{ end }} src="{{ $i.src }}"
-    {{- with $i.srcset }} srcset="{{ . }}" sizes="{{ if $.IsSingle }}(min-width: 800px) 760px, 94vw{{ else if $.eager }}(min-width: 900px) 720px, 94vw{{ else }}(min-width: 980px) 360px, (min-width: 640px) 48vw, 94vw{{ end }}"{{ end }}
+    {{- with $i.srcset }} srcset="{{ . }}" sizes="{{ if $.IsSingle }}(min-width: 800px) 760px, 94vw{{ else if $.eager }}(min-width: 900px) 720px, 94vw{{ else }}(min-width: 980px) 360px, (min-width: 640px) 48vw, 104px{{ end }}"{{ end }}
     {{- if $i.w }} width="{{ $i.w }}" height="{{ $i.h }}"{{ end }} alt="{{ $alt }}">
   {{- if $.IsSingle }}{{ with .Params.cover.caption }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}{{ end }}
 </figure>
