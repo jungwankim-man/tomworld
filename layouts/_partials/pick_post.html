@@ -1,0 +1,11 @@
+{{- /* 아무 글이나 뽑기. 스크립트가 꺼지면 전체 글로 가는 단추가 된다. 고르는 목록은 빌드할 때 넣는다. */ -}}
+{{- $l := slice -}}
+{{- range where site.RegularPages "Section" "posts" -}}
+  {{- $l = $l | append (dict "t" .Title "u" .RelPermalink "d" (index (split (.Description | plainify | htmlUnescape) ". ") 0) "c" (index (.Params.categories | default (slice "")) 0)) -}}
+{{- end -}}
+<section class="pick" id="pick" aria-label="아무 글이나 뽑기">
+  <div class="pick-out" role="status"><strong>뭘 읽을지 모르겠다면</strong><span>{{ len $l }}편 가운데 하나를 골라 드립니다.</span></div>
+  <div class="pick-act"><a class="btn btn-main" data-pick href="/posts/">아무 글이나 뽑기</a></div>
+  <script type="application/json">{{ $l | jsonify | safeJS }}</script>
+</section>
+{{ partial "site_js.html" . }}

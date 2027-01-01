@@ -1,0 +1,19 @@
+{{- define "main" }}
+{{- $q := slice }}
+{{- range hugo.Data.quiz }}
+  {{- $to := .to }}{{ $row := . }}
+  {{- range first 1 (where site.RegularPages "Section" "posts") }}{{ end }}
+  {{- range site.RegularPages }}{{ if and .File (eq .Section "posts") (or (eq .Slug $to) (eq .File.ContentBaseName $to)) }}{{ $q = $q | append (dict "q" $row.q "c" $row.c "a" $row.a "say" $row.say "u" .RelPermalink "t" .Title) }}{{ end }}{{ end }}
+{{- end }}
+<article class="tool-page">
+<header class="page-header"><h1>{{ .Title }}</h1><div class="post-description">{{ .Description }}</div></header>
+<section class="quiz" data-quiz data-url="{{ .Permalink }}" hidden></section>
+<script type="application/json" id="quiz-data">{{ $q | jsonify | safeJS }}</script>
+<noscript>
+  <p>자바스크립트가 꺼져 있어 문제와 답을 함께 보여 드립니다.</p>
+  <ol class="quiz-plain">{{ range $q }}<li><strong>{{ .q }}</strong><br>{{ index .c .a }}. {{ .say }} <a href="{{ .u }}">글 읽기</a></li>{{ end }}</ol>
+</noscript>
+{{- partial "tool_more.html" . }}
+</article>
+{{ partial "site_js.html" . }}
+{{- end }}

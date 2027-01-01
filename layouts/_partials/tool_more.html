@@ -1,0 +1,2 @@
+<h2 class="block-title">다른 것도 써 보기</h2>
+{{ partial "tool_cards.html" (dict "pages" (where (site.GetPage "/tools").RegularPages.ByWeight "RelPermalink" "ne" .RelPermalink)) }}
