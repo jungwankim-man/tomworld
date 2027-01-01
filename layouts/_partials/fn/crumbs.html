@@ -1,0 +1,9 @@
+{{- /* 이 페이지 앞의 경로 목록(자기 자신은 뺌): [{name, url}]. 글은 전체 글 > 카테고리까지 보여 준다. */ -}}
+{{- $l := slice (dict "name" "홈" "url" "/") -}}
+{{- if and .IsPage (eq .Section "posts") -}}
+  {{- $l = $l | append (dict "name" "전체 글" "url" "/posts/") -}}
+  {{- with .Params.categories }}{{ with site.GetPage (printf "/categories/%s" (index . 0)) }}{{ $l = $l | append (dict "name" .Title "url" .RelPermalink) }}{{ end }}{{ end -}}
+{{- else if eq .Kind "term" -}}
+  {{- with site.GetPage (printf "/%s" .Data.Plural) }}{{ $l = $l | append (dict "name" (partial "fn/page_text.html" .).title "url" .RelPermalink) }}{{ end -}}
+{{- end -}}
+{{- return $l -}}
