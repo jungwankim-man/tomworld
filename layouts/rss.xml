@@ -1,0 +1,4 @@
+{{- /* 카테고리·태그·시리즈 RSS. 모양은 _partials/fn/rss.html 한 곳에서 정한다. */ -}}
+{{- $pt := partial "fn/page_text.html" . -}}
+{{- $pages := where .RegularPages "Params.hiddenInRss" "!=" true -}}
+{{- partial "fn/rss.html" (dict "ctx" . "pages" $pages "title" (printf "%s | %s" ($pt.title | default .Title) site.Title) "desc" $pt.desc) -}}

@@ -1,4 +1,5 @@
 ---
+description: "운영자가 개인적으로 쓰는 일정 대시보드 POS의 Google Calendar 연동 안내입니다."
 title: "POS | Personal Operation System"
 date: 2026-09-29
 draft: false

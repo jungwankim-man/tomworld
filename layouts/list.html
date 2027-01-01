@@ -1,15 +1,12 @@
-{{- /* Site override of PaperMod list.html (2026-09-30 매거진 레이아웃).
-       - 모든 글 목록(홈·섹션·카테고리·태그)은 .post-grid 카드 그리드
-       - 각 페이지 첫 글은 .featured(가로형 큰 카드)
-       - 홈 1쪽은 [최신 글 | 처음 오셨다면] 벤토 한 줄
-       폭 전환은 전부 CSS(custom.css)의 미디어쿼리로만 한다. */ -}}
+{{- /* 글 목록(전체 글·카테고리·태그·시리즈). 첫 화면은 home.html. */ -}}
 {{- define "main" }}
 
-{{- if not .IsHome | and .Title }}
+{{- $pt := partial "fn/page_text.html" . }}
+{{- if .Title }}
 <header class="page-header">
   {{- partial "breadcrumbs.html" . }}
   <h1>
-    {{ .Title }}
+    {{ $pt.title }}
     {{- if and (or (eq .Kind `term`) (eq .Kind `section`)) (.Param "ShowRssButtonInSectionTermList") }}
     {{- with .OutputFormats.Get "rss" }}
     <a href="{{ .RelPermalink }}" title="RSS" aria-label="RSS">
@@ -21,8 +18,14 @@
     {{- end }}
     {{- end }}
   </h1>
-  {{- if .Description }}
-  <div class="post-description">{{ .Description | markdownify }}</div>
+  {{- /* 태그·시리즈의 자동 설명은 바로 아래 글 제목을 되풀이하므로 검색용으로만 쓰고 화면에는 편수만 */}}
+  {{- $shown := $pt.desc }}
+  {{- if and (eq .Kind "term") (not .Description) }}
+    {{- if eq .Data.Plural "tags" }}{{ $shown = printf "글 %d편" (len .Pages) }}{{ end }}
+    {{- if eq .Data.Plural "series" }}{{ $shown = printf "이어지는 글 %d편을 첫 글부터 차례로 놓았습니다." (len .Pages) }}{{ end }}
+  {{- end }}
+  {{- if $shown }}
+  <div class="post-description">{{ $shown | markdownify }}</div>
   {{- end }}
 </header>
 {{- end }}
@@ -35,53 +38,6 @@
 </div>
 {{- end }}
 
-{{- $pages := union .RegularPages .Sections }}
-{{- if .IsHome }}
-{{- $pages = where site.RegularPages "Type" "in" site.Params.mainSections }}
-{{- $pages = where $pages "Params.hiddenInHomeList" "!=" "true" }}
-{{- end }}
-
-{{- $paginator := .Paginate $pages }}
-{{- $isHomeFirst := and .IsHome (eq $paginator.PageNumber 1) }}
-
-{{- if and $isHomeFirst site.Params.homeInfoParams }}
-{{- partial "home_info.html" . }}
-{{- end }}
-
-{{- range $index, $page := $paginator.Pages }}
-{{- if eq $index 0 }}
-  {{- if $isHomeFirst }}
-<section class="home-top">
-  {{- partial "post_card.html" (dict "ctx" $page "class" "featured") }}
-  {{- partial "flagship_posts.html" $ }}
-</section>
-  {{- else }}
-  {{- partial "post_card.html" (dict "ctx" $page "class" "featured featured-wide") }}
-  {{- end }}
-<div class="post-grid">
-{{- else }}
-  {{- partial "post_card.html" (dict "ctx" $page "class" "") }}
-{{- end }}
-{{- end }}
-{{- if $paginator.Pages }}
-</div>
-{{- end }}
-
-{{- if gt $paginator.TotalPages 1 }}
-<footer class="page-footer">
-  <nav class="pagination">
-    {{- if $paginator.HasPrev }}
-    <a class="prev" href="{{ $paginator.Prev.URL | absURL }}">«&nbsp;{{ i18n "prev_page" }}&nbsp;
-      {{- if (.Param "ShowPageNums") }}{{- sub $paginator.PageNumber 1 }}/{{ $paginator.TotalPages }}{{- end }}
-    </a>
-    {{- end }}
-    {{- if $paginator.HasNext }}
-    <a class="next" href="{{ $paginator.Next.URL | absURL }}">{{- i18n "next_page" }}&nbsp;
-      {{- if (.Param "ShowPageNums") }}{{- add 1 $paginator.PageNumber }}/{{ $paginator.TotalPages }}{{- end }}&nbsp;»
-    </a>
-    {{- end }}
-  </nav>
-</footer>
-{{- end }}
-
+{{- $paginator := partial "fn/list_pages.html" . }}
+{{- partial "post_list.html" (dict "pages" $paginator.Pages "paginator" $paginator) }}
 {{- end }}{{- /* end main */ -}}

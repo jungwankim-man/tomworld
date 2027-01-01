@@ -1,0 +1,45 @@
+{{- /* 모든 글의 "다음에 읽을 글"을 한 번에 정한다. 글 주소 → 글 1편에서 3편.
+       1) 태그나 카테고리가 겹치는 글만, 가까운 순서로 3편까지. 모자라도 상관없는 글로 채우지 않는다.
+          카테고리에 글이 한두 편뿐이면 data/near_posts.yaml에 적은 글까지만 본다
+       2) 아무 글에서도 추천되지 않는 글은, 그 글과 겹치는 글의 빈칸이나 마지막 칸에 넣는다.
+          밀려나는 글은 다른 곳에서도 추천되는 글만 고른다. */ -}}
+{{- $posts := where site.RegularPages "Section" "posts" -}}
+{{- $s := newScratch -}}{{- $s.SetInMap "in" "" 0 -}}{{- $s.SetInMap "used" "" false -}}
+{{- range $posts -}}
+  {{- $skip := slice . -}}
+  {{- range .GetTerms "series" }}{{ range .Pages }}{{ $skip = $skip | append . }}{{ end }}{{ end -}}
+  {{- $near := complement $skip ($posts.Related .) -}}
+  {{- range .GetTerms "categories" }}{{ $near = union $near (complement $skip .Pages) }}{{ end -}}
+  {{- if lt (len $near) 3 -}}
+    {{- range .GetTerms "categories" }}{{ range index hugo.Data.near_posts .Title }}{{ $near = union $near (complement $skip (where $posts "Slug" .)) }}{{ end }}{{ end -}}
+  {{- end -}}
+  {{- $s.SetInMap "near" .RelPermalink $near -}}
+  {{- $s.SetInMap "pick" .RelPermalink (first 3 $near) -}}
+  {{- range first 3 $near }}{{ $s.SetInMap "in" .RelPermalink (add 1 (index ($s.Get "in") .RelPermalink | default 0)) }}{{ end -}}
+{{- end -}}
+{{- range $orphan := $posts -}}
+  {{- if not (index ($s.Get "in") .RelPermalink) -}}
+    {{- $done := false -}}
+    {{- range index ($s.Get "near") .RelPermalink -}}
+      {{- $p := index ($s.Get "pick") .RelPermalink -}}
+      {{- if and (not $done) (not (index ($s.Get "used") .RelPermalink)) -}}
+        {{- $keep := $p -}}{{- $ok := lt (len $p) 3 -}}
+        {{- if not $ok -}}
+          {{- $last := index $p 2 -}}
+          {{- if gt (index ($s.Get "in") $last.RelPermalink) 1 -}}
+            {{- $ok = true -}}{{- $keep = first 2 $p -}}
+            {{- $s.SetInMap "in" $last.RelPermalink (sub (index ($s.Get "in") $last.RelPermalink) 1) -}}
+          {{- end -}}
+        {{- end -}}
+        {{- if $ok -}}
+          {{- $new := slice -}}{{- range $keep }}{{ $new = $new | append . }}{{ end -}}
+          {{- $s.SetInMap "pick" .RelPermalink ($new | append $orphan) -}}
+          {{- $s.SetInMap "in" $orphan.RelPermalink 1 -}}
+          {{- $s.SetInMap "used" .RelPermalink true -}}
+          {{- $done = true -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return ($s.Get "pick") -}}

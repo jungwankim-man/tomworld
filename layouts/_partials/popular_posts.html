@@ -2,8 +2,8 @@
        Filters to /posts/* paths only, joins each path to its Page so
        we can render title + permalink. Silently no-ops when data is
        missing or there are no eligible posts. */ -}}
-{{- $top := 6 -}}
-{{- $views := site.Data.views | default dict -}}
+{{- $top := 12 -}}
+{{- $views := hugo.Data.views | default dict -}}
 
 {{- /* Build [{path, pv}] excluding _meta and non-post paths. */ -}}
 {{- $items := slice -}}
@@ -25,17 +25,13 @@
     {{- end -}}
 {{- end -}}
 
-{{- with $resolved }}
-<aside class="popular-posts" aria-label="자주 찾는 글">
-    <h2 class="popular-posts-title">자주 찾는 글</h2>
-    <ol class="popular-posts-list">
-        {{- range $i, $r := . }}
-        <li>
-            <span class="popular-rank">{{ printf "%02d" (add $i 1) }}</span>
-            <a href="{{ $r.page.RelPermalink }}">{{ $r.page.Title }}</a>
-            <span class="popular-posts-pv">조회 {{ lang.FormatNumber 0 $r.pv }}</span>
-        </li>
-        {{- end }}
-    </ol>
-</aside>
+{{- with first 5 $resolved }}
+<section aria-label="많이 읽은 글">
+  <h2 class="block-title">많이 읽은 글</h2>
+  <ul class="search-results">
+    {{- range . }}
+    <li><a href="{{ .page.RelPermalink }}"><strong>{{ .page.Title }}</strong><small>조회 {{ lang.FormatNumber 0 .pv }}</small></a></li>
+    {{- end }}
+  </ul>
+</section>
 {{- end -}}

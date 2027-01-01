@@ -1,0 +1,9 @@
+{{- /* RSS 주소와 복사 단추. 전체 + 글이 2편 이상인 카테고리 */ -}}
+<ul class="rss-list">
+  <li><div><strong>모든 글</strong><code>{{ "index.xml" | absURL }}</code></div><button type="button" class="btn btn-main" data-copy="{{ "index.xml" | absURL }}" hidden>주소 복사</button></li>
+  {{- range site.Taxonomies.categories.ByCount }}{{ if gt .Count 1 }}
+  {{- $u := printf "%sindex.xml" .Page.Permalink }}
+  <li><div><strong>{{ .Page.Title }}</strong><small>{{ .Count }}편</small></div><button type="button" class="btn" data-copy="{{ $u }}" aria-label="{{ .Page.Title }} RSS 주소 복사" hidden>주소 복사</button><noscript><a href="{{ $u }}">RSS 열기</a></noscript></li>
+  {{- end }}{{ end }}
+</ul>
+{{ partial "site_js.html" .Page }}

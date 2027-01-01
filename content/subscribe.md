@@ -1,4 +1,5 @@
 ---
+description: "tomworld 새 글을 RSS로 받는 방법입니다. 전체 글 또는 관심 있는 카테고리만 골라 구독할 수 있습니다."
 title: "구독"
 date: 2026-06-09
 draft: false
@@ -10,38 +11,21 @@ disableShare: true
 searchHidden: true
 ---
 
-## RSS로 구독
+{{< rss-copy >}}
 
-새 글이 올라올 때마다 RSS 리더로 자동 수신할 수 있습니다.
-관심 있는 카테고리만 따로 구독해도 됩니다.
+## RSS가 처음이라면
 
-### 전체 글
+RSS는 블로그의 새 글 목록을 앱이 대신 확인해 주는 방식입니다. 메일 주소나 가입이 필요 없고, 그만 받고 싶으면 앱에서 지우면 끝납니다.
 
-- 🟠 **[tomworld 전체 RSS](/index.xml)** — `https://tomworlds.com/index.xml`
+1. 휴대폰이나 컴퓨터에 RSS 앱을 하나 깝니다.
+2. 위에서 받고 싶은 주소를 복사합니다.
+3. 앱의 "추가" 칸에 붙여 넣습니다.
 
-### 카테고리별
+### 앱 고르기
 
-| 카테고리 | RSS |
-|----------|-----|
-| 구매실무 | [/categories/구매실무/index.xml](/categories/구매실무/index.xml) |
-| 업무자동화 | [/categories/업무자동화/index.xml](/categories/업무자동화/index.xml) |
-| 시사 이슈 | [/categories/시사이슈/index.xml](/categories/시사이슈/index.xml) |
-| 여행·기술 | [/categories/여행기술/index.xml](/categories/여행기술/index.xml) |
-| 종목 분석 | [/categories/종목분석/index.xml](/categories/종목분석/index.xml) |
+- **아이폰·맥:** [NetNewsWire](https://netnewswire.com/)는 무료이고 광고가 없습니다.
+- **안드로이드·웹:** [Feedly](https://feedly.com/)나 [Inoreader](https://www.inoreader.com/)는 주소를 넣거나 블로그 이름으로 찾을 수 있습니다.
 
-각 [태그 페이지](/tags/)에서도 같은 방식으로 `<태그>/index.xml` 형태의 RSS를 제공합니다.
+## 앱을 깔고 싶지 않다면
 
-## RSS 리더 추천
-
-- **데스크톱**: [Reeder](https://reederapp.com/) (macOS/iOS), [Feedly](https://feedly.com/) (웹)
-- **모바일**: [NetNewsWire](https://netnewswire.com/) (iOS, 무료), [Inoreader](https://www.inoreader.com/) (안드로이드)
-- **개발자**: VS Code의 [RSS Extension](https://marketplace.visualstudio.com/items?itemName=stevencl.addDocComments), JetBrains의 RSS 플러그인
-
-## 다른 방법
-
-- **북마크**: [전체 글 목록](/posts/)을 즐겨찾기에 등록하고 가끔 들러보세요.
-- **메일**: 정기 메일링은 아직 운영하지 않습니다. 필요해지면 추가 예정.
-
----
-
-읽어주셔서 감사합니다.
+[전체 글](/posts/)을 즐겨찾기에 넣어 두세요. 메일로 보내는 소식지는 아직 없습니다.

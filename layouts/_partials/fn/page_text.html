@@ -1,0 +1,27 @@
+{{- /* 목록 페이지의 제목(title)과 설명(desc), 몇째 쪽인지(page), 그 쪽의 주소(url)를 돌려준다.
+       글과 고정 페이지는 자기 제목·설명을 그대로 쓴다. 문장은 data/page_text.yaml. */ -}}
+{{- $t := .Title -}}{{- $d := .Description -}}{{- $url := .Permalink -}}{{- $no := 1 -}}
+{{- $data := hugo.Data.page_text -}}
+{{- if .IsHome -}}
+  {{- $t = "" -}}{{- $d = site.Params.description -}}
+{{- else if in (slice "section" "taxonomy") .Kind -}}
+  {{- with index $data .Section }}{{ $t = .title }}{{ $d = .desc }}{{ end -}}
+{{- else if eq .Kind "term" -}}
+  {{- $names := slice -}}{{- range first 2 (cond (eq .Data.Plural "series") .Pages.ByDate .Pages) }}{{ $names = $names | append .Title }}{{ end -}}
+  {{- $auto := printf "%d편: %s" (len .Pages) (delimit $names ", ") -}}
+  {{- if eq .Data.Plural "categories" -}}
+    {{- $d = index $data.category .Title | default (printf "%s 글 %s" .Title $auto) -}}
+    {{- $t = printf "%s 글 모음" .Title -}}
+  {{- else if eq .Data.Plural "tags" -}}
+    {{- $d = printf "%s 태그가 붙은 글 %s" .Title $auto -}}
+    {{- $t = printf "%s 태그" .Title -}}
+  {{- else if not $d -}}
+    {{- $d = printf "%s 시리즈 %s" .Title $auto -}}
+  {{- end -}}
+{{- end -}}
+{{- if or .IsHome (in (slice "section" "term") .Kind) -}}
+  {{- $p := partial "fn/list_pages.html" . -}}
+  {{- $no = $p.PageNumber -}}
+  {{- if gt $no 1 }}{{ $url = $p.URL | absURL }}{{ end -}}
+{{- end -}}
+{{- return (dict "title" $t "desc" $d "page" $no "url" $url) -}}

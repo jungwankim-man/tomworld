@@ -1,34 +1,10 @@
-{{- /* Render hook for markdown images.
-       Extends PaperMod default with intrinsic width/height for local
-       images — reduces CLS (Cumulative Layout Shift) which is a Core
-       Web Vital. Remote URLs (imgbb leftovers, etc.) fall back to
-       just loading=lazy. */ -}}
-{{- $u := urls.Parse .Destination -}}
-{{- $src := $u.String -}}
-{{- $w := 0 -}}
-{{- $h := 0 -}}
-{{- if not $u.IsAbs -}}
-  {{- $path := strings.TrimPrefix "./" $u.Path -}}
-  {{- /* PaperMod's pattern: try page bundle, then global resources. */ -}}
-  {{- with or (.PageInner.Resources.Get $path) (resources.Get $path) -}}
-    {{- $src = .RelPermalink -}}
-    {{- with $u.RawQuery -}}{{- $src = printf "%s?%s" $src . -}}{{- end -}}
-    {{- with $u.Fragment -}}{{- $src = printf "%s#%s" $src . -}}{{- end -}}
-    {{- /* GIF/SVG have no .Width in Hugo; guard with IsResource. */ -}}
-    {{- if and .ResourceType (eq .ResourceType "image") -}}
-      {{- if and .MediaType.SubType (ne .MediaType.SubType "svg") -}}
-        {{- $w = .Width -}}
-        {{- $h = .Height -}}
-      {{- end -}}
-    {{- end -}}
-  {{- end -}}
-{{- end -}}
-{{- $base := dict "alt" .Text "src" $src "title" (.Title | transform.HTMLEscape) "loading" "lazy" "decoding" "async" -}}
-{{- $dims := dict -}}
-{{- if and $w $h -}}
-  {{- $dims = dict "width" (printf "%d" $w) "height" (printf "%d" $h) -}}
-{{- end -}}
-{{- $attributes := merge .Attributes $base $dims -}}
+{{- /* 본문 그림. 가로·세로 값을 넣어 글이 밀리지 않게 하고(CLS),
+       큰 원본 대신 화면에 맞는 크기를 보낸다(_partials/fn/img.html).
+       밖에서 가져온 그림은 loading=lazy만 붙인다. */ -}}
+{{- $i := partial "fn/img.html" (dict "src" (urls.Parse .Destination).String) -}}
+{{- $attributes := merge .Attributes (dict "alt" .Text "src" $i.src "title" (.Title | transform.HTMLEscape) "loading" "lazy" "decoding" "async") -}}
+{{- with $i.srcset }}{{ $attributes = merge $attributes (dict "srcset" . "sizes" "(min-width: 800px) 760px, 94vw") }}{{ end -}}
+{{- if $i.w }}{{ $attributes = merge $attributes (dict "width" (string $i.w) "height" (string $i.h)) }}{{ end -}}
 <img
   {{- range $k, $v := $attributes -}}
     {{- if $v -}}

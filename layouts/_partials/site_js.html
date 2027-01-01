@@ -1,0 +1,6 @@
+{{- /* 도구·공유 스크립트. 한 쪽에 한 번만 나간다. */ -}}
+{{- if not (.Store.Get "siteJS") -}}
+{{- .Store.Set "siteJS" true -}}
+{{- $js := resources.Get "js/site.js" | minify | fingerprint -}}
+<script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+{{- end -}}

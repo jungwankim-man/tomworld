@@ -1,0 +1,48 @@
+/* ============================================================
+   글 위 시리즈 줄, 글 끝(나누기·시리즈·다음 글·구독·댓글) (2027-01-01)
+   ============================================================ */
+.series-line { max-width: 760px; margin: 14px auto 0; font-size: 15px; font-weight: 600; }
+.series-line a { display: inline-block; padding: 8px 0; color: var(--ds-code-fg); }
+.stale-notice { max-width: 760px; margin: 16px auto 0; padding: 12px 16px; border-radius: var(--ds-radius-sm); background: color-mix(in srgb, #ffb340 16%, transparent); font-size: 15px; line-height: 1.6; word-break: keep-all; }
+.share-row, .series-box, .subscribe-cta, .around { margin: 28px 0 0; word-break: keep-all; }
+.share-row > strong { font-size: 17px; } .share-row .act-row { margin-top: 12px; }
+.share-row [hidden] { display: none; }
+.series-box { padding: 20px 20px 10px; border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--entry); scroll-margin-top: 16px; }
+.series-box h2 { font-size: 18px; line-height: 1.45; } .series-box h2 small { margin-left: 4px; font-size: 14px; font-weight: 400; color: var(--secondary); }
+.series-box ol { margin: 8px 0 0; padding-left: 22px; }
+.series-box li { font-size: 16px; line-height: 1.5; } .series-box li a, .series-box li span { display: block; padding: 8px 0; }
+.series-box li a { color: var(--ds-code-fg); } .series-box li a:hover { text-decoration: underline; }
+.series-box .is-now { font-weight: 700; }
+.subscribe-cta { padding: 20px; border-radius: var(--ds-radius-lg); background: var(--tertiary); }
+.subscribe-cta p { font-size: 15.5px; line-height: 1.65; color: var(--content); } .subscribe-cta strong { display: block; font-size: 17px; color: var(--primary); }
+.post-footer .post-tags { margin-top: 26px; } .post-tags small { color: inherit; opacity: 0.75; }
+.around { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.around a { padding: 12px 0; font-size: 15.5px; line-height: 1.5; color: var(--content); } .around a:hover { color: var(--ds-primary); }
+.around small { display: block; margin-bottom: 2px; font-size: 13px; color: var(--secondary); } .around a[rel="prev"]:last-child:not(:first-child) { text-align: right; }
+.comments { max-width: 760px; margin: 0 auto; }
+.comments-note { margin: 0 0 16px; font-size: 15px; line-height: 1.65; color: var(--secondary); word-break: keep-all; } .comments-note a { color: var(--ds-code-fg); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 560px) { .around { grid-template-columns: 1fr; gap: 0; } .around a[rel="prev"]:last-child:not(:first-child) { text-align: left; } }
+.post-meta a.post-meta-cat { text-decoration: none; }
+/* 표에서 낱말 가운데가 끊기지 않게 한다(제조/사). 넘치면 표 안에서 민다 */
+.post-content.md-content table:not(.highlighttable, .highlight table) :is(th, td) { word-break: keep-all; overflow-wrap: break-word; }
+/* 휴대폰: 소제목이 글 제목(28px)보다 컸다 */
+@media (max-width: 768px) { .post-content h2 { font-size: 24px; line-height: 1.4; } .post-content h3 { font-size: 20px; line-height: 1.45; } .post-content h4 { font-size: 18px; } }
+/* 코드 주석 색이 바탕과 대비가 낮았다 */
+.post-content .chroma :is(.c, .c1, .cm, .ch, .cs, .cp) { color: #a5adcb; }
+body .post-meta .rev-chip { font-size: 12.5px; } .post-tags small, .around small, .post-meta small { font-size: 12.5px; }
+.footer .footer-meta a { display: inline-block; padding: 4px 0; }
+/* 칸이 많은 표는 휴대폰에서 조금 줄이고, 그래도 넘치면 오른쪽 그늘로 더 있다는 것을 알린다 */
+@media (max-width: 640px) {
+  .post-content.md-content table:not(.highlighttable, .highlight table):has(tr > :nth-child(4)) :is(th, td) { padding: 8px 4px !important; }
+  .post-content.md-content table:not(.highlighttable, .highlight table):has(tr > :nth-child(5)) { font-size: 0.8em; }
+}
+@media (max-width: 640px) { .post-content.md-content table:not(.highlighttable, .highlight table):has(tr > :nth-child(6)) { font-size: 0.75em; } }
+.table-box--highlight .table-box-body { background: linear-gradient(270deg, var(--tbl-box-bg) 40%, transparent) right / 44px 100% no-repeat local, linear-gradient(270deg, rgb(0 0 0 / 0.28), transparent) right / 16px 100% no-repeat scroll; }
+/* 코드 복사: 마우스를 올려야만 보여 휴대폰과 키보드에서 못 썼다. 늘 보이게 코드 위 오른쪽에 둔다 */
+.post-content .copy-code { display: block; top: 6px; inset-inline-end: 6px; min-height: 32px; padding: 4px 12px; border-radius: 8px; font-size: 13px; background: rgb(60 64 88); color: #fff; }
+.post-content .highlight:has(.copy-code) pre > code { padding-top: 46px; }
+.post-content :is(h2, h3, h4) { scroll-margin-top: 16px; }
+/* 본문(760)과 표지·목차·글 끝(800)의 왼쪽 줄이 어긋나 있었다. 글 전체를 본문 폭에 맞춘다 */
+.post-single { max-width: 760px; margin-inline: auto; }
+.post-single .toc { margin-top: 20px; }
+@media (max-width: 768px) { .footer { padding-inline: 14px; } .footer .footer-inner { padding-inline: 0; } }

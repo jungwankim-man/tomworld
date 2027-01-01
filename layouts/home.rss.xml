@@ -1,0 +1,4 @@
+{{- /* 전체 RSS: 글만 담는다. 테마 것은 소개·개인정보처리방침·POS 안내까지 새 글처럼 내보냈다. */ -}}
+{{- $pages := where site.RegularPages "Section" "posts" -}}
+{{- $pages = where $pages "Params.hiddenInRss" "!=" true -}}
+{{- partial "fn/rss.html" (dict "ctx" . "pages" $pages "title" site.Title "desc" site.Params.description) -}}

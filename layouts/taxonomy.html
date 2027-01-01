@@ -1,0 +1,26 @@
+{{- /* 카테고리·태그·시리즈의 첫 페이지. 카테고리와 시리즈는 무엇이 들었는지 보이는 카드, 태그는 글이 많은 순서. */ -}}
+{{- define "main" }}
+{{- $pt := partial "fn/page_text.html" . }}
+<header class="page-header">
+  <h1>{{ $pt.title }}</h1>
+  <div class="post-description">{{ $pt.desc }}</div>
+</header>
+{{- if eq .Data.Plural "tags" }}
+<div class="pick-row tag-row">{{ range .Data.Terms.ByCount }}{{ if gt .Count 1 }}<a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }} <small>{{ .Count }}</small></a>{{ end }}{{ end }}</div>
+<details class="tag-rest"><summary>글이 한 편인 태그 모두 보기</summary>
+<div class="pick-row">{{ range .Data.Terms.Alphabetical }}{{ if eq .Count 1 }}<a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a>{{ end }}{{ end }}</div></details>
+{{- else }}
+{{- $series := eq .Data.Plural "series" }}
+<div class="term-cards">
+  {{- range .Data.Terms.ByCount }}
+  {{- $t := partial "fn/page_text.html" .Page }}
+  <section class="path">
+    <h2><a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a> <small>{{ .Count }}편</small></h2>
+    {{- with cond $series .Page.Description $t.desc }}<p>{{ . | plainify }}</p>{{ end }}
+    <ul>{{ range cond $series .Pages.ByDate (first 3 .Pages.ByDate.Reverse) }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul>
+    {{- if and (not $series) (gt .Count 3) }}<a class="path-more" href="{{ .Page.RelPermalink }}">{{ .Page.Title }} 글 모두 보기 →</a>{{ end }}
+  </section>
+  {{- end }}
+</div>
+{{- end }}
+{{- end }}

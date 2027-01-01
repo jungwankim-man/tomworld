@@ -1,37 +1,9 @@
-{{- /* PaperMod hook just before <footer class="post-footer">.
-       Use it to inject related-posts block on single pages only. */ -}}
+{{- /* 글 끝. 순서: 수정 이력 → 나누기 → 시리즈 → 다음에 읽을 글 → 구독.
+       본문의 여섯 자리 종목코드를 태그 주소로 잇던 스크립트는 뺐다(2027-01-01). 그 태그 글이 하나뿐이거나 없어 404로 갔다. */ -}}
 {{- if and .IsPage (eq .Section "posts") -}}
-    {{- partial "revision_history.html" . -}}
-    {{- partial "stale_notice.html" . -}}
-    {{- partial "related_posts.html" . -}}
-    {{- partial "subscribe_cta.html" . -}}
-    {{- /* Client-side: wrap "(NNNNNN)" 6-digit stock codes in post-content
-           with a link to /tags/<code>/. Pure DOM walk, no deps, ~600 bytes. */ -}}
-    <script>
-    (function () {
-      var root = document.querySelector('.post-content');
-      if (!root) return;
-      var RX = /\((\d{6})\)/g;
-      var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
-        acceptNode: function (n) {
-          if (!RX.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
-          RX.lastIndex = 0;
-          var p = n.parentNode;
-          if (!p || p.closest('a, code, pre')) return NodeFilter.FILTER_REJECT;
-          return NodeFilter.FILTER_ACCEPT;
-        }
-      });
-      var nodes = [], n;
-      while ((n = walker.nextNode())) nodes.push(n);
-      nodes.forEach(function (node) {
-        var html = node.nodeValue.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-        html = html.replace(/\((\d{6})\)/g, function (_, code) {
-          return '(<a href="/tags/' + code + '/" class="stock-code">' + code + '</a>)';
-        });
-        var span = document.createElement('span');
-        span.innerHTML = html;
-        node.parentNode.replaceChild(span, node);
-      });
-    })();
-    </script>
+{{- partial "revision_history.html" . -}}
+{{- partial "share_row.html" . -}}
+{{- partial "series_nav.html" (dict "page" . "full" true) -}}
+{{- partial "related_posts.html" . -}}
+{{- partial "subscribe_cta.html" . -}}
 {{- end -}}

@@ -1,11 +1,8 @@
-{{- /* Site override of PaperMod's header.html — adds a header search
-       input that submits to /search/ via sessionStorage. PaperMod's
-       fastsearch.js has no querystring support so we plant the term
-       in sessionStorage and the search page picks it up + dispatches
-       an input event. Other markup mirrors the theme so PaperMod CSS
-       (id=menu .menu, .logo, .logo-switches) keeps applying. */ -}}
+{{- /* 머리. 테마 header.html을 덮어쓴다(id=menu .menu, .logo는 테마 CSS가 쓴다).
+       찾기: 넓은 화면은 입력칸, 좁은 화면은 돋보기. 둘 다 /search/?q=낱말 로 간다(스크립트가 없어도 이동한다). */ -}}
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
 <header class="header">
-    <nav class="header-nav">
+    <nav class="header-nav" aria-label="주 메뉴">
         <div class="logo">
             {{- $label_text := (site.Params.label.text | default site.Title) }}
             {{- if site.Title }}
@@ -16,7 +13,7 @@
 
             {{- if (not site.Params.disableThemeToggle) }}
             <div class="logo-switches">
-                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="테마 전환">
+                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="밝기 바꾸기 (Alt + T)" aria-label="밝은 화면과 어두운 화면 바꾸기">
                     <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
@@ -36,16 +33,19 @@
                 </button>
             </div>
             {{- end }}
+            <a class="header-search-icon" href="/search/" aria-label="글 찾기">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line></svg>
+            </a>
         </div>
 
         {{- $currentPage := . }}
-        <ul id="menu" class="menu" aria-label="주 메뉴">
+        <ul id="menu" class="menu">
             {{- range site.Menus.main }}
             {{- $menu_item_url := (cond (strings.HasSuffix .URL "/") .URL (printf "%s/" .URL) ) | absLangURL }}
             {{- $page_url := $currentPage.Permalink | absLangURL }}
             <li>
                 <a href="{{ .URL | absLangURL }}" title="{{ .Title | default .Name }}">
-                    <span {{- if eq $menu_item_url $page_url }} class="active"{{ end }}>
+                    <span {{- if or (eq $menu_item_url $page_url) (and (eq .Identifier "posts") (eq $currentPage.Section "posts")) (and (eq .Identifier "tools") (eq $currentPage.Section "tools")) (and (eq .Identifier "categories") (eq $currentPage.Section "categories")) }} class="active"{{ end }}>
                         {{- .Pre }}{{ .Name }}{{ .Post -}}
                     </span>
                     {{- if (findRE "://" .URL) }}&nbsp;
@@ -56,39 +56,10 @@
             {{- end }}
             <li class="header-search">
                 <form action="/search/" method="get" role="search" aria-label="사이트 검색">
-                    <input id="headerSearchInput" type="search" name="q" placeholder="검색…"
+                    <input id="headerSearchInput" type="search" name="q" placeholder="글 찾기"
                            aria-label="검색어" autocomplete="off" maxlength="64">
                 </form>
             </li>
         </ul>
     </nav>
 </header>
-<script>
-(function () {
-    var form = document.querySelector('.header-search form');
-    var input = document.getElementById('headerSearchInput');
-    if (form && input) {
-        form.addEventListener('submit', function (e) {
-            e.preventDefault();
-            var q = input.value.trim();
-            if (!q) return;
-            try { sessionStorage.setItem('tomworld_search_q', q); } catch (_) {}
-            window.location.href = '/search/';
-        });
-    }
-})();
-</script>
-<style>
-/* The search input lives inside #menu as an <li>; PaperMod's menu
-   CSS handles flex layout, we just style the input itself. */
-.header-search { display: flex; align-items: center; }
-.header-search input {
-    padding: 4px 10px; border-radius: 16px; border: 1px solid var(--border);
-    background: var(--theme); color: var(--primary); font-size: 0.85em;
-    width: 140px; outline: none;
-}
-.header-search input:focus { border-color: var(--primary); }
-@media (max-width: 700px) {
-    .header-search { display: none; }
-}
-</style>

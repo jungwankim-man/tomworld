@@ -1,0 +1,10 @@
+{{- $tools := site.GetPage "/tools" }}
+<section class="home-play" aria-label="바로 써 보기">
+  <div class="quiz" data-quiz-one data-more="/tools/quiz/">
+    <p class="quiz-no">오늘의 한 문제</p>
+    <div class="quiz-body"><p class="quiz-q">글에서 뽑은 뜻밖의 사실, 몇 개나 맞힐까요</p><div class="act-row"><a class="btn btn-main" href="/tools/quiz/">퀴즈 풀기</a></div></div>
+  </div>
+  {{ partial "tool_cards.html" (dict "pages" (first 4 (where $tools.RegularPages.ByWeight "Params.label" "ne" "퀴즈"))) }}
+</section>
+<script type="application/json" id="quiz-data">{{ partialCached "fn/quiz.html" . | jsonify | safeJS }}</script>
+{{ partial "site_js.html" . }}

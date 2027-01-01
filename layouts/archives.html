@@ -1,0 +1,21 @@
+{{- /* 아카이브: 연도 → 달 → 한 줄(날짜, 제목). 훑어보는 곳이라 카드를 쓰지 않는다. */ -}}
+{{- define "main" }}
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+  <div class="post-description">{{ .Description }}</div>
+</header>
+{{- $posts := where site.RegularPages "Section" "posts" }}
+{{- range $posts.GroupByPublishDate "2006" }}
+<section class="arch">
+  <h2>{{ .Key }}년 <small>{{ len .Pages }}편</small></h2>
+  {{- range .Pages.GroupByDate "1" }}
+  <h3>{{ .Key }}월 <small>{{ len .Pages }}편</small></h3>
+  <ul>
+    {{- range .Pages }}
+    <li><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "1. 2." }}</time><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+    {{- end }}
+  </ul>
+  {{- end }}
+</section>
+{{- end }}
+{{- end }}

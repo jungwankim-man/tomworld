@@ -1,25 +1,22 @@
-{{- /* giscus comments — backed by GitHub Discussions on the
-       jungwankim-man/tomworld repo. Requires GitHub Discussions
-       enabled + the giscus app installed on the repo.
-       Setup instructions live in CHANGELOG / docs. */ -}}
-{{- if site.Params.giscus.repo -}}
+{{- /* 댓글(giscus). 깃허브 계정이 필요하다는 것을 먼저 알리고, 계정이 없는 사람에게는 메일 길을 준다.
+       밝기 단추를 누르면 댓글 칸도 같이 바뀐다. */ -}}
+{{- with site.Params.giscus }}{{ if .repo }}
 <section class="comments" aria-label="댓글">
-    <h3 style="margin-bottom:0.5em">댓글</h3>
-    <script src="https://giscus.app/client.js"
-            data-repo="{{ site.Params.giscus.repo }}"
-            data-repo-id="{{ site.Params.giscus.repoId }}"
-            data-category="{{ site.Params.giscus.category | default "General" }}"
-            data-category-id="{{ site.Params.giscus.categoryId }}"
-            data-mapping="{{ site.Params.giscus.mapping | default "pathname" }}"
-            data-strict="0"
-            data-reactions-enabled="1"
-            data-emit-metadata="0"
-            data-input-position="bottom"
-            data-theme="preferred_color_scheme"
-            data-lang="ko"
-            data-loading="lazy"
-            crossorigin="anonymous"
-            async>
-    </script>
+  <h2 class="block-title">댓글</h2>
+  <p class="comments-note">댓글은 깃허브 계정으로 남깁니다. 계정이 없으면 <a href="mailto:pzi0821@gmail.com?subject={{ printf "[글 의견] %s" ($.Title | plainify) | urls.PathEscape }}">메일로 보내 주세요</a>. 틀린 곳을 알려 주시면 고치고 수정 이력에 남깁니다.</p>
+  <div id="giscus"></div>
+  <script>
+  (function () {
+    var root = document.documentElement, theme = function () { return root.dataset.theme === 'dark' ? 'dark' : 'light'; };
+    var s = document.createElement('script'), d = { repo: {{ .repo }}, repoId: {{ .repoId }}, category: {{ .category }}, categoryId: {{ .categoryId }}, mapping: {{ .mapping }}, strict: '0', reactionsEnabled: '1', emitMetadata: '0', inputPosition: 'top', theme: theme(), lang: 'ko', loading: 'lazy' };
+    s.src = 'https://giscus.app/client.js'; s.async = true; s.crossOrigin = 'anonymous';
+    for (var k in d) s.dataset[k] = d[k];
+    document.getElementById('giscus').appendChild(s);
+    new MutationObserver(function () {
+      var f = document.querySelector('iframe.giscus-frame');
+      if (f) f.contentWindow.postMessage({ giscus: { setConfig: { theme: theme() } } }, 'https://giscus.app');
+    }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  })();
+  </script>
 </section>
-{{- end -}}
+{{- end }}{{ end -}}

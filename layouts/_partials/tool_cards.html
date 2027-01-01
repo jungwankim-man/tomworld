@@ -1,0 +1,5 @@
+<ul class="tool-cards">
+  {{- range .pages }}
+  <li><a href="{{ .RelPermalink }}"><small>{{ .Params.label }}</small><strong>{{ .Params.card }}</strong><span>{{ index (split .Title ":") 0 }}</span></a></li>
+  {{- end }}
+</ul>

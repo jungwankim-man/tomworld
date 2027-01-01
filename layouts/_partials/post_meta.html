@@ -2,15 +2,6 @@
        Adds an extra meta chip with the page view count, sourced from
        data/views.json (refreshed daily by fetch_ga_views.py).
        Falls through to the theme behavior for everything else. */ -}}
-{{- /* Category palette mirrors generate_og_images.py CATEGORY_COLORS
-       so the meta chip and OG card share the same color cue. */ -}}
-{{- $catColors := dict
-    "종목분석"      "#6c9afc"
-    "자동매매시스템" "#4ade80"
-    "시사이슈"      "#f87171"
-    "생활후기"      "#facc15"
-    "여행기술"      "#c084fc"
--}}
 {{- $scratch := newScratch }}
 
 {{- /* Category chip — first category, linked, color-tinted.
@@ -20,16 +11,13 @@
 {{- if .IsPage -}}
     {{- with index .Params.categories 0 -}}
         {{- $name := . -}}
-        {{- $color := index $catColors $name | default "#9b9c9d" -}}
         {{- $href := printf "/categories/%s/" (urlize $name) -}}
-        {{- $scratch.Add "meta" (slice (printf
-            "<a href='%s' class='post-meta-cat' style='background:%s;color:#1d1e20;padding:1px 8px;border-radius:10px;text-decoration:none;font-size:0.85em;'>%s</a>"
-            $href $color $name)) -}}
+        {{- $scratch.Add "meta" (slice (printf `<a href="%s" class="post-meta-cat">%s</a>` $href $name)) -}}
     {{- end -}}
 {{- end }}
 
 {{- if not .Date.IsZero -}}
-    {{- $scratch.Add "meta" (slice (printf "<span title='%s'>%s</span>" (.Date) (.Date | time.Format (default ":date_long" site.Params.DateFormat)))) }}
+    {{- $scratch.Add "meta" (slice (printf "<time datetime='%s'>%s</time>" (.Date.Format "2006-01-02") (.Date | time.Format "2006. 1. 2."))) }}
 {{- end }}
 
 {{- if (.Param "ShowReadingTime") -}}
@@ -50,7 +38,7 @@
 {{- if and .IsPage (eq .Kind "page") -}}
     {{- /* Only show chip once a post has meaningful traffic — sub-5
            views look small/sad and discourage scroll. */ -}}
-    {{- $views := index site.Data.views .RelPermalink | default 0 -}}
+    {{- $views := index hugo.Data.views (urls.PathUnescape .RelPermalink) | default 0 -}}
     {{- if ge $views 5 -}}
         {{- $scratch.Add "meta" (slice (printf "<span title='누적 조회수'>조회 %s</span>" (lang.FormatNumber 0 $views))) }}
     {{- end -}}
