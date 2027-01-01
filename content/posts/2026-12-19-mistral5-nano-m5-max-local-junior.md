@@ -19,12 +19,6 @@ revisions:
     type: 발행
     summary: "첫 발행"
 ---
-<!-- 숫자 출처(모두 읽기만 함). 경로 기준 $HOME/repo/_reports/personal/
-  R1 = mistral5nano-vs-junior-261218.html (12/18 1차)
-  R2 = mistral5nano-retest-261219.html (12/19 재비교), 원자료 = mistral5nano-retest-261219/{bench,speed,arca}.jsonl
-  analyze.py·score.py로 다시 계산해 R2와 대조. 전체 목록 = $HOME/repo/_reports/blog-care/mistral5-post-numbers.md
-  표지: Commons "MacBook Pro 16 (M1 Pro, 2021) - Wikipedia.jpg" 1920px 썸네일을 840x630으로 줄이고 좌우를 가장자리 색으로 채움(흐림 없음) -->
-
 [지난 글](/posts/local-junior-model-reboot/)에서 맥북 한 대에 로컬 모델을 "후임"으로 두고, 반복 요약·분류·초안을 맡겨 클라우드 모델 토큰을 아끼는 나누기를 적었습니다. 그 뒤로 남은 질문은 하나였습니다. **후임이 빠르기는 한데 날짜와 요일을 자꾸 지어낸다면, 더 큰 모델이나 새 엔진으로 바꾸면 나아질까.**
 
 그래서 12월 18일과 19일 새벽, M5 Max 128GB 맥북 프로에서 미스트랄5 나노 프리뷰, 엔진 새 판(oMLX 0.8.7), 추측 디코딩 DFlash, 그리고 Qwen4 35B-A3B 계열 후보 4개를 같은 문항으로 쟀습니다. 측정 방식 일부는 [AI 언어모델 로컬 채널의 실측 글](https://arca.live/b/alpaca/192621276)에서 가져왔습니다. **이 글은 정확도 1등 모델을 두고 한국어 튜닝판으로 후임을 바꾼 이유를 정리합니다.**

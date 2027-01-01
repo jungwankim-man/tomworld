@@ -19,8 +19,6 @@ revisions:
     type: 발행
     summary: "첫 발행"
 ---
-<!-- 사실·출처표: $HOME/repo/_reports/blog-care/kaist-post-facts.md -->
-
 KAIST가 수능 점수만으로 뽑는 전형을 없앤다는 소식이 2026년 11월 말부터 여러 곳에서 돌았습니다. 그중 널리 퍼진 글 하나를 읽고, 그 글의 주장과 실제로 발표된 내용이 얼마나 같은지 궁금해졌습니다.
 
 이 글은 페이스북 페이지 [Bin Lee의 MasterClass의 글](https://www.facebook.com/share/p/1JyBUs1mnh/)을 요약하고, [중앙일보 총장 인터뷰](https://www.joongang.co.kr/article/25481928)와 [KAIST신문](https://times.kaist.ac.kr/news/articleView.html?idxno=22812)으로 사실을 가렸습니다. **발표된 사실과 글쓴이의 해석을 나누고, 그래도 남는 희망을 적습니다.**
