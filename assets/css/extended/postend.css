@@ -42,3 +42,7 @@ body .post-meta .rev-chip { font-size: 12.5px; } .post-tags small, .around small
 .post-content .copy-code { display: block; top: 6px; inset-inline-end: 6px; min-height: 32px; padding: 4px 12px; border-radius: 8px; font-size: 13px; background: rgb(60 64 88); color: #fff; }
 .post-content .highlight:has(.copy-code) pre > code { padding-top: 46px; }
 .post-content :is(h2, h3, h4) { scroll-margin-top: 16px; }
+/* 본문(760)과 표지·목차·글 끝(800)의 왼쪽 줄이 어긋나 있었다. 글 전체를 본문 폭에 맞춘다 */
+.post-single { max-width: 760px; margin-inline: auto; }
+.post-single .toc { margin-top: 20px; }
+@media (max-width: 768px) { .footer { padding-inline: 14px; } .footer .footer-inner { padding-inline: 0; } }
