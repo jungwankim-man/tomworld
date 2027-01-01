@@ -1,0 +1,12 @@
+{{- /* data/redirects.yaml의 줄마다 옛 주소 자리에 새 글로 보내는 작은 페이지를 만든다. 목록·검색·사이트맵에는 나오지 않는다. */ -}}
+{{ range $i, $r := hugo.Data.redirects }}
+  {{ $.AddPage (dict
+    "kind" "page"
+    "path" (printf "r%d" $i)
+    "title" (printf "옮긴 글 %d" $i)
+    "url" (printf "/posts/%s/" $r.from)
+    "layout" "redirect"
+    "params" (dict "to" $r.to "searchHidden" true)
+    "build" (dict "list" "never" "render" "always")
+  ) }}
+{{ end }}
