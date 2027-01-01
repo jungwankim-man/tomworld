@@ -37,7 +37,7 @@ revisions:
 
 1. [Dell의 macOS용 DDPM 안내](https://www.dell.com/support/kbdoc/en-us/000201067/dell-display-and-peripheral-manager-for-macos)에서 U3223QE가 지원 모델인지 확인하고, [Dell 공식 지원 페이지](https://www.dell.com/support/product-details/ko-kr/product/dell-display-peripheral-manager/drivers)에서 DDPM을 설치했다.
 2. 모니터를 DP로 연결하고 DDPM에서 **DELL U3223QE**가 인식되는지 확인했다. 인식되지 않으면 모니터 OSD의 **Others → DDC/CI → On**을 확인한다. Dell 안내에는 Apple Silicon 맥에서 USB 업스트림 케이블 연결도 권장되어 있다.
-3. DDPM 앱의 왼쪽 메뉴가 아니라 **macOS 화면 맨 위 메뉴 막대의 DDPM 아이콘을 오른쪽 클릭**했다. 여기서 **Save monitor asset report(모니터 자산 보고서 저장)**를 선택했다.
+3. DDPM 앱의 왼쪽 메뉴가 아니라 **macOS 화면 맨 위 메뉴 막대의 DDPM 아이콘을 오른쪽 클릭**했다. 여기서 **Save monitor asset report(모니터 자산 보고서 저장)를** 선택했다.
 4. 생성된 `.mif` 파일을 Finder에서 **다음으로 열기 → 텍스트 편집기**로 열고, `⌘F`로 `UsageTime`을 찾았다.
 
 내 보고서의 해당 부분은 아래와 같았다. 개인 식별 정보인 일련번호는 옮기지 않았다.
