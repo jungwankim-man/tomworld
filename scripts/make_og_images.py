@@ -98,7 +98,7 @@ def main():
         out = os.path.join(OUT, name + ".png")
         t = open(f, encoding="utf-8").read().split("---")[1]
         if not os.path.exists(out) or "--tools" in sys.argv:
-            render_tool(fm(t, "kind") or "써 보기", fm(t, "card") or fm(t, "title"), out)
+            render_tool(fm(t, "label") or "써 보기", fm(t, "card") or fm(t, "title"), out)
     force = set(sys.argv[2:]) if len(sys.argv) > 1 and sys.argv[1] == "--force" else set()
     made = []
     for f in sorted(glob.glob(os.path.join(ROOT, "content", "posts", "*.md"))):

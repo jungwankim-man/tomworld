@@ -3,7 +3,7 @@ title: "맥 로컬 LLM 계산기: 내 맥에서 어떤 모델이 돌까"
 description: "맥 메모리를 고르면 돌릴 수 있는 로컬 AI 모델과 필요한 메모리를 보여 줍니다. 목록에 없는 모델은 직접 넣을 수 있습니다."
 card: "내 맥 메모리로 어떤 AI가 돌아갈까"
 weight: 40
-kind: 계산기
+label: 계산기
 keywords: ["맥 로컬 LLM", "맥 메모리", "Gemma", "Qwen"]
 ShowBreadCrumbs: false
 hidemeta: true

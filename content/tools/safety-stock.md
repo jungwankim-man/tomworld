@@ -3,7 +3,7 @@ title: "안전 재고 계산기: 결품까지 몇 주, 몇 주 치를 둘까"
 description: "재고가 몇 주 뒤에 떨어지고 새 주문까지 몇 주가 비는지, 안전 재고와 발주점은 몇 개인지 바로 계산합니다."
 card: "재고가 몇 주 뒤에 떨어지고 몇 개가 모자랄까"
 weight: 10
-kind: 계산기
+label: 계산기
 keywords: ["안전 재고", "발주점", "결품", "납기"]
 ShowBreadCrumbs: false
 hidemeta: true

@@ -3,7 +3,7 @@ title: "PCB 인상 요청 검산기: 몇 %까지 자료로 설명될까"
 description: "PCB 업체가 CCL 인상을 이유로 올려 달라고 할 때, 원가 비중과 인상률로 설명되는 폭이 몇 %인지 검산합니다."
 card: "30% 올려 달라는 요청, 몇 %까지 맞는 말일까"
 weight: 30
-kind: 계산기
+label: 계산기
 keywords: ["PCB 가격", "CCL 인상", "단가 협상"]
 ShowBreadCrumbs: false
 hidemeta: true

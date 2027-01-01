@@ -3,7 +3,7 @@ title: "부품값 인상 영향 계산기: 원가와 이익률은 얼마나 움�
 description: "부품 단가가 오르면 제품 한 대의 원가, 1년 부담, 영업이익률이 얼마나 바뀌는지 재고와 판가 전가까지 넣어 계산합니다."
 card: "부품값이 30% 오르면 1년에 얼마가 더 나갈까"
 weight: 20
-kind: 계산기
+label: 계산기
 keywords: ["부품값 인상", "원가 영향", "이익률"]
 ShowBreadCrumbs: false
 hidemeta: true
