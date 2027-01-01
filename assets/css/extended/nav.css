@@ -50,3 +50,6 @@
 .breadcrumbs { display: flex; flex-wrap: wrap; gap: 0 8px; align-items: center; margin-bottom: 4px; font-size: 14.5px; color: var(--secondary); }
 .breadcrumbs a { padding: 8px 0; color: var(--secondary); }
 .breadcrumbs a:hover { color: var(--ds-primary); }
+/* 갤럭시 폭(360)에서 맨 아래 라이선스 줄이 한 줄로 버텨 화면이 옆으로 밀렸다 */
+.footer .footer-meta span { min-width: 0; white-space: normal; overflow-wrap: anywhere; } .footer .footer-meta span:not(:has(a)):nth-child(2) { display: none; }
+@media (max-width: 345px) { #menu a { padding: 0 5px; font-size: 15px; } }
