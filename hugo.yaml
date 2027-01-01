@@ -138,6 +138,19 @@ menu:
       url: /privacy/
       weight: 60
 
+# static/images를 assets로도 읽는다: 화면에 맞는 작은 그림을 빌드할 때 만든다(layouts/_partials/fn/img.html)
+module:
+  mounts:
+    - {source: content, target: content}
+    - {source: static, target: static}
+    - {source: layouts, target: layouts}
+    - {source: data, target: data}
+    - {source: assets, target: assets}
+    - {source: i18n, target: i18n}
+    - {source: archetypes, target: archetypes}
+    - {source: static/images, target: assets/images}
+    - {source: static/og-images, target: assets/og-images}
+
 taxonomies:
   category: categories
   series: series

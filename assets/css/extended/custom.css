@@ -108,6 +108,8 @@ body {
 }
 
 /* ---- 본문 이미지 / 커버 ---- */
+/* 가로·세로 값은 자리만 잡는 데 쓰고, 실제 높이는 폭을 따른다 */
+.post-content img { height: auto; }
 .post-content img,
 .entry-cover img {
     border-radius: var(--ds-radius-md);

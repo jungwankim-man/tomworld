@@ -4,7 +4,8 @@
 <summary>{{ $name }} 사진 더 보기 ({{ len $items }}장)</summary>
 <div class="photogrid">
 {{- range $i, $p := $items }}
-<figure><a href="{{ $p.page }}" target="_blank" rel="noopener"><img src="{{ $p.src }}" alt="{{ $name }} 풍경 {{ add $i 1 }}" loading="lazy" decoding="async"></a>
+{{- $i2 := partial "fn/img.html" (dict "src" $p.src "widths" (slice 480)) }}
+<figure><a href="{{ $p.page }}" target="_blank" rel="noopener"><img src="{{ $i2.src }}"{{ if $i2.w }} width="{{ $i2.w }}" height="{{ $i2.h }}"{{ end }} alt="{{ $name }} 풍경 {{ add $i 1 }}" loading="lazy" decoding="async"></a>
 <figcaption>{{ $p.artist | truncate 40 }} · {{ $p.lic }}</figcaption></figure>
 {{- end }}
 </div>

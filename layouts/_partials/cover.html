@@ -1,27 +1,21 @@
-{{- /* Site override of PaperMod's cover.html.
-       Adds a graceful fallback: if Params.cover.image is unset and
-       we're rendering a post in a LIST context (first-entry or
-       post-entry on home/category/etc), use the auto-generated
-       /og-images/<slug>.png so cards aren't text-only.
-       Single pages keep their existing behavior (no inline duplicate
-       of the OG card above the title). */ -}}
+{{- /* 표지. 목록 카드는 작은 그림, 글 표지는 본문 폭 그림을 쓴다(_partials/fn/img.html).
+       표지가 없는 글은 목록에서만 /og-images/<파일명>.png를 대신 쓴다.
+       dict: cxt(Page) IsSingle isHidden eager(첫 화면 카드면 true) */ -}}
 {{- with .cxt }}
-
-{{- /* Theme default path — honored whenever an explicit cover exists. */ -}}
-{{- if (and .Params.cover.image (not $.isHidden)) -}}
-    {{- partial "cover_theme.html" $ -}}
-
-{{- /* Fallback: list view of a post → use OG image card. */ -}}
-{{- else if and (not $.IsSingle) (not $.isHidden) (eq .Section "posts") -}}
-    {{- $slug := .File.ContentBaseName -}}
-    {{- $og := printf "/og-images/%s.png" $slug -}}
-    {{- if not (fileExists (printf "static%s" $og)) -}}{{- $og = "/og-images/_default.png" -}}{{- end -}}
-    <figure class="entry-cover">
-        <a href="{{ .RelPermalink }}" aria-hidden="true" tabindex="-1">
-            <img loading="lazy" src="{{ $og | absURL }}" width="1200" height="630"
-                 alt="{{ .Title | plainify }}" style="aspect-ratio:1200/630;object-fit:cover;width:100%;height:auto;">
-        </a>
-    </figure>
+{{- $src := .Params.cover.image -}}
+{{- $alt := .Params.cover.alt | default .Params.cover.caption | default "" | plainify -}}
+{{- if and (not $src) (not $.IsSingle) (eq .Section "posts") -}}
+  {{- $src = printf "/og-images/%s.png" .File.ContentBaseName -}}
+  {{- if not (fileExists (printf "static%s" $src)) }}{{ $src = "/og-images/_default.png" }}{{ end -}}
+  {{- $alt = .Title | plainify -}}
 {{- end -}}
-
+{{- if and $src (not $.isHidden) -}}
+{{- $i := partial "fn/img.html" (dict "src" $src "widths" (cond $.IsSingle (slice 800 1400) (slice 480 800))) -}}
+<figure class="entry-cover">
+  <img {{ if or $.IsSingle $.eager }}loading="eager" fetchpriority="high"{{ else }}loading="lazy" decoding="async"{{ end }} src="{{ $i.src }}"
+    {{- with $i.srcset }} srcset="{{ . }}" sizes="{{ if $.IsSingle }}(min-width: 800px) 760px, 94vw{{ else if $.eager }}(min-width: 900px) 720px, 94vw{{ else }}(min-width: 980px) 360px, (min-width: 640px) 48vw, 94vw{{ end }}"{{ end }}
+    {{- if $i.w }} width="{{ $i.w }}" height="{{ $i.h }}"{{ end }} alt="{{ $alt }}">
+  {{- if $.IsSingle }}{{ with .Params.cover.caption }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}{{ end }}
+</figure>
+{{- end -}}
 {{- end -}}

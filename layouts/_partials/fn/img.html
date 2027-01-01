@@ -1,0 +1,35 @@
+{{- /* 화면에 맞는 크기의 그림을 만든다(2027-01-01). 원본 파일은 그대로 둔다.
+       static/images·static/og-images를 assets로도 읽게 해 두었다(hugo.yaml module.mounts).
+       dict: src(사이트 안 경로) widths(만들 폭, 작은 것부터)
+       돌려주는 값: src srcset w h. 밖의 그림·SVG·움직이는 GIF는 src만(크기를 알면 크기도) 돌려준다. */ -}}
+{{- $src := .src -}}
+{{- $widths := .widths | default (slice 800 1400) -}}
+{{- $out := dict "src" $src "srcset" "" "w" 0 "h" 0 -}}
+{{- $u := urls.Parse $src -}}
+{{- if and $src (not $u.IsAbs) -}}
+  {{- with resources.Get (strings.TrimPrefix "/" $u.Path) -}}
+    {{- $r := . -}}
+    {{- if eq .MediaType.SubType "svg" -}}
+      {{- with findRESubmatch `viewBox="[\d.-]+[ ,]+[\d.-]+[ ,]+([\d.]+)[ ,]+([\d.]+)"` .Content 1 -}}
+        {{- $out = merge $out (dict "w" (int (float (index . 0 1))) "h" (int (float (index . 0 2)))) -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if and (eq .ResourceType "image") (ne .MediaType.SubType "svg") -}}
+      {{- $out = merge $out (dict "w" .Width "h" .Height) -}}
+      {{- if ne .MediaType.SubType "gif" -}}
+        {{- $set := slice -}}{{- $last := "" -}}
+        {{- range $widths -}}
+          {{- $w := math.Min . $r.Width | int -}}
+          {{- if not (in $set (printf "%d" $w)) -}}
+            {{- $t := $r.Resize (printf "%dx webp q78" $w) -}}
+            {{- $set = $set | append (printf "%d" $w) -}}
+            {{- $last = printf "%s%s%s %dw" $last (cond (eq $last "") "" ", ") $t.RelPermalink $w -}}
+            {{- $out = merge $out (dict "src" $t.RelPermalink) -}}
+          {{- end -}}
+        {{- end -}}
+        {{- $out = merge $out (dict "srcset" (cond (gt (len $set) 1) $last "")) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}
