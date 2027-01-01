@@ -1,5 +1,6 @@
 /* 글 찾기. 낱말을 모두 가진 글을 찾고, 없으면 하나라도 가진 글을 보여 준다.
-   띄어쓰기와 대소문자를 가리지 않는다. 밖으로 보내는 값 없음. */
+   띄어쓰기와 대소문자를 가리지 않는다. 낱말은 주소에 적지 않는다(분석·광고 태그가 주소를 읽는다).
+   뒤로 오거나 새로 고칠 때 쓰도록 방문 기록 상태에만 둔다. 넘어온 낱말은 _partials/private_url.html이 꺼내 준다. */
 (function () {
   'use strict';
   var input = document.getElementById('searchInput'), list = document.getElementById('searchResults'), info = document.getElementById('searchInfo'), help = document.getElementById('searchHelp');
@@ -27,7 +28,7 @@
   }
   function run() {
     var q = input.value.trim(); list.textContent = '';
-    try { history.replaceState(null, '', q ? '?q=' + encodeURIComponent(q) : location.pathname); } catch (e) {}
+    try { history.replaceState({ tw: { q: q } }, ''); } catch (e) {}
     help.hidden = !!q;
     if (!q) { info.textContent = ''; return; }
     if (!docs) { info.textContent = '글 목록을 읽는 중입니다'; return; }
@@ -57,7 +58,7 @@
     if (e.key === 'ArrowDown') { e.preventDefault(); (links[i + 1] || links[i]).focus(); }
     if (e.key === 'ArrowUp') { e.preventDefault(); (i > 0 ? links[i - 1] : input).focus(); }
   });
-  var q = new URLSearchParams(location.search).get('q'); if (q) input.value = q.slice(0, 64); else if (matchMedia('(hover:hover)').matches) input.focus();
+  var q = (window.twGiven || {}).q; if (q) input.value = q.slice(0, 64); else if (matchMedia('(hover:hover)').matches) input.focus();
   run();
   fetch(input.form.dataset.index).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (l) {
     l.forEach(function (d) { d._t = flat(d.t); d._g = flat(d.g.join(' ')); d._d = flat(d.d); d._b = flat(d.b); }); docs = l; run();

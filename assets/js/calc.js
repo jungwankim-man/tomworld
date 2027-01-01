@@ -137,8 +137,9 @@
       var run = function () { f(box, values(box)); };
       live.hidden = false;
       var warn = document.createElement('p'); warn.className = 'calc-warn'; warn.hidden = true; warn.setAttribute('role', 'alert'); res.parentNode.insertBefore(warn, res);
-      /* 주소에 담긴 조건(?stock=onhand:12000,demand:1000)이 있으면 그대로 채운다 */
-      (new URLSearchParams(location.search).get(kind) || '').split(',').forEach(function (p) {
+      /* 공유 주소에 담긴 조건(#stock=onhand:12000,demand:1000)이 있으면 그대로 채운다. 꺼내고 지우는 일은 _partials/private_url.html */
+      var given = (window.twGiven || {})[kind] || '';
+      given.split(',').forEach(function (p) {
         var k = p.split(':'), n = parseFloat(k[1]); if (isNaN(n)) return;
         each(box.querySelectorAll('[data-k]'), function (el) { if (el.dataset.k !== k[0]) return; if (el.type === 'radio') el.checked = el.checked || parseFloat(el.value) === n; else el.value = n; });
       });
@@ -146,14 +147,14 @@
       b.addEventListener('click', function () {
         var v = values(box), q = Object.keys(v).map(function (k) { return k + ':' + v[k]; }).join(',');
         var text = Array.prototype.map.call(box.querySelectorAll('.calc-result strong'), function (e) { return e.textContent; }).join(' / ');
-        var url = location.origin + location.pathname + '?' + kind + '=' + q + '#' + box.id, old = b.textContent;
+        var url = location.origin + location.pathname + '#' + kind + '=' + q, old = b.textContent;
         var say = function (t) { b.textContent = t; setTimeout(function () { b.textContent = old; }, 2000); };
         if (navigator.share && matchMedia('(pointer:coarse)').matches) navigator.share({ title: text, text: text, url: url }).catch(function () {});
         else if (navigator.clipboard) navigator.clipboard.writeText(text + '\n' + url).then(function () { say('복사했습니다'); }, function () { say('복사하지 못했습니다'); });
       });
       live.appendChild(b);
       box.addEventListener('input', run); box.addEventListener('change', run);
-      run();
+      run(); if (given) box.scrollIntoView();
     });
     each(document.querySelectorAll('.yt-lite'), function (b) {
       b.addEventListener('click', function (e) {

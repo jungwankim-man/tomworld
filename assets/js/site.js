@@ -71,9 +71,9 @@
     }
     begin();
   });
-  /* 첫 화면 한 문제: 날짜마다 바뀐다 */
+  /* 첫 화면 한 문제: 한국 시간 자정에 바뀐다 */
   $$('[data-quiz-one]').forEach(function (box) {
-    var d = new Date(), i = Math.floor((d.getTime() - d.getTimezoneOffset() * 6e4) / 864e5) % quiz.length, body = $('.quiz-body', box);
+    var i = Math.floor((Date.now() + 9 * 36e5) / 864e5) % quiz.length, body = $('.quiz-body', box);
     var next = function (right, row) { var a = el('a', 'btn btn-main', '다섯 문제 더 풀기'); a.href = box.dataset.more; row.insertBefore(a, row.firstChild); }; next.stay = true;
     ask(body, quiz[i], '', next);
   });
@@ -81,7 +81,7 @@
   /* 점검표 */
   $$('[data-checkup]').forEach(function (f) {
     var sets = $$('fieldset', f), head = $('[data-out=head]', f), todo = $('[data-out=todo]', f), act = $('[data-out=act]', f);
-    var q = new URLSearchParams(location.search).get('a') || '', s = el('button', 'btn btn-main', '결과 공유'), r = el('button', 'btn', '처음부터'); s.type = r.type = 'button'; act.appendChild(s); act.appendChild(r);
+    var q = (window.twGiven || {}).a || '', s = el('button', 'btn btn-main', '결과 공유'), r = el('button', 'btn', '처음부터'); s.type = r.type = 'button'; act.appendChild(s); act.appendChild(r);
     if (new RegExp('^[01]{' + sets.length + '}$').test(q)) sets.forEach(function (x, i) { $('input[value="' + q[i] + '"]', x).checked = true; });
     function answers() { return sets.map(function (x) { var c = $('input:checked', x); return c ? c.value : ''; }); }
     function run() {
@@ -91,8 +91,8 @@
       if (all) sets.filter(function (x, i) { return a[i] === '0'; }).slice(0, 3).forEach(function (x) { var li = el('li'), k = el('a', '', x.dataset.do); k.href = x.dataset.to; li.appendChild(k); todo.appendChild(li); });
     }
     f.addEventListener('change', run); f.addEventListener('submit', function (e) { e.preventDefault(); });
-    r.addEventListener('click', function () { f.reset(); run(); history.replaceState(null, '', location.pathname); sets[0].scrollIntoView({ block: 'center' }); $('input', sets[0]).focus(); });
-    s.addEventListener('click', function () { share('부품 결품·단종 점검 결과: ' + head.textContent.replace(/\. 먼저 할 일은$/, ''), f.dataset.url + '?a=' + answers().join(''), s); });
+    r.addEventListener('click', function () { f.reset(); run(); history.replaceState(null, ''); sets[0].scrollIntoView({ block: 'center' }); $('input', sets[0]).focus(); });
+    s.addEventListener('click', function () { share('부품 결품·단종 점검 결과: ' + head.textContent.replace(/\. 먼저 할 일은$/, ''), f.dataset.url + '#a=' + answers().join(''), s); });
     run();
   });
 })();

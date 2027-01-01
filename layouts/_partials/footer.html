@@ -69,10 +69,10 @@
         const html = document.querySelector("html");
         if (html.dataset.theme === "dark") {
             html.dataset.theme = 'light';
-            localStorage.setItem("pref-theme", 'light');
+            try { localStorage.setItem("pref-theme", 'light'); } catch (e) {}
         } else {
             html.dataset.theme = 'dark';
-            localStorage.setItem("pref-theme", 'dark');
+            try { localStorage.setItem("pref-theme", 'dark'); } catch (e) {}
         }
     })
 

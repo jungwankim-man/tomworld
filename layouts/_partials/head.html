@@ -1,4 +1,5 @@
 <meta charset="utf-8">
+{{ partialCached "private_url.html" . }}
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 {{- /* tomworld: 글이 1편뿐인 태그 페이지는 검색 제외(noindex, follow). 글 수로 판정하므로 2편이 되면 자동으로 다시 색인 대상. sitemap.xml 과 같은 조건 */}}
@@ -123,9 +124,11 @@
 {{- else }}
 {{- /* theme is auto */}}
 <script>
-    if (localStorage.getItem("pref-theme") === "dark") {
+    /* 저장소가 막힌 브라우저에서는 읽기만 해도 오류가 난다. 그때는 기기 설정을 따른다 */
+    var pref = null; try { pref = localStorage.getItem("pref-theme"); } catch (e) {}
+    if (pref === "dark") {
         document.querySelector("html").dataset.theme = 'dark';
-    } else if (localStorage.getItem("pref-theme") === "light") {
+    } else if (pref === "light") {
        document.querySelector("html").dataset.theme = 'light';
     } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
         document.querySelector("html").dataset.theme = 'dark';
