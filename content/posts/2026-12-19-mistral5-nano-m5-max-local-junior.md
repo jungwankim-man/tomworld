@@ -152,7 +152,7 @@ DFlash가 왜 한국어에서 손해인지는 [추측 디코딩 속도 실측](/
 ## 참고 자료
 
 - [최적화가 너무 쉬워졌어요 — AI 언어모델 로컬 채널, 3만 2천 토큰 한국어 문서 측정 방식 (2026-12-18)](https://arca.live/b/alpaca/192621276)
-- [이 블로그 지난 글: 맥북 로컬 LLM 비교, 128GB에서 26GB 판이 더 빨랐다](/posts/local-junior-model-reboot/)
-- [이 블로그 지난 글: 추측 디코딩 속도 실측, DFlash2는 왜 한국어에서 느려졌나](/posts/dflash2-korean-speculative-decoding/)
+- [이 블로그 지난 글: 맥북 로컬 LLM 비교: 128GB에서 26GB 판이 더 빨랐다](/posts/local-junior-model-reboot/)
+- [이 블로그 지난 글: 추측 디코딩 속도 실측: DFlash2는 왜 한국어에서 느려졌나](/posts/dflash2-korean-speculative-decoding/)
 
 *표지 사진: [Premeditated](https://commons.wikimedia.org/wiki/File:MacBook_Pro_16_(M1_Pro,_2021)_-_Wikipedia.jpg) / Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.en), 좌우 여백을 채워 가로로 넓힘*

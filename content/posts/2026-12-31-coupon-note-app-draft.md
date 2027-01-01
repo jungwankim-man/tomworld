@@ -135,7 +135,7 @@ AI에게 일을 맡기는 방식은 [클로드 코드 사용법 12가지](/posts
 ## 참고 자료
 
 - [쿠폰 노트 초안 파일 — 소스, 시험, 고친 기록 (2026-12-30)](/files/coupon-note/coupon-note-source.zip)
-- [이 블로그 지난 글: 클로드 코드를 만든 사람은 클로드 코드를 이렇게 쓴다](/posts/boris-cherny-how-i-use-claude-code/)
-- [이 블로그 지난 글: AI로 만든 사내 도구 100개, 무엇이 살아남았나](/posts/ai-internal-tools-working-with-ai/)
+- [이 블로그 지난 글: 클로드 코드 사용법 12가지, 만든 사람은 이렇게 쓴다](/posts/boris-cherny-how-i-use-claude-code/)
+- [이 블로그 지난 글: AI 사내 도구 100개, 앤트로픽 보고서로 본 살아남은 것](/posts/ai-internal-tools-working-with-ai/)
 
 *표지 이미지: 직접 만든 앱 화면 두 장을 나란히 놓았습니다. 화면 속 쿠폰은 지어낸 것입니다.*

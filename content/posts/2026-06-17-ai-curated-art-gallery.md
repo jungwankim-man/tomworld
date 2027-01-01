@@ -124,6 +124,6 @@ revisions:
 
 **이 블로그의 지난 글**
 
-- [맥 M5 Max로 로컬 AI 돌려본 석 달 기록](/posts/local-ai-without-cuda-mac-m5/)
+- [내 맥에서 어떤 로컬 LLM이 돌까: 메모리 계산기와 실측](/posts/local-ai-without-cuda-mac-m5/)
 
 *표지 이미지: AI 생성 이미지로, 실제 장면이 아닙니다.*

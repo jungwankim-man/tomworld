@@ -101,6 +101,6 @@ A. 그렇게 단정하기는 어렵다. 이번에 본 DDPM 보고서에는 백�
 
 **이 블로그의 지난 글**
 
-- [CUDA 없는 맥에서 로컬 AI 돌리기](/posts/local-ai-without-cuda-mac-m5/)
+- [내 맥에서 어떤 로컬 LLM이 돌까: 메모리 계산기와 실측](/posts/local-ai-without-cuda-mac-m5/)
 
 *표지 사진: [Dāvis Mosāns from Salaspils, Latvia](https://commons.wikimedia.org/wiki/File:Monitor_-_Flickr_-_davispuh_(4).jpg) / Wikimedia Commons, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)*

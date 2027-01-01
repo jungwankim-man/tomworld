@@ -92,7 +92,7 @@ KAIST가 수능 점수만으로 뽑는 전형을 없앤다는 소식이 2026년 
 - [KAIST신문 — 2027·2028학년도 입학전형 개편 (2026-05-19)](https://times.kaist.ac.kr/news/articleView.html?idxno=22812)
 - [KAIST — 배충식 총장 비전 실행 본격화, 8월 10일 취임식 언급 (2026-08-25)](https://www.kaist.ac.kr/news/html/news/?mode=V&mng_no=66210)
 - [Mayognez — KAIST 수능우수자전형 폐지와 입학 직후 창업교육, 무엇이 발표됐고 무엇이 해석인가 (2026-11-27)](https://mayognez.tistory.com/389)
-- [이 블로그 지난 글: AI 에이전트에게 일을 맡겨 본 여섯 가지 사례](/posts/procurement-ai-6-cases/)
+- [이 블로그 지난 글: AI에게 구매 일을 맡겼더니, 합계는 맞는데 수량이 두 배](/posts/procurement-ai-6-cases/)
 - [이 블로그 지난 글: AI 사내 도구 100개, 앤트로픽 보고서로 본 살아남은 것](/posts/ai-internal-tools-working-with-ai/)
 
 *표지 사진: "KAIST Main entrance.jpg", [revi](https://commons.wikimedia.org/wiki/File:KAIST_Main_entrance.jpg) / Wikimedia Commons, [CC BY 2.0 KR](https://creativecommons.org/licenses/by/2.0/kr/deed.en). 크기만 줄임(4032×3024→1280×960, 자르지 않음)*

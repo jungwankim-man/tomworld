@@ -151,7 +151,7 @@ revisions:
 
 **이 블로그의 지난 글**
 
-- [한국엔 덜 알려진 절경 ② 남미](/posts/hidden-landscapes-south-america/)
+- [남미 숨은 절경 3곳, 렌소이스·마블 케이브·라구나 콜로라다](/posts/hidden-landscapes-south-america/)
 
 *본문 이미지: AI 생성 일러스트로, 실제 장면이 아닙니다.*
 
