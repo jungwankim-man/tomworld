@@ -1,8 +1,10 @@
 {{- /* data/quiz.yaml에 글 주소와 제목을 붙인다. 글이 내려갔으면 그 문제는 빠진다. */ -}}
 {{- $q := slice -}}
 {{- range $row := hugo.Data.quiz -}}
+  {{- $n := len $q -}}
   {{- range where site.RegularPages "Section" "posts" -}}
     {{- if or (eq .Slug $row.to) (eq .File.ContentBaseName $row.to) }}{{ $q = $q | append (dict "q" $row.q "c" $row.c "a" $row.a "say" $row.say "u" .RelPermalink "t" .Title) }}{{ end -}}
   {{- end -}}
+  {{- if eq $n (len $q) }}{{ warnf "퀴즈 문항의 글을 찾지 못해 뺌: %s" $row.to }}{{ end -}}
 {{- end -}}
 {{- return $q -}}

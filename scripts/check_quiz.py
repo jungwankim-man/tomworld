@@ -4,7 +4,7 @@ import glob, json, os, re, sys
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 posts = {}
 for f in glob.glob(R + "/content/posts/*.md"):
-    s = open(f, encoding="utf-8").read(); h = s.split("---")[1]
+    s = open(f, encoding="utf-8").read(); h = re.split(r"^---[ \t]*$", s, maxsplit=2, flags=re.M)[1]  # 줄 전체가 ---인 곳만. 주소 안의 ---에서 자르지 않는다
     if re.search(r"^draft:\s*true", h, re.M): continue
     m = re.search(r"^slug:\s*['\"]?([^'\"\n]+)", h, re.M)
     t = re.sub(r"\*\*", "", s)
