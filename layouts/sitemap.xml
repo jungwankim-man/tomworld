@@ -1,11 +1,11 @@
 {{/* gotmplfmt-ignore-all */}}
-{{- /* tomworld: Hugo 기본 sitemap.xml 에서 "글이 1편뿐인 태그 페이지"만 뺀다(_partials/head.html 의 noindex 조건과 같음). */ -}}
+{{- /* tomworld: Hugo 기본 sitemap.xml 에서 "글이 1편뿐인 태그 페이지"와 검색 페이지를 뺀다(_partials/head.html 의 noindex 조건과 같음). */ -}}
 {{ printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   {{ range where .Pages "Sitemap.Disable" "ne" true }}
     {{- $thinTag := and (eq .Kind "term") (eq .Data.Plural "tags") (lt (len .Pages) 2) -}}
-    {{- if and .Permalink (not $thinTag) -}}
+    {{- if and .Permalink (not $thinTag) (ne .Layout "search") -}}
   <url>
     <loc>{{ .Permalink }}</loc>{{ if not .Lastmod.IsZero }}
     <lastmod>{{ safeHTML ( .Lastmod.Format "2006-01-02T15:04:05-07:00" ) }}</lastmod>{{ end }}{{ with .Sitemap.ChangeFreq }}

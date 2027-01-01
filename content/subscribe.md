@@ -1,4 +1,5 @@
 ---
+description: "tomworld 새 글을 RSS로 받는 방법입니다. 전체 글 또는 관심 있는 카테고리만 골라 구독할 수 있습니다."
 title: "구독"
 date: 2026-06-09
 draft: false

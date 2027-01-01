@@ -5,11 +5,12 @@
        폭 전환은 전부 CSS(custom.css)의 미디어쿼리로만 한다. */ -}}
 {{- define "main" }}
 
+{{- $pt := partial "fn/page_text.html" . }}
 {{- if not .IsHome | and .Title }}
 <header class="page-header">
   {{- partial "breadcrumbs.html" . }}
   <h1>
-    {{ .Title }}
+    {{ $pt.title }}
     {{- if and (or (eq .Kind `term`) (eq .Kind `section`)) (.Param "ShowRssButtonInSectionTermList") }}
     {{- with .OutputFormats.Get "rss" }}
     <a href="{{ .RelPermalink }}" title="RSS" aria-label="RSS">
@@ -21,8 +22,8 @@
     {{- end }}
     {{- end }}
   </h1>
-  {{- if .Description }}
-  <div class="post-description">{{ .Description | markdownify }}</div>
+  {{- if $pt.desc }}
+  <div class="post-description">{{ $pt.desc | markdownify }}</div>
   {{- end }}
 </header>
 {{- end }}
@@ -35,13 +36,7 @@
 </div>
 {{- end }}
 
-{{- $pages := union .RegularPages .Sections }}
-{{- if .IsHome }}
-{{- $pages = where site.RegularPages "Type" "in" site.Params.mainSections }}
-{{- $pages = where $pages "Params.hiddenInHomeList" "!=" "true" }}
-{{- end }}
-
-{{- $paginator := .Paginate $pages }}
+{{- $paginator := partial "fn/list_pages.html" . }}
 {{- $isHomeFirst := and .IsHome (eq $paginator.PageNumber 1) }}
 
 {{- if and $isHomeFirst site.Params.homeInfoParams }}

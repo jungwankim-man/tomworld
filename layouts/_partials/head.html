@@ -3,7 +3,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 {{- /* tomworld: 글이 1편뿐인 태그 페이지는 검색 제외(noindex, follow). 글 수로 판정하므로 2편이 되면 자동으로 다시 색인 대상. sitemap.xml 과 같은 조건 */}}
 {{- $thinTag := and (eq .Kind "term") (eq .Data.Plural "tags") (lt (len .Pages) 2) }}
-{{- if and $thinTag (hugo.IsProduction | or (eq site.Params.env "production")) }}
+{{- $skip := or $thinTag (eq .Layout "search") }}
+{{- if and $skip (hugo.IsProduction | or (eq site.Params.env "production")) }}
 <meta name="robots" content="noindex, follow">
 {{- else if hugo.IsProduction | or (eq site.Params.env "production") | and (ne .Params.robotsNoIndex true) }}
 <meta name="robots" content="index, follow">
@@ -12,7 +13,8 @@
 {{- end }}
 
 {{- /* Title */}}
-<title>{{ if .IsHome }}{{ else }}{{ if .Title }}{{ .Title }} | {{ end }}{{ end }}{{ site.Title }}</title>
+{{- $pt := partial "fn/page_text.html" . }}
+<title>{{ if .IsHome }}{{ site.Title }}: {{ site.Params.homeInfoParams.Title }}{{ else }}{{ with $pt.title }}{{ . }}{{ end }}{{ end }}{{ if gt $pt.page 1 }} ({{ $pt.page }}쪽){{ end }}{{ if not .IsHome }} | {{ site.Title }}{{ end }}</title>
 
 {{- /* Meta */}}
 {{- if .IsHome }}
@@ -22,11 +24,9 @@
     {{- range $i, $e := .Params.keywords }}{{ if $i }}, {{ end }}{{ $e }}{{ end }} {{- else }}
     {{- range $i, $e := .Params.tags }}{{ if $i }}, {{ end }}{{ $e }}{{ end }} {{- end -}}">
 {{- end }}
-<meta name="description" content="{{- with .Description }}{{ . }}{{- else }}{{- if or .IsPage .IsSection}}
-    {{- .Summary | default (printf "%s - %s" .Title  site.Title) }}{{- else }}
-    {{- with site.Params.description }}{{ . }}{{- end }}{{- end }}{{- end -}}">
+<meta name="description" content="{{ $pt.desc | default .Summary | plainify | htmlUnescape | truncate 160 }}{{ if gt $pt.page 1 }} ({{ $pt.page }}쪽){{ end }}">
 <meta name="author" content="{{ (partial "author.html" . ) }}">
-<link rel="canonical" href="{{ if .Params.canonicalURL -}} {{ trim .Params.canonicalURL " " }} {{- else -}} {{ .Permalink }} {{- end }}">
+<link rel="canonical" href="{{ if .Params.canonicalURL -}} {{ trim .Params.canonicalURL " " }} {{- else -}} {{ $pt.url }} {{- end }}">
 {{- if site.Params.analytics.google.SiteVerificationTag }}
 <meta name="google-site-verification" content="{{ site.Params.analytics.google.SiteVerificationTag }}">
 {{- end }}
