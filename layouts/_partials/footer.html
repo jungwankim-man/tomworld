@@ -52,15 +52,14 @@
 {{- if (not site.Params.disableScrollToTop) }}
 <script>
     var toplink = document.getElementById("top-link");
-    window.onscroll = function () {
-        const scrollThreshold = window.innerHeight;
-        if (document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold) {
-            toplink.classList.remove("hidden");
-        } else {
-            toplink.classList.add("hidden");
-        }
-    };
-
+    // 내려 읽는 동안에는 글자를 가리지 않게 숨기고, 위로 조금 올리면 보인다
+    let lastY = window.scrollY;
+    window.addEventListener('scroll', function () {
+        const y = window.scrollY;
+        if (Math.abs(y - lastY) < 8) return;
+        toplink.classList.toggle('hidden', !(y > window.innerHeight && y < lastY));
+        lastY = y;
+    }, { passive: true });
 </script>
 {{- end }}
 
