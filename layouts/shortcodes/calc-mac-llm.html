@@ -1,6 +1,6 @@
 {{- /* 맥 메모리로 도는 로컬 모델 계산기. 모델 값은 data/calc_models.json, 식은 assets/js/calc.js. 스크립트가 꺼지면 아래 표만 보인다.
        사용: {{< calc-mac-llm >}} */ -}}
-{{- $models := site.Data.calc_models.models -}}
+{{- $models := hugo.Data.calc_models.models -}}
 <section class="calc" id="calc-mac" data-calc="mac" aria-label="맥 메모리로 도는 로컬 모델 계산기">
 <p class="calc-title">내 맥에서 어떤 모델이 돌까</p>
 <div class="calc-live" hidden>

@@ -60,3 +60,20 @@ body.list:has(.post-grid) { --main-width: 1120px; --nav-width: 1120px; }
 .path li a:hover strong, .path-more:hover { color: var(--ds-primary); }
 .path-more { margin-top: auto; padding: 12px 0; border-top: 1px solid var(--ds-border); font-size: 14.5px; font-weight: 600; color: var(--ds-code-fg); }
 @media (max-width: 860px) { .paths { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
+
+/* 카테고리·시리즈·태그 첫 페이지, 구독 주소 */
+.term-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 16px; word-break: keep-all; }
+.term-cards h2 { font-size: 19px; line-height: 1.4; } .term-cards h2 a:hover { color: var(--ds-primary); } .term-cards h2 small { font-size: 14px; font-weight: 400; color: var(--secondary); }
+.term-cards p { margin-top: 6px; font-size: 15px; line-height: 1.65; color: var(--secondary); }
+.term-cards .path { padding-bottom: 12px; } .term-cards li a { font-size: 15.5px; line-height: 1.45; } .term-cards li a:hover { color: var(--ds-primary); }
+body:has(.term-cards) { --main-width: 1120px; --nav-width: 1120px; }
+.tag-row { margin-top: 8px; } .tag-rest { margin-top: 24px; } .tag-rest summary { min-height: 44px; font-weight: 600; cursor: pointer; line-height: 44px; } .tag-rest .pick-row { margin-top: 8px; }
+.post-content .rss-list { list-style: none; margin: 0; padding: 0; }
+.rss-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 !important; padding: 12px 0; border-top: 1px solid var(--ds-border); }
+.rss-list div { min-width: 0; } .rss-list small { margin-left: 8px; color: var(--secondary); } .rss-list code { display: block; width: fit-content; margin-top: 4px; font-size: 14px; }
+.rss-list .btn { flex: none; } .rss-list .btn[hidden] { display: none; } .post-content .rss-list .btn { text-decoration: none; }
+[hidden] { display: none !important; }
+.arch h2 { margin-top: 32px; font-size: 24px; } .arch h3 { margin: 24px 0 4px; font-size: 18px; } .arch small { font-size: 14px; font-weight: 400; color: var(--secondary); }
+.arch ul { list-style: none; padding: 0; } .arch li { display: flex; gap: 12px; border-top: 1px solid var(--ds-border); word-break: keep-all; }
+.arch time { flex: 0 0 52px; padding-top: 12px; font-size: 15px; line-height: 1.5; color: var(--secondary); font-variant-numeric: tabular-nums; }
+.arch li a { flex: 1; min-width: 0; padding: 11px 0; font-size: 16.5px; line-height: 1.5; } .arch li a:hover { color: var(--ds-primary); }
