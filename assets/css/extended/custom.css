@@ -12,7 +12,7 @@
     --ds-surface: #ffffff;
     --ds-surface-2: #f2f2f7;
     --ds-text: #1c1c1e;
-    --ds-text-muted: #8e8e93;
+    --ds-text-muted: #63636a; /* 바탕(#f2f2f7)에서 대비 4.5 이상 */
     --ds-border: #d1d1d6;
     --ds-code-fg: #0a5fc2; /* AA-safe blue on light code bg (대비 ≥4.5) */
     --ds-radius-sm: 8px;
