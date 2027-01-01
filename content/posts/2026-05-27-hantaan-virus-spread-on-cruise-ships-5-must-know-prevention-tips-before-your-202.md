@@ -138,6 +138,8 @@ revisions:
 
 > 💡 핵심: 국내 위험은 낮다. 남미·남극 여행자라면 출발 전 예방수칙과 귀국 후 한 달 이상 관찰만 챙기면 된다.
 
+여행 전에 예방수칙을 따로 챙겨 본 적이 있나요?
+
 ## 참고 자료
 
 - [질병관리청 보도자료](https://www.kdca.go.kr/bbs/kdca/42/311008/artclView.do?layout=unknown)
