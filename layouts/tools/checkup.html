@@ -1,7 +1,7 @@
 {{- define "main" }}
 <article class="tool-page">
 <header class="page-header"><h1>{{ .Title }}</h1><div class="post-description">{{ .Description }}</div></header>
-<form class="checkup" data-checkup data-url="{{ .Permalink }}">
+<form class="checkup" autocomplete="off" data-checkup data-url="{{ .Permalink }}">
   {{- range $i, $r := hugo.Data.checkup }}
   <fieldset data-do="{{ $r.do }}" data-to="{{ $r.to }}">
     <legend><b>{{ add $i 1 }}</b> {{ $r.q }}</legend>
@@ -11,7 +11,7 @@
   </fieldset>
   {{- end }}
   <div class="checkup-out" role="status" aria-live="polite"><strong data-out="head">0/{{ len hugo.Data.checkup }} 답했습니다</strong><ol data-out="todo"></ol><div class="act-row" data-out="act" hidden></div></div>
-  <p class="tool-note">답은 이 화면에만 있고 어디에도 저장하거나 보내지 않습니다. 결과 공유를 누르면 예와 아니요만 주소에 담깁니다.</p>
+  <p class="tool-note">답은 밖으로 보내지 않습니다. 직접 고른 답은 새로 고치면 지워집니다. 공유 주소로 연 답은 이 탭의 방문 기록에 남아 새로 고쳐도 보이고, ‘처음부터’를 누르면 지워집니다. 결과 공유를 누르면 예와 아니요만 주소에 담깁니다.</p>
 </form>
 {{- partial "tool_more.html" . }}
 </article>
