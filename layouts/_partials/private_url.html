@@ -4,13 +4,15 @@
 <script>
 (function () {
   var K = /^(?:q|a|mac|price|pcb|stock)=/;
+  /* 이름을 부호로 바꾼 주소(?%71=낱말)도 같은 이름으로 본다 */
+  function plain(t) { for (var i = 0; i < 3; i++) { try { var u = decodeURIComponent(t); } catch (e) { break; } if (u === t) break; t = u; } return t; }
   function take() {
     var got = null;
     function cut(t) {
       return t.slice(1).split('&').filter(function (p) {
-        if (!K.test(p)) return true;
-        got = got || {}; var i = p.indexOf('=');
-        try { got[p.slice(0, i)] = decodeURIComponent(p.slice(i + 1).replace(/\+/g, ' ')); } catch (e) {}
+        var d = plain(p), i = p.indexOf('='); if (!K.test(d)) return true;
+        got = got || {};
+        try { got[d.slice(0, d.indexOf('='))] = i < 0 ? d.slice(d.indexOf('=') + 1) : decodeURIComponent(p.slice(i + 1).replace(/\+/g, ' ')); } catch (e) {}
         return false;
       }).join('&');
     }
