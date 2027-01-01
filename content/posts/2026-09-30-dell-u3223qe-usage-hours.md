@@ -8,7 +8,7 @@ cover:
   alt: "Dell 모니터 뒷면과 스탠드 결합부"
 images:
   - "/images/posts/2026-09-dell-u3223qe/cover.webp"
-categories: ["여행기술"]
+categories: ["생활후기"]
 categoryLock: true
 tags: ["Dell", "U3223QE", "모니터", "DDPM", "맥", "사용시간"]
 description: "조이스틱형 Dell U3223QE의 누적 사용시간을 macOS용 Dell Display and Peripheral Manager 자산 보고서에서 확인한 과정과 주의할 점."
