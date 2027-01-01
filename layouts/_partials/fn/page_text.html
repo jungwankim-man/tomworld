@@ -7,7 +7,7 @@
 {{- else if in (slice "section" "taxonomy") .Kind -}}
   {{- with index $data .Section }}{{ $t = .title }}{{ $d = .desc }}{{ end -}}
 {{- else if eq .Kind "term" -}}
-  {{- $names := slice -}}{{- range first 2 .Pages }}{{ $names = $names | append .Title }}{{ end -}}
+  {{- $names := slice -}}{{- range first 2 (cond (eq .Data.Plural "series") .Pages.ByDate .Pages) }}{{ $names = $names | append .Title }}{{ end -}}
   {{- $auto := printf "%d편: %s" (len .Pages) (delimit $names ", ") -}}
   {{- if eq .Data.Plural "categories" -}}
     {{- $d = index $data.category .Title | default (printf "%s 글 %s" .Title $auto) -}}

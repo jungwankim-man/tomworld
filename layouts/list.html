@@ -18,8 +18,14 @@
     {{- end }}
     {{- end }}
   </h1>
-  {{- if $pt.desc }}
-  <div class="post-description">{{ $pt.desc | markdownify }}</div>
+  {{- /* 태그·시리즈의 자동 설명은 바로 아래 글 제목을 되풀이하므로 검색용으로만 쓰고 화면에는 편수만 */}}
+  {{- $shown := $pt.desc }}
+  {{- if and (eq .Kind "term") (not .Description) }}
+    {{- if eq .Data.Plural "tags" }}{{ $shown = printf "글 %d편" (len .Pages) }}{{ end }}
+    {{- if eq .Data.Plural "series" }}{{ $shown = printf "이어지는 글 %d편을 첫 글부터 차례로 놓았습니다." (len .Pages) }}{{ end }}
+  {{- end }}
+  {{- if $shown }}
+  <div class="post-description">{{ $shown | markdownify }}</div>
   {{- end }}
 </header>
 {{- end }}

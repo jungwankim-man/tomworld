@@ -4,4 +4,6 @@
   {{- $pages = where site.RegularPages "Type" "in" site.Params.mainSections -}}
   {{- $pages = where $pages "Params.hiddenInHomeList" "!=" "true" -}}
 {{- end -}}
+{{- /* 시리즈는 1편부터 차례로 */ -}}
+{{- if and (eq .Kind "term") (eq .Data.Plural "series") }}{{ $pages = .RegularPages.ByDate }}{{ end -}}
 {{- return (.Paginate $pages) -}}
