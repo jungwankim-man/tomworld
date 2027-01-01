@@ -58,25 +58,30 @@
   function wk(n) { n = Math.round(n * 10) / 10; return num(n, n % 1 ? 1 : 0) + '주'; }
   function won(n) {
     n = Math.round(n);
-    if (n >= 1e8) return num(n / 1e8, 2) + '억 원';
+    if (n >= 1e12) return num(n / 1e12, 1) + '조 원';
+    if (n >= 1e8) return num(n / 1e8, n >= 1e11 ? 0 : 2) + '억 원';
     if (n >= 1e4) return num(n / 1e4) + '만 원';
     return num(n) + '원';
   }
   function each(list, f) { Array.prototype.forEach.call(list, f); }
 
   function values(box) {
-    var v = {};
+    var v = {}, warn = '';
     each(box.querySelectorAll('[data-k]'), function (el) {
       if (el.type === 'radio') { if (el.checked) v[el.dataset.k] = parseFloat(el.value); return; }
       var n = parseFloat(el.value), lo = parseFloat(el.min), hi = parseFloat(el.max);
-      if (isNaN(n)) n = 0;
+      var name = (box.querySelector('label[for="' + el.id + '"]') || {}).textContent || '', was = n;
+      if (isNaN(n)) n = Math.max(0, isNaN(lo) ? 0 : lo);
       if (!isNaN(lo) && n < lo) n = lo;
       if (!isNaN(hi) && n > hi) n = hi;
+      var bad = was !== n; el.setAttribute('aria-invalid', bad);
+      if (bad && !warn) warn = '‘' + name + '’ 칸은 ' + (isNaN(was) ? '비어 있거나 숫자가 아니어서' : num(lo) + '에서 ' + num(hi) + ' 사이만 넣을 수 있어') + ' ' + num(n) + '(으)로 계산했습니다';
       v[el.dataset.k] = n;
     });
     each(box.querySelectorAll('output[data-for]'), function (o) {
       var n = v[o.dataset.for]; o.textContent = num(n, n % 1 ? 1 : 0) + (o.dataset.unit || '');
     });
+    var w = box.querySelector('.calc-warn'); if (w) { w.textContent = warn; w.hidden = !warn; }
     return v;
   }
   function set(box, key, text) { var el = box.querySelector('[data-out="' + key + '"]'); if (el) el.textContent = text; }
@@ -105,7 +110,7 @@
     },
     price: function (box, v) {
       var r = C.priceImpact(v);
-      set(box, 'main', '우리 회사에 남는 부담 ' + won(r.kept));
+      set(box, 'main', v.price > 0 && v.qty > 0 && v.annual > 0 ? '우리 회사에 남는 부담 ' + won(r.kept) : '단가, 개수, 생산량을 넣어 주세요');
       set(box, 'sub', '첫 12개월, 재고 ' + num(v.stockMonths, v.stockMonths % 1 ? 1 : 0) + '개월과 전가 ' + num(v.pass) + '% 반영');
       set(box, 'perUnit', won(r.perUnit)); set(box, 'gross', won(r.gross));
       set(box, 'next', won(r.next)); set(box, 'margin', v.sell > 0 ? num(r.margin, 2) + '%p' : '판매가 입력 필요');
@@ -119,17 +124,34 @@
       var r = C.safetyStock(v), g = C.stockGap(v);
       set(box, 'gap', !v.demand ? '일주일에 쓰는 양을 넣어 주세요' : g.gap > 0 ? wk(g.gap) + '가 비고, ' + num(Math.ceil(g.short)) + '개가 모자랍니다' : '비는 기간이 없습니다');
       set(box, 'gapSub', !v.demand ? '' : '지금 재고는 ' + wk(g.out) + ' 뒤에 떨어집니다' + (g.gap > 0 ? '' : ', 새 주문이 그 전에 들어옵니다'));
-      set(box, 'main', '안전 재고 ' + num(Math.ceil(r.ss)) + '개, ' + num(r.ssWeeks, 1) + '주 치');
-      set(box, 'sub', '재고와 미입고 발주를 합쳐 ' + num(Math.ceil(r.rop)) + '개(' + num(r.ropWeeks, 1) + '주 치) 아래로 내려가면 다시 발주');
-      set(box, 'money', won(r.money)); set(box, 'pipe', num(v.demand * v.lead) + '개');
+      set(box, 'main', !v.demand ? '일주일에 쓰는 양이 있어야 계산합니다' : '안전 재고 ' + num(Math.ceil(r.ss)) + '개, ' + num(r.ssWeeks, 1) + '주 치');
+      set(box, 'sub', !v.demand ? '' : '재고와 미입고 발주를 합쳐 ' + num(Math.ceil(r.rop)) + '개(' + num(r.ropWeeks, 1) + '주 치) 아래로 내려가면 다시 발주');
+      set(box, 'money', v.demand ? won(r.money) : '-'); set(box, 'pipe', num(v.demand * v.lead) + '개');
     }
   };
 
   function start() {
     each(document.querySelectorAll('.calc[data-calc]'), function (box) {
       var f = draw[box.dataset.calc]; if (!f) return;
+      var kind = box.dataset.calc, live = box.querySelector('.calc-live'), res = box.querySelector('.calc-result');
       var run = function () { f(box, values(box)); };
-      box.querySelector('.calc-live').hidden = false;
+      live.hidden = false;
+      var warn = document.createElement('p'); warn.className = 'calc-warn'; warn.hidden = true; warn.setAttribute('role', 'alert'); res.parentNode.insertBefore(warn, res);
+      /* 주소에 담긴 조건(?stock=onhand:12000,demand:1000)이 있으면 그대로 채운다 */
+      (new URLSearchParams(location.search).get(kind) || '').split(',').forEach(function (p) {
+        var k = p.split(':'), n = parseFloat(k[1]); if (isNaN(n)) return;
+        each(box.querySelectorAll('[data-k]'), function (el) { if (el.dataset.k !== k[0]) return; if (el.type === 'radio') el.checked = el.checked || parseFloat(el.value) === n; else el.value = n; });
+      });
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'calc-share'; b.textContent = '이 조건과 결과 공유';
+      b.addEventListener('click', function () {
+        var v = values(box), q = Object.keys(v).map(function (k) { return k + ':' + v[k]; }).join(',');
+        var text = Array.prototype.map.call(box.querySelectorAll('.calc-result strong'), function (e) { return e.textContent; }).join(' / ');
+        var url = location.origin + location.pathname + '?' + kind + '=' + q + '#' + box.id, old = b.textContent;
+        var say = function (t) { b.textContent = t; setTimeout(function () { b.textContent = old; }, 2000); };
+        if (navigator.share && matchMedia('(pointer:coarse)').matches) navigator.share({ title: text, text: text, url: url }).catch(function () {});
+        else if (navigator.clipboard) navigator.clipboard.writeText(text + '\n' + url).then(function () { say('복사했습니다'); }, function () { say('복사하지 못했습니다'); });
+      });
+      live.appendChild(b);
       box.addEventListener('input', run); box.addEventListener('change', run);
       run();
     });
