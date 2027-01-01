@@ -151,3 +151,8 @@ related:
   indices:
     - {name: tags, weight: 100}
     - {name: categories, weight: 30}
+
+# 코드 색을 태그마다 적지 않고 테마 CSS로 입힌다(대비 확인)
+markup:
+  highlight:
+    noClasses: false
