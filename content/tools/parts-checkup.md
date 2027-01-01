@@ -8,4 +8,5 @@ layout: checkup
 keywords: ["단종 대응", "결품", "EOL", "점검표"]
 ShowBreadCrumbs: false
 hidemeta: true
+images: ["/og-images/tools-parts-checkup.png"]
 ---

@@ -7,6 +7,7 @@ kind: 계산기
 keywords: ["안전 재고", "발주점", "결품", "납기"]
 ShowBreadCrumbs: false
 hidemeta: true
+images: ["/og-images/tools-safety-stock.png"]
 ---
 
 {{< calc-safety-stock >}}

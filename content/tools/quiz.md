@@ -8,4 +8,5 @@ layout: quiz
 keywords: ["퀴즈"]
 ShowBreadCrumbs: false
 hidemeta: true
+images: ["/og-images/tools-quiz.png"]
 ---

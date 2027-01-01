@@ -7,6 +7,7 @@ kind: 계산기
 keywords: ["부품값 인상", "원가 영향", "이익률"]
 ShowBreadCrumbs: false
 hidemeta: true
+images: ["/og-images/tools-price-impact.png"]
 ---
 
 {{< calc-price-impact >}}

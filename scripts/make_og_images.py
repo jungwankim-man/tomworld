@@ -70,7 +70,35 @@ def render(title, category, date, path):
     im.save(path, optimize=True)
 
 
+def render_tool(kind, title, path):
+    """써 보기 페이지 공유 그림. 사이트 기본 그림(_default.png)과 같은 색."""
+    im = Image.new("RGB", (W, H), (245, 240, 228))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([48, 48, W - 48, H - 48], radius=28, fill=(25, 51, 46))
+    d.text((132, 118), kind, font=font(34), fill=(226, 166, 118))
+    size = 72
+    while True:
+        tf = font(size)
+        lines = [x for part in title.split("\n") for x in wrap(d, part, tf, W - 264)]
+        if len(lines) <= 3 or size <= 48:
+            break
+        size -= 4
+    y = 186
+    for ln in lines[:3]:
+        d.text((132, y), ln.strip(), font=tf, fill=(247, 241, 230))
+        y += int(size * 1.35)
+    d.line([132, 486, W - 132, 486], fill=(62, 104, 94), width=2)
+    d.text((132, 506), "tomworlds.com", font=font(26, bold=False), fill=(214, 226, 220))
+    im.save(path, optimize=True)
+
+
 def main():
+    for f in sorted(glob.glob(os.path.join(ROOT, "content", "tools", "*.md"))):
+        name = "tools" if f.endswith("_index.md") else "tools-" + os.path.basename(f)[:-3]
+        out = os.path.join(OUT, name + ".png")
+        t = open(f, encoding="utf-8").read().split("---")[1]
+        if not os.path.exists(out) or "--tools" in sys.argv:
+            render_tool(fm(t, "kind") or "써 보기", fm(t, "card") or fm(t, "title"), out)
     force = set(sys.argv[2:]) if len(sys.argv) > 1 and sys.argv[1] == "--force" else set()
     made = []
     for f in sorted(glob.glob(os.path.join(ROOT, "content", "posts", "*.md"))):

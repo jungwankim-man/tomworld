@@ -7,6 +7,7 @@ kind: 계산기
 keywords: ["맥 로컬 LLM", "맥 메모리", "Gemma", "Qwen"]
 ShowBreadCrumbs: false
 hidemeta: true
+images: ["/og-images/tools-mac-local-llm.png"]
 ---
 
 {{< calc-mac-llm >}}

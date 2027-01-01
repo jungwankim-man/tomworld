@@ -7,6 +7,7 @@ kind: 계산기
 keywords: ["PCB 가격", "CCL 인상", "단가 협상"]
 ShowBreadCrumbs: false
 hidemeta: true
+images: ["/og-images/tools-pcb-price-check.png"]
 ---
 
 {{< calc-pcb-check >}}
